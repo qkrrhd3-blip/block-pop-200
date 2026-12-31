@@ -559,6 +559,64 @@
 
     .booster-btn:disabled .booster-count { background: rgba(148, 163, 184, 0.3); color: #cbd5e1; }
 
+    .booster-btn.ad-mode {
+      border-color: rgba(244, 114, 182, 0.65);
+      background: linear-gradient(180deg, rgba(131, 24, 67, 0.72) 0%, rgba(76, 29, 149, 0.78) 100%);
+      box-shadow: 0 3px 0 #1e1033, 0 0 12px rgba(244, 114, 182, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .booster-count.ad-badge {
+      padding: 0 5px;
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+      color: #fff;
+      font-size: 9.5px;
+      letter-spacing: 0.02em;
+    }
+
+    .cta-btn.cta-ad {
+      width: 100%;
+      margin-bottom: 7px;
+      background: linear-gradient(180deg, #f472b6 0%, #db2777 65%, #9d174d 100%);
+      color: #fff;
+      border-color: rgba(253, 164, 175, 0.55);
+      box-shadow: 0 3px 0 #500724, 0 6px 14px rgba(219, 39, 119, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .ad-badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(244, 114, 182, 0.22);
+      border: 1px solid rgba(244, 114, 182, 0.55);
+      color: #fbcfe8;
+      font-size: 10.5px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .ad-timer-num {
+      font-size: 30px;
+      font-weight: 900;
+      color: #fde047;
+      font-variant-numeric: tabular-nums;
+      margin: 6px 0;
+    }
+    .ad-progress-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin: 8px 0 12px;
+    }
+    .ad-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f472b6 0%, #fde047 100%);
+      transition: width 120ms linear;
+    }
+
     /* 하단 팁 */
     .footer-tip {
       display: flex;
@@ -857,7 +915,7 @@
         <div class="logo-badge">B</div>
         <div style="min-width: 0;">
           <h1 class="brand-title" style="display:inline-block;">블록 팝 200</h1>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.2</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.3</button>
           <p id="subtitleEl" class="brand-sub">물결형 난이도 · 5레벨마다 엽서 완성</p>
         </div>
       </div>
@@ -888,10 +946,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v2.2 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v2.3 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v2.2 | ERR:0 | 초기화 중</span>
+        <span id="diagStatusEl">v2.3 | ERR:0 | 초기화 중</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1000,10 +1058,23 @@
             <div class="stat-tile"><div class="stat-k">지운 줄</div><div id="statLines" class="stat-v">0</div></div>
             <div class="stat-tile"><div class="stat-k">배치 블록</div><div id="statPieces" class="stat-v">0</div></div>
           </div>
+          <button id="failContinueAdBtn" class="cta-btn cta-ad" type="button">▶ 광고 보고 이어하기</button>
           <div class="cta-row">
             <button id="failMapBtn" class="cta-btn cta-secondary" type="button">레벨 맵</button>
             <button id="playAgainBtn" class="cta-btn cta-primary" type="button">다시 도전</button>
           </div>
+        </div>
+      </div>
+
+      <!-- 보상형 광고 시뮬레이션 모달 (추후 AdMob SDK 연동 지점) -->
+      <div id="adOverlay" class="overlay-backdrop hidden" style="z-index: 30;">
+        <div class="game-modal">
+          <span class="ad-badge-pill">▶ 보상형 광고 (테스트 모드)</span>
+          <h2 id="adTitleEl" class="modal-title">광고 시청 중...</h2>
+          <p id="adSubEl" class="modal-sub">완료 시 보상이 지급됩니다</p>
+          <div id="adTimerEl" class="ad-timer-num">3</div>
+          <div class="ad-progress-track"><div id="adProgressFill" class="ad-progress-fill"></div></div>
+          <button id="adCancelBtn" class="cta-btn cta-secondary" type="button" style="width:100%;">닫기 (보상 취소)</button>
         </div>
       </div>
 
@@ -1512,7 +1583,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v2.2 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v2.3 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -1584,8 +1655,15 @@
       const statMaxCombo = document.getElementById('statMaxCombo');
       const statLines = document.getElementById('statLines');
       const statPieces = document.getElementById('statPieces');
+      const failContinueAdBtn = document.getElementById('failContinueAdBtn');
       const failMapBtn = document.getElementById('failMapBtn');
       const playAgainBtn = document.getElementById('playAgainBtn');
+      const adOverlay = document.getElementById('adOverlay');
+      const adTitleEl = document.getElementById('adTitleEl');
+      const adSubEl = document.getElementById('adSubEl');
+      const adTimerEl = document.getElementById('adTimerEl');
+      const adProgressFill = document.getElementById('adProgressFill');
+      const adCancelBtn = document.getElementById('adCancelBtn');
       const hubOverlay = document.getElementById('hubOverlay');
       const hubSubEl = document.getElementById('hubSubEl');
       const unlockAllBtn = document.getElementById('unlockAllBtn');
@@ -1593,6 +1671,14 @@
       const hubTabMap = document.getElementById('hubTabMap');
       const hubTabGallery = document.getElementById('hubTabGallery');
       const hubScroll = document.getElementById('hubScroll');
+
+      const BASE_BOOSTERS = { shuffle: 3, hammer: 3, hint: 3 };
+      const AD_REWARD_AMOUNT = 2;
+
+      function getTodayKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
 
       function loadSave() {
         try {
@@ -1606,19 +1692,43 @@
               stars: parsed.stars || {},         // { [level]: 1..3 }
               fails: parsed.fails || {},         // { [level]: consecutiveFailCount }
               boosters: {
-                shuffle: norm(rawB.shuffle, 3),
-                hammer: norm(rawB.hammer, 2),
-                hint: norm(rawB.hint, 3),
+                shuffle: norm(rawB.shuffle, BASE_BOOSTERS.shuffle),
+                hammer: norm(rawB.hammer, BASE_BOOSTERS.hammer),
+                hint: norm(rawB.hint, BASE_BOOSTERS.hint),
               },
+              lastDailyRefillDate: typeof parsed.lastDailyRefillDate === 'string' ? parsed.lastDailyRefillDate : '',
               unlockAll: !!parsed.unlockAll,
             };
           }
         } catch {}
-        return { maxUnlocked: 1, stars: {}, fails: {}, boosters: { shuffle: 3, hammer: 2, hint: 3 }, unlockAll: false };
+        return {
+          maxUnlocked: 1,
+          stars: {},
+          fails: {},
+          boosters: { ...BASE_BOOSTERS },
+          lastDailyRefillDate: getTodayKey(),
+          unlockAll: false,
+        };
       }
 
       function persistSave() {
         try { localStorage.setItem(KEY_SAVE, JSON.stringify(saveData)); } catch {}
+      }
+
+      // 하루 첫 접속 시 부족한 부스터만 3/3/3 최소 충전 (보상으로 더 모아둔 개수는 유지)
+      function applyDailyBoosterRefill() {
+        const today = getTodayKey();
+        if (saveData.lastDailyRefillDate === today) return false;
+        let filled = false;
+        for (const k of ['shuffle', 'hammer', 'hint']) {
+          if (saveData.boosters[k] < BASE_BOOSTERS[k]) {
+            saveData.boosters[k] = BASE_BOOSTERS[k];
+            filled = true;
+          }
+        }
+        saveData.lastDailyRefillDate = today;
+        persistSave();
+        return filled;
       }
 
       function loadClassicBest() {
@@ -1629,6 +1739,10 @@
       }
 
       let saveData = loadSave();
+      let dailyRefilledOnBoot = applyDailyBoosterRefill();
+      let adActive = false;
+      let adTimerHandle = null;
+      let gameFailReason = 'blocks';
       let mode = 'level'; // 'level' | 'classic'
       let currentLevel = Math.min(TOTAL_LEVELS, saveData.maxUnlocked || 1);
       let levelCfg = buildLevelConfig(currentLevel);
@@ -2091,18 +2205,74 @@
 
         const hasTargets = grid.some(r => r.some(v => v !== null)) || (mode === 'level' && remainingSealLayers > 0);
         const b = saveData.boosters;
-        shuffleCountEl.textContent = b.shuffle;
-        hammerCountEl.textContent = b.hammer;
-        hintCountEl.textContent = b.hint;
-        shuffleBtn.disabled = gameOver || stageCompleted || b.shuffle <= 0 || tray.every(p => !p);
-        hammerBtn.disabled = gameOver || stageCompleted || b.hammer <= 0 || (!hasTargets && !hammerMode);
+        const setBadge = (btn, el, count) => {
+          const isAd = count <= 0;
+          el.textContent = isAd ? 'AD' : count;
+          el.classList.toggle('ad-badge', isAd);
+          btn.classList.toggle('ad-mode', isAd);
+        };
+        setBadge(shuffleBtn, shuffleCountEl, b.shuffle);
+        setBadge(hammerBtn, hammerCountEl, b.hammer);
+        setBadge(hintBtn, hintCountEl, b.hint);
+        shuffleBtn.disabled = gameOver || stageCompleted || adActive || (b.shuffle > 0 && tray.every(p => !p));
+        hammerBtn.disabled = gameOver || stageCompleted || adActive || (b.hammer > 0 && !hasTargets && !hammerMode);
         hammerBtn.classList.toggle('active', hammerMode);
         const hasHintShown = !!(activeHint && tray[activeHint.trayIdx]);
-        hintBtn.disabled = gameOver || stageCompleted || (b.hint <= 0 && !hasHintShown);
+        hintBtn.disabled = gameOver || stageCompleted || adActive;
         hintBtn.classList.toggle('active', hasHintShown);
         canvas.classList.toggle('hammer-mode', hammerMode);
         updateHintText();
         diagRefreshStatus();
+      }
+
+      // 추후 AdMob 보상형 광고 SDK 연동 시 이 함수 내부만 교체하면 됩니다.
+      function showRewardedAd(title, sub, onReward) {
+        if (adActive) return;
+        adActive = true;
+        adTitleEl.textContent = title;
+        adSubEl.textContent = sub;
+        const totalMs = 3000;
+        const start = performance.now();
+        adTimerEl.textContent = '3';
+        adProgressFill.style.width = '0%';
+        adOverlay.classList.remove('hidden');
+        updateUI(false);
+
+        const cleanup = () => {
+          if (adTimerHandle) { clearInterval(adTimerHandle); adTimerHandle = null; }
+          adActive = false;
+          adOverlay.classList.add('hidden');
+          updateUI(false);
+        };
+
+        adCancelBtn.onclick = () => {
+          sound.invalid();
+          diagLog('AD 취소 (보상 미지급)');
+          cleanup();
+        };
+
+        adTimerHandle = setInterval(() => {
+          const elapsed = performance.now() - start;
+          const pct = Math.min(100, (elapsed / totalMs) * 100);
+          adProgressFill.style.width = `${pct}%`;
+          adTimerEl.textContent = String(Math.max(0, Math.ceil((totalMs - elapsed) / 1000)));
+          if (elapsed >= totalMs) {
+            cleanup();
+            try { onReward(); } catch (err) { diagLog(`AD reward err: ${err.message}`, true); }
+          }
+        }, 80);
+      }
+
+      function promptBoosterAd(key, label) {
+        showRewardedAd(`${label} +${AD_REWARD_AMOUNT} 충전`, '짧은 광고 시청 후 즉시 충전됩니다', () => {
+          saveData.boosters[key] += AD_REWARD_AMOUNT;
+          persistSave();
+          sound.hint();
+          vibrate([12, 18]);
+          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.48, `${label} +${AD_REWARD_AMOUNT} 충전!`, '#FDE047', 17);
+          diagLog(`AD ok ${key}+${AD_REWARD_AMOUNT} -> ${saveData.boosters[key]}`);
+          updateUI(false);
+        });
       }
 
       function updateSoundButton() {
@@ -2111,8 +2281,12 @@
       }
 
       function useShuffle() {
-        if (gameOver || stageCompleted || saveData.boosters.shuffle <= 0) {
-          diagLog(`SH skip go=${gameOver} clr=${stageCompleted} cnt=${saveData.boosters.shuffle}`);
+        if (gameOver || stageCompleted || adActive) {
+          diagLog(`SH skip go=${gameOver} clr=${stageCompleted} ad=${adActive}`);
+          return;
+        }
+        if (saveData.boosters.shuffle <= 0) {
+          promptBoosterAd('shuffle', '셔플');
           return;
         }
         const slots = [];
@@ -2133,12 +2307,12 @@
       }
 
       function toggleHammer() {
-        if (gameOver || stageCompleted) {
-          diagLog(`HM skip go=${gameOver} clr=${stageCompleted}`);
+        if (gameOver || stageCompleted || adActive) {
+          diagLog(`HM skip go=${gameOver} clr=${stageCompleted} ad=${adActive}`);
           return;
         }
         if (!hammerMode && saveData.boosters.hammer <= 0) {
-          diagLog('HM skip cnt=0');
+          promptBoosterAd('hammer', '해머');
           return;
         }
         hammerMode = !hammerMode;
@@ -2191,8 +2365,8 @@
       }
 
       function useHint() {
-        if (gameOver || stageCompleted) {
-          diagLog(`HT skip go=${gameOver} clr=${stageCompleted}`);
+        if (gameOver || stageCompleted || adActive) {
+          diagLog(`HT skip go=${gameOver} clr=${stageCompleted} ad=${adActive}`);
           return;
         }
         // 이미 유효한 힌트가 표시 중이면 추가 차감 없이 다시 강조
@@ -2210,7 +2384,10 @@
           updateUI(false);
           return;
         }
-        if (saveData.boosters.hint <= 0) { diagLog('HT skip cnt=0'); return; }
+        if (saveData.boosters.hint <= 0) {
+          promptBoosterAd('hint', '힌트');
+          return;
+        }
         const move = findBestHintMove();
         if (!move) {
           sound.invalid();
@@ -2310,14 +2487,22 @@
           saveData.maxUnlocked = currentLevel + 1;
         }
 
-        // 보스/슈퍼 보상 지급
-        let rewardText = '';
+        // 레벨 클리어 보상: 사용한 부스터를 기본 개수(3/3/3)로 복구 (보상으로 더 모아둔 건 유지)
+        let refilledAny = false;
+        for (const k of ['shuffle', 'hammer', 'hint']) {
+          if (saveData.boosters[k] < BASE_BOOSTERS[k]) {
+            saveData.boosters[k] = BASE_BOOSTERS[k];
+            refilledAny = true;
+          }
+        }
+        // 보스/슈퍼 추가 보상
+        let rewardText = refilledAny ? '부스터 3 / 3 / 3 복구 완료!' : '부스터 보유량 유지!';
         if (levelCfg.reward === 'hammer') {
           saveData.boosters.hammer++;
-          rewardText = '보스 보상: 해머 +1';
+          rewardText = refilledAny ? '부스터 3/3/3 복구 + 해머 +1' : '보스 보상: 해머 +1';
         } else if (levelCfg.reward === 'shuffle') {
           saveData.boosters.shuffle++;
-          rewardText = '하드 클리어 보상: 셔플 +1';
+          rewardText = refilledAny ? '부스터 3/3/3 복구 + 셔플 +1' : '하드 보상: 셔플 +1';
         }
         persistSave();
 
@@ -2373,10 +2558,13 @@
       function triggerGameFail(reason = 'blocks') {
         if (gameOver || stageCompleted) return;
         gameOver = true;
+        gameFailReason = reason;
+        // 게임 아웃 시 부스터는 초기화하지 않음! (광고 이어하기 / 0개 AD 충전 가치 유지)
         if (mode === 'level') {
           saveData.fails[currentLevel] = (saveData.fails[currentLevel] || 0) + 1;
           persistSave();
         }
+        updateUI(false);
         setTimeout(() => {
           if (!gameOver || stageCompleted) return;
           sound.gameOver();
@@ -2399,11 +2587,56 @@
             finalMetricLabel.textContent = '최종 점수';
             finalScoreEl.textContent = score.toLocaleString();
           }
+          failContinueAdBtn.textContent = reason === 'moves'
+            ? '▶ 광고 보고 이동 +5회 이어하기'
+            : '▶ 광고 보고 블록 정리 + 이어하기';
           statMaxCombo.textContent = `×${maxCombo}`;
           statLines.textContent = totalLines.toLocaleString();
           statPieces.textContent = totalPieces.toLocaleString();
           gameOverOverlay.classList.remove('hidden');
         }, 320);
+      }
+
+      function continueAfterRewardedAd() {
+        gameOverOverlay.classList.add('hidden');
+        const title = gameFailReason === 'moves' ? '이동 횟수 +5회 충전' : '이어하기 보상';
+        const sub = gameFailReason === 'moves'
+          ? '짧은 광고 시청 후 바로 이어서 플레이합니다'
+          : '광고 시청 후 방해 블록 정리 + 새 블록 제공!';
+        showRewardedAd(title, sub, () => {
+          gameOver = false;
+          if (gameFailReason === 'moves' && movesLeft !== null) {
+            movesLeft += 5;
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, '이동 +5회!', '#FDE047', 18);
+            diagLog('AD continue moves+5');
+          } else {
+            // 배치된 일반 블록 중 최대 4칸을 비우고, 바로 놓을 수 있는 작은 블록으로 트레이 교체
+            const playerCells = [];
+            for (let r = 0; r < 8; r++) {
+              for (let c = 0; c < 8; c++) {
+                if (grid[r][c] !== null && grid[r][c] !== OBSTACLE_ID) playerCells.push([r, c]);
+              }
+            }
+            for (let i = playerCells.length - 1; i > 0; i--) {
+              const j = Math.floor(Math.random() * (i + 1));
+              [playerCells[i], playerCells[j]] = [playerCells[j], playerCells[i]];
+            }
+            const cleared = playerCells.slice(0, 4);
+            for (const [r, c] of cleared) {
+              spawnCellParticles(r, c, PALETTE[grid[r][c]].light, 6);
+              grid[r][c] = null;
+            }
+            const now = performance.now();
+            const dot = SHAPES.find(s => s.id === 'dot');
+            const h2 = SHAPES.find(s => s.id === 'h2');
+            const v2 = SHAPES.find(s => s.id === 'v2');
+            tray = [dot, h2, v2].map((sh, i) => makeTrayPiece(canFitAnywhere(grid, sh) ? sh : dot, pickColorIndex(), now + i * 65));
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, '이어하기!', '#FDE047', 18);
+            diagLog(`AD continue cleared=${cleared.length}`);
+          }
+          sound.hint();
+          updateUI(false);
+        });
       }
 
       function placePiece(trayIdx, row, col) {
@@ -3364,7 +3597,7 @@
       }
 
       function startDrag(inputKey, inputType, clientX, clientY) {
-        if (gameOver || stageCompleted || drag) return false;
+        if (gameOver || stageCompleted || drag || adActive) return false;
         if (!hubOverlay.classList.contains('hidden')) return false;
         sound.ensureCtx();
         const pt = getCanvasPoint(clientX, clientY);
@@ -3481,6 +3714,7 @@
       hubBtn.addEventListener('click', () => openHub('map'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
       clearMapBtn.addEventListener('click', () => { stageClearOverlay.classList.add('hidden'); openHub('map'); });
+      failContinueAdBtn.addEventListener('click', continueAfterRewardedAd);
       failMapBtn.addEventListener('click', () => { gameOverOverlay.classList.add('hidden'); openHub('map'); });
       closeHubBtn.addEventListener('click', () => { sound.uiClick(); hubOverlay.classList.add('hidden'); });
       hubTabMap.addEventListener('click', () => { hubTab = 'map'; sound.uiClick(); renderHubContent(); });
@@ -3518,6 +3752,10 @@
       computeLayout();
       updateSoundButton();
       loadLevel(currentLevel);
+      if (dailyRefilledOnBoot) {
+        spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.44, '일일 충전! 부스터 3/3/3', '#FDE047', 16);
+        diagLog('일일 첫 접속 최소 충전 완료 (3/3/3)');
+      }
       requestAnimationFrame(render);
     })();
   </script>
