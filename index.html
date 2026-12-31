@@ -1056,7 +1056,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.3</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.4</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1081,10 +1081,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.3 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.4 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.3 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.4 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1290,6 +1290,7 @@
         { id: 'card_17', title: '빨간 목도리 펭귄',   subtitle: '포근한 눈 이글루 앞', en: 'Red Scarf Penguin', ja: '赤いマフラーのペンギン', zh: '红围巾企鹅', 'zh-TW': '紅圍巾企鵝' },
         { id: 'card_18', title: '별빛 나무집 카페',   subtitle: '거대한 참나무 위의 불빛', en: 'Starlit Treehouse Cafe', ja: '星降るツリーハウス', zh: '星光树屋咖啡', 'zh-TW': '星光樹屋咖啡' },
         { id: 'card_19', title: '구름 위의 하늘성',   subtitle: '황금 노을 속 폭포 섬', en: 'Castle Above the Clouds', ja: '雲の上の天空城', zh: '云上天空城', 'zh-TW': '雲上天空城' },
+        { id: 'card_20', title: '토끼의 정원 티파티', subtitle: '수국 꽃밭의 오후 찻자리', en: 'Bunny Garden Tea Party', ja: 'うさぎのティーパーティー', zh: '兔子花园茶会', 'zh-TW': '兔子花園茶會' },
       ];
       function getArtUrl(id) { return `${ART_BASE_PATH}${id}.webp`; }
 
@@ -2268,7 +2269,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.3 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.4 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
