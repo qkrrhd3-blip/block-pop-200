@@ -1056,7 +1056,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.5</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.6</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1081,10 +1081,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.5 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.6 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.5 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.6 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1224,7 +1224,7 @@
 
     <!-- 하단 안내 -->
     <div class="footer-tip">
-      <span id="footerHintEl">드래그하거나 탭해서 봉인을 모두 여세요</span>
+      <span id="footerHintEl"></span>
       <span id="bestLinesEl" style="font-variant-numeric:tabular-nums;flex-shrink:0;">지운 줄 0</span>
     </div>
   </div>
@@ -2271,7 +2271,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.5 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.6 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2943,7 +2943,7 @@
         if (mode === 'level' && levelCfg.iceCount > 0 && currentLevel === 16) {
           footerHintEl.textContent = t('footerIceTip');
         } else {
-          footerHintEl.textContent = t('footerDefault');
+          footerHintEl.textContent = '';
         }
       }
 
