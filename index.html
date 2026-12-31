@@ -915,7 +915,7 @@
         <div class="logo-badge">B</div>
         <div style="min-width: 0;">
           <h1 class="brand-title" style="display:inline-block;">블록 팝 200</h1>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.7</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.8</button>
           <p id="subtitleEl" class="brand-sub">물결형 난이도 · 5레벨마다 엽서 완성</p>
         </div>
       </div>
@@ -937,37 +937,19 @@
             <line x1="17" y1="9" x2="23" y2="15"></line>
           </svg>
         </button>
-        <button id="restartBtn" class="jewel-btn" type="button" title="레벨 다시 시작" aria-label="다시 시작">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
-            <path d="M3 3v5h5"></path>
-          </svg>
-        </button>
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v2.7 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v2.8 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v2.7 | ERR:0 | 초기화 중</span>
+        <span id="diagStatusEl">v2.8 | ERR:0 | 초기화 중</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
         </div>
       </div>
       <div id="diagEventEl">EV: 대기 중</div>
-    </div>
-
-    <!-- 모드 전환 -->
-    <div class="mode-switch" role="tablist">
-      <button id="modeLevelBtn" class="mode-tab active" type="button" role="tab" aria-selected="true">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
-        <span>레벨 200</span>
-      </button>
-      <button id="modeClassicBtn" class="mode-tab" type="button" role="tab" aria-selected="false">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M18.178 8c5.096 0 5.096 8 0 8-5.095 0-7.133-8-12.739-8-4.585 0-4.585 8 0 8 5.606 0 7.644-8 12.74-8z"/></svg>
-        <span>클래식 무한</span>
-      </button>
     </div>
 
     <!-- 레벨 모드 HUD -->
@@ -991,27 +973,6 @@
         </div>
         <span id="revealCountEl" class="progress-count">0 / 16</span>
         <span id="chapterDotsEl" class="chapter-dots" title="챕터 엽서 진행"></span>
-      </div>
-    </div>
-
-    <!-- 클래식 모드 HUD -->
-    <div id="classicHud" class="classic-hud hidden">
-      <div class="classic-box">
-        <div class="classic-label">최고 점수</div>
-        <div id="bestScoreEl" class="classic-val">0</div>
-      </div>
-      <div class="classic-box">
-        <div class="classic-label">현재 점수</div>
-        <div id="scoreEl" class="classic-val big">0</div>
-      </div>
-      <div class="classic-box">
-        <div class="classic-label">콤보</div>
-        <div>
-          <span id="comboEl" class="classic-val" style="font-size:17px;">×0</span>
-          <span id="graceDots" class="grace-dots">
-            <span class="grace-dot"></span><span class="grace-dot"></span><span class="grace-dot"></span>
-          </span>
-        </div>
       </div>
     </div>
 
@@ -1583,7 +1544,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v2.7 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v2.8 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -1608,11 +1569,7 @@
       const soundBtn = document.getElementById('soundBtn');
       const soundOnIcon = document.getElementById('soundOnIcon');
       const soundOffIcon = document.getElementById('soundOffIcon');
-      const restartBtn = document.getElementById('restartBtn');
-      const modeLevelBtn = document.getElementById('modeLevelBtn');
-      const modeClassicBtn = document.getElementById('modeClassicBtn');
       const levelHud = document.getElementById('levelHud');
-      const classicHud = document.getElementById('classicHud');
       const levelChipBtn = document.getElementById('levelChipBtn');
       const diffTagEl = document.getElementById('diffTagEl');
       const ddaTagEl = document.getElementById('ddaTagEl');
@@ -1623,10 +1580,6 @@
       const progressFill = document.getElementById('progressFill');
       const revealCountEl = document.getElementById('revealCountEl');
       const chapterDotsEl = document.getElementById('chapterDotsEl');
-      const bestScoreEl = document.getElementById('bestScoreEl');
-      const scoreEl = document.getElementById('scoreEl');
-      const comboEl = document.getElementById('comboEl');
-      const graceDotsEl = document.getElementById('graceDots');
       const bestLinesEl = document.getElementById('bestLinesEl');
       const footerHintEl = document.getElementById('footerHintEl');
       const shuffleBtn = document.getElementById('shuffleBtn');
@@ -2140,67 +2093,48 @@
       }
 
       function updateUI(animateScore = false) {
-        const isLvl = mode === 'level';
-        modeLevelBtn.classList.toggle('active', isLvl);
-        modeClassicBtn.classList.toggle('active', !isLvl);
-        levelHud.classList.toggle('hidden', !isLvl);
-        classicHud.classList.toggle('hidden', isLvl);
-        subtitleEl.textContent = isLvl
-          ? `${levelCfg.tierName} 구간 · 시즌 ${levelCfg.season} · 챕터 ${levelCfg.chapterIdx + 1}`
-          : '끝없는 8×8 하이스코어 도전';
+        levelHud.classList.remove('hidden');
+        subtitleEl.textContent = `${levelCfg.tierName} 구간 · 시즌 ${levelCfg.season} · 챕터 ${levelCfg.chapterIdx + 1}`;
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
         bestLinesEl.textContent = `지운 줄 ${totalLines}`;
 
-        if (isLvl) {
-          levelChipBtn.textContent = `LV ${currentLevel} ▾`;
-          levelChipBtn.classList.toggle('hard', levelCfg.isHard);
-          if (levelCfg.isSuper) {
-            diffTagEl.textContent = 'BOSS';
-            diffTagEl.className = 'tag-pill tag-boss';
-          } else if (levelCfg.isBoss) {
-            diffTagEl.textContent = 'HARD';
-            diffTagEl.className = 'tag-pill tag-hard';
-          } else {
-            diffTagEl.className = 'tag-pill hidden';
-          }
-          ddaTagEl.classList.toggle('hidden', !isDdaActive());
-          stageTitleEl.textContent = levelCfg.art.title;
-
-          if (movesLeft !== null) {
-            movesPillEl.classList.remove('hidden');
-            movesPillEl.textContent = `남은 ${movesLeft}`;
-            movesPillEl.classList.toggle('low', movesLeft <= 5);
-          } else {
-            movesPillEl.classList.add('hidden');
-          }
-
-          picScoreEl.textContent = score.toLocaleString();
-          picComboEl.textContent = `×${combo}`;
-          picComboEl.classList.toggle('lit', combo > 0);
-          const clearedLayers = Math.max(0, initialSealLayers - remainingSealLayers);
-          progressFill.style.width = `${initialSealLayers > 0 ? Math.round((clearedLayers / initialSealLayers) * 100) : 100}%`;
-          revealCountEl.textContent = `남은 ${remainingSealLayers}`;
-
-          // 챕터 5개 도트
-          const chStart = levelCfg.chapterIdx * LEVELS_PER_CHAPTER + 1;
-          chapterDotsEl.innerHTML = '';
-          for (let i = 0; i < LEVELS_PER_CHAPTER; i++) {
-            const dot = document.createElement('span');
-            const l = chStart + i;
-            dot.className = 'ch-dot' + (saveData.stars[l] ? ' done' : '') + (l === currentLevel ? ' cur' : '');
-            chapterDotsEl.appendChild(dot);
-          }
+        levelChipBtn.textContent = `LV ${currentLevel} ▾`;
+        levelChipBtn.classList.toggle('hard', levelCfg.isHard);
+        if (levelCfg.isSuper) {
+          diffTagEl.textContent = 'BOSS';
+          diffTagEl.className = 'tag-pill tag-boss';
+        } else if (levelCfg.isBoss) {
+          diffTagEl.textContent = 'HARD';
+          diffTagEl.className = 'tag-pill tag-hard';
         } else {
-          bestScoreEl.textContent = classicBest.toLocaleString();
-          comboEl.textContent = `×${combo}`;
-          comboEl.style.color = combo > 0 ? '#fde047' : '#fff';
-          const dots = graceDotsEl.children;
-          for (let i = 0; i < dots.length; i++) dots[i].classList.toggle('on', combo > 0 && i < comboGrace);
-          if (animateScore) {
-            scoreEl.classList.remove('score-pop');
-            void scoreEl.offsetWidth;
-            scoreEl.classList.add('score-pop');
-          }
+          diffTagEl.className = 'tag-pill hidden';
+        }
+        ddaTagEl.classList.toggle('hidden', !isDdaActive());
+        stageTitleEl.textContent = levelCfg.art.title;
+
+        if (movesLeft !== null) {
+          movesPillEl.classList.remove('hidden');
+          movesPillEl.textContent = `남은 ${movesLeft}`;
+          movesPillEl.classList.toggle('low', movesLeft <= 5);
+        } else {
+          movesPillEl.classList.add('hidden');
+        }
+
+        picScoreEl.textContent = score.toLocaleString();
+        picComboEl.textContent = `×${combo}`;
+        picComboEl.classList.toggle('lit', combo > 0);
+        const clearedLayers = Math.max(0, initialSealLayers - remainingSealLayers);
+        progressFill.style.width = `${initialSealLayers > 0 ? Math.round((clearedLayers / initialSealLayers) * 100) : 100}%`;
+        revealCountEl.textContent = `남은 ${remainingSealLayers}`;
+
+        // 챕터 5개 도트
+        const chStart = levelCfg.chapterIdx * LEVELS_PER_CHAPTER + 1;
+        chapterDotsEl.innerHTML = '';
+        for (let i = 0; i < LEVELS_PER_CHAPTER; i++) {
+          const dot = document.createElement('span');
+          const l = chStart + i;
+          dot.className = 'ch-dot' + (saveData.stars[l] ? ' done' : '') + (l === currentLevel ? ' cur' : '');
+          chapterDotsEl.appendChild(dot);
         }
 
         const hasTargets = grid.some(r => r.some(v => v !== null)) || (mode === 'level' && remainingSealLayers > 0);
@@ -2818,7 +2752,6 @@
         stageCompleted = false;
         score = 0;
         displayScore = 0;
-        scoreEl.textContent = '0';
         picScoreEl.textContent = '0';
         combo = 0;
         comboGrace = 0;
@@ -2845,12 +2778,6 @@
         tray = generateSmartTray(3);
         updateUI(false);
         sound.uiClick();
-      }
-
-      function setMode(nextMode) {
-        if (mode === nextMode) return;
-        mode = nextMode;
-        loadLevel(currentLevel);
       }
 
       // ============================================================
@@ -2959,7 +2886,7 @@
       // ============================================================
       function computeLayout() {
         const stageW = Math.max(260, Math.min(440, canvasStage.clientWidth || 440));
-        const availH = window.innerHeight ? Math.max(360, window.innerHeight - 238) : 580;
+        const availH = window.innerHeight ? Math.max(360, window.innerHeight - 196) : 600;
         const maxBoardByH = Math.floor((availH - 14) / 1.29);
         const boardSize = Math.max(244, Math.min(Math.floor(stageW), maxBoardByH));
         const boardPad = Math.max(8, Math.round(boardSize * 0.028));
@@ -3134,11 +3061,9 @@
         if (displayScore < score) {
           displayScore += Math.max(1, Math.ceil((score - displayScore) * 0.22));
           if (displayScore > score) displayScore = score;
-          scoreEl.textContent = displayScore.toLocaleString();
           picScoreEl.textContent = displayScore.toLocaleString();
         } else if (displayScore > score) {
           displayScore = score;
-          scoreEl.textContent = displayScore.toLocaleString();
           picScoreEl.textContent = displayScore.toLocaleString();
         }
         if (comboGlow > 0) comboGlow = Math.max(0, comboGlow - dt / 1800);
@@ -3699,10 +3624,7 @@
 
       // UI 이벤트
       soundBtn.addEventListener('click', () => { sound.toggle(); updateSoundButton(); });
-      restartBtn.addEventListener('click', () => loadLevel(currentLevel));
       playAgainBtn.addEventListener('click', () => loadLevel(currentLevel));
-      modeLevelBtn.addEventListener('click', () => setMode('level'));
-      modeClassicBtn.addEventListener('click', () => setMode('classic'));
       hubBtn.addEventListener('click', () => openHub('map'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
       clearMapBtn.addEventListener('click', () => { stageClearOverlay.classList.add('hidden'); openHub('map'); });
