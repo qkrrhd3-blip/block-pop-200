@@ -1056,7 +1056,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.1</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.2</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1081,10 +1081,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.1 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.2 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.1 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.2 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1359,11 +1359,11 @@
           clearRibbonBoss: '👑 BOSS Clear!',
           clearRibbonNew: '🖼 New Card!',
           clearRibbonDone: '✨ Level Clear!',
-          clearRibbonCrown: '👑 50-Card Complete!',
+          clearRibbonCrown: '👑 50-Card Complete! (Round {round})',
           rewardLv10: 'LV 10 Milestone: Hammer +1',
           rewardLv5: 'LV 5 Milestone: Shuffle +1',
           rewardLv3: 'LV 3 Milestone: Hint +1',
-          rewardCollection: '50-Card Reward: All Boosters +{n} & 👑',
+          rewardCollection: '50-Card Reward (#{round}): All +{n} & Album Reset!',
           badgeHammer: 'HM',
           badgeShuffle: 'SH',
           badgeHint: 'HT',
@@ -1405,8 +1405,8 @@
           tier5: 'Master',
           tier6: 'Grandmaster',
           colTitle: '50-Card Collection',
-          colClaimed: '👑 Reward Claimed! (+{n} each)',
-          colReward: 'Reward at {target}: Shuffle, Hammer & Hint +{n} + 👑 Crown',
+          colRoundInfo: 'Round {round} · Completed ×{done} (resets to 0/{target})',
+          colReward: 'Every {target} cards: Shuffle, Hammer & Hint +{n} + 👑, then resets & repeats!',
           colAvailNote: 'Currently {avail}/{target} art cards available · +{rem} coming soon',
           cardDone: 'Collected',
           cardLocked: 'Locked',
@@ -1459,11 +1459,11 @@
           clearRibbonBoss: '👑 BOSS 클리어!',
           clearRibbonNew: '🖼 새 카드 획득!',
           clearRibbonDone: '✨ 레벨 클리어!',
-          clearRibbonCrown: '👑 50장 완성 보상!',
+          clearRibbonCrown: '👑 50장 완성! ({round}회차 보상)',
           rewardLv10: '10단계 클리어 보상: 해머 +1',
           rewardLv5: '5단계 클리어 보상: 셔플 +1',
           rewardLv3: '3단계 클리어 보상: 힌트 +1',
-          rewardCollection: '50장 완성 보상: 부스터 각 +{n} & 👑',
+          rewardCollection: '{round}회차 50장 보상: 부스터 각 +{n} & 도감 초기화!',
           badgeHammer: '해머',
           badgeShuffle: '셔플',
           badgeHint: '힌트',
@@ -1505,8 +1505,8 @@
           tier5: '마스터',
           tier6: '그랜드마스터',
           colTitle: '50장 카드 수집 보상',
-          colClaimed: '👑 보상 수령 완료! (각 +{n})',
-          colReward: '{target}장 완성 시 셔플·해머·힌트 각 +{n} & 👑 왕관 배지 지급',
+          colRoundInfo: '{round}회차 수집 중 · 누적 완성 {done}회 (완성 시 0/{target} 초기화)',
+          colReward: '{target}장 완성마다 부스터 각 +{n} & 👑 지급 후 도감 초기화·반복!',
           colAvailNote: '현재 일러스트 {avail}/{target}장 적용 · 나머지 {rem}장 순차 추가 예정',
           cardDone: '수집',
           cardLocked: '미수집',
@@ -1549,11 +1549,11 @@
           clearRibbonBoss: '👑 BOSS クリア!',
           clearRibbonNew: '🖼 新カード獲得!',
           clearRibbonDone: '✨ クリア!',
-          clearRibbonCrown: '👑 50枚コンプリート!',
+          clearRibbonCrown: '👑 50枚達成! ({round}周目報酬)',
           rewardLv10: '10段階報酬: ハンマー +1',
           rewardLv5: '5段階報酬: シャッフル +1',
           rewardLv3: '3段階報酬: ヒント +1',
-          rewardCollection: '50枚報酬: 各ブースター +{n} & 👑',
+          rewardCollection: '{round}周目報酬: 各 +{n} & 図鑑リセット!',
           badgeHammer: '槌',
           badgeShuffle: '入替',
           badgeHint: '助',
@@ -1582,8 +1582,8 @@
           openCells: '+{open} 開放',
           tier1: '入門', tier2: '基礎', tier3: '応用', tier4: '熟練', tier5: 'マスター', tier6: 'グランド',
           colTitle: '50枚コンプリート報酬',
-          colClaimed: '👑 報酬受取済! (各 +{n})',
-          colReward: '{target}枚達成で各ブースター +{n} & 👑',
+          colRoundInfo: '{round}周目 · 累計達成 {done}回 (達成で0/{target}にリセット)',
+          colReward: '{target}枚ごとに各 +{n} & 👑 獲得、図鑑リセットで繰り返し!',
           colAvailNote: '現在 {avail}/{target}枚実装済 · 残り{rem}枚順次追加',
           cardDone: '収集済',
           cardLocked: '未収集',
@@ -1616,9 +1616,9 @@
           levelMapBtn: '关卡地图', nextLevel: '下一关 →', replayLv1: '重玩 LV 1', retry: '重试',
           clearTitle: 'LV {n} 通关', clearSub: '{card} · {collected}/{target}',
           clearRibbonBoss: '👑 BOSS 通关!', clearRibbonNew: '🖼 获得新卡!', clearRibbonDone: '✨ 过关!',
-          clearRibbonCrown: '👑 集齐50张奖励!',
+          clearRibbonCrown: '👑 集齐50张! (第{round}轮)',
           rewardLv10: '10关奖励：锤子 +1', rewardLv5: '5关奖励：刷新 +1', rewardLv3: '3关奖励：提示 +1',
-          rewardCollection: '50张收集奖励：道具各 +{n} & 👑',
+          rewardCollection: '第{round}轮奖励：道具各 +{n} & 图鉴重置!',
           badgeHammer: '锤', badgeShuffle: '刷', badgeHint: '提',
           failMoves: '步数已用完！', failBlocks: '没有可放置的位置',
           failSubDda: '下次挑战将自动提供幸运辅助方块！',
@@ -1631,8 +1631,8 @@
           hammerTap: '点击发光格子!', hammerTrayTitle: '点击棋盘上发光的格子!', hammerTraySub: '再次点击锤子取消',
           hintTap: '点这里!', hintRec: '推荐位置!', hintNone: '无处可放!',
           tier1: '入门', tier2: '基础', tier3: '进阶', tier4: '熟练', tier5: '大师', tier6: '宗师',
-          colTitle: '50张集齐奖励', colClaimed: '👑 已领取奖励! (各 +{n})',
-          colReward: '集齐{target}张奖励：道具各 +{n} & 👑',
+          colTitle: '50张集齐奖励', colRoundInfo: '第{round}轮 · 已完成 {done} 轮 (重置后循环)',
+          colReward: '每集齐{target}张：道具各 +{n} & 👑，重置图鉴继续收集!',
           colAvailNote: '当前开放 {avail}/{target} 张 · 其余 {rem} 张陆续更新',
           cardDone: '已收集', cardLocked: '未收集',
           randomNote: '每关随机出现卡片（优先未收集）',
@@ -1654,16 +1654,16 @@
           score: '分數', pieces: '方塊', maxCombo: '最高連擊', lines: '消除行數',
           levelMapBtn: '關卡地圖', nextLevel: '下一關 →', retry: '重試',
           clearTitle: 'LV {n} 通關', clearRibbonNew: '🖼 獲得新卡!', clearRibbonDone: '✨ 過關!',
-          clearRibbonCrown: '👑 集滿50張獎勵!',
+          clearRibbonCrown: '👑 集滿50張! (第{round}輪)',
           rewardLv10: '10關獎勵：鐵鎚 +1', rewardLv5: '5關獎勵：重排 +1', rewardLv3: '3關獎勵：提示 +1',
-          rewardCollection: '50張收集獎勵：道具各 +{n} & 👑',
+          rewardCollection: '第{round}輪獎勵：道具各 +{n} & 圖鑑重置!',
           badgeHammer: '鎚', badgeShuffle: '排', badgeHint: '提',
           failMoves: '步數已用完！', failBlocks: '沒有可放置的位置',
           failAdMoves: '▶ 看廣告 +5 步繼續', failAdBlocks: '▶ 看廣告清理並繼續',
           adBadge: '▶ 獎勵廣告 (測試模式)', adCancel: '關閉 (無獎勵)',
           dailyRefill: '每日登入補滿! 3/3/3',
           cardDone: '已收集', cardLocked: '未收集',
-          colTitle: '50張集滿獎勵', colReward: '集滿{target}張獎勵：道具各 +{n} & 👑',
+          colTitle: '50張集滿獎勵', colRoundInfo: '第{round}輪 · 已完成 {done} 輪', colReward: '每集滿{target}張：道具各 +{n} & 👑，重置圖鑑循環收集!',
           colAvailNote: '目前開放 {avail}/{target} 張 · 其餘 {rem} 張陸續更新',
           randomNote: '每關隨機出現卡片（優先未收集）',
         },
@@ -1680,7 +1680,7 @@
           levelMapBtn: 'Mapa', nextLevel: 'Siguiente →', retry: 'Reintentar',
           clearTitle: 'LV {n} Superado', failMoves: '¡Sin movimientos!', failBlocks: 'Sin espacio',
           failAdMoves: '▶ Ver anuncio: +5 movimientos', failAdBlocks: '▶ Ver anuncio: Continuar',
-          colTitle: 'Recompensa 50 cartas', colReward: 'Al reunir {target}: potenciadores +{n} y 👑',
+          colTitle: 'Recompensa 50 cartas', colReward: 'Cada {target} cartas: bonus +{n}, reinicia y repite!',
           cardDone: 'Obtenida', cardLocked: 'Bloqueada', randomNote: 'Cartas aleatorias en cada nivel',
         },
         pt: {
@@ -1696,7 +1696,7 @@
           levelMapBtn: 'Mapa', nextLevel: 'Próximo →', retry: 'Tentar novamente',
           clearTitle: 'LV {n} Concluído', failMoves: 'Sem movimentos!', failBlocks: 'Sem espaço',
           failAdMoves: '▶ Ver anúncio: +5 jogadas', failAdBlocks: '▶ Ver anúncio: Continuar',
-          colTitle: 'Recompensa 50 cartas', colReward: 'Com {target}: reforços +{n} e 👑',
+          colTitle: 'Recompensa 50 cartas', colReward: 'A cada {target} cartas: reforços +{n}, reinicia e repete!',
           cardDone: 'Coletada', cardLocked: 'Bloqueada', randomNote: 'Cartas aleatórias a cada nível',
         },
         fr: {
@@ -1712,7 +1712,7 @@
           levelMapBtn: 'Carte', nextLevel: 'Suivant →', retry: 'Réessayer',
           clearTitle: 'LV {n} Réussi', failMoves: 'Plus de coups !', failBlocks: 'Plus de place',
           failAdMoves: '▶ Pub : +5 coups', failAdBlocks: '▶ Pub : Continuer',
-          colTitle: 'Récompense 50 cartes', colReward: 'À {target} cartes : bonus +{n} & 👑',
+          colTitle: 'Récompense 50 cartes', colReward: 'Toutes les {target} cartes : bonus +{n}, réinitialise et répète !',
           cardDone: 'Obtenue', cardLocked: 'Verrouillée', randomNote: 'Cartes aléatoires à chaque niveau',
         },
         de: {
@@ -1728,7 +1728,7 @@
           levelMapBtn: 'Karte', nextLevel: 'Weiter →', retry: 'Nochmal',
           clearTitle: 'LV {n} Geschafft', failMoves: 'Keine Züge mehr!', failBlocks: 'Kein Platz mehr',
           failAdMoves: '▶ Werbung: +5 Züge', failAdBlocks: '▶ Werbung: Weiter',
-          colTitle: '50-Karten-Belohnung', colReward: 'Bei {target} Karten: Booster +{n} & 👑',
+          colTitle: '50-Karten-Belohnung', colReward: 'Alle {target} Karten: Booster +{n}, Reset & Wiederholen!',
           cardDone: 'Gesammelt', cardLocked: 'Gesperrt', randomNote: 'Zufällige Karten in jedem Level',
         },
         vi: {
@@ -1744,7 +1744,7 @@
           levelMapBtn: 'Bản đồ', nextLevel: 'Tiếp →', retry: 'Chơi lại',
           clearTitle: 'Qua LV {n}', failMoves: 'Hết lượt!', failBlocks: 'Không còn chỗ',
           failAdMoves: '▶ Xem quảng cáo: +5 lượt', failAdBlocks: '▶ Xem quảng cáo: Tiếp tục',
-          colTitle: 'Thưởng 50 thẻ', colReward: 'Đủ {target} thẻ: vật phẩm +{n} & 👑',
+          colTitle: 'Thưởng 50 thẻ', colReward: 'Mỗi {target} thẻ: vật phẩm +{n}, làm mới & lặp lại!',
           cardDone: 'Đã có', cardLocked: 'Chưa mở', randomNote: 'Thẻ xuất hiện ngẫu nhiên mỗi cấp',
         },
         id: {
@@ -1760,7 +1760,7 @@
           levelMapBtn: 'Peta', nextLevel: 'Lanjut →', retry: 'Coba Lagi',
           clearTitle: 'LV {n} Selesai', failMoves: 'Langkah Habis!', failBlocks: 'Tidak Ada Ruang',
           failAdMoves: '▶ Iklan: +5 Langkah', failAdBlocks: '▶ Iklan: Lanjutkan',
-          colTitle: 'Hadiah 50 Kartu', colReward: 'Kumpulkan {target}: booster +{n} & 👑',
+          colTitle: 'Hadiah 50 Kartu', colReward: 'Tiap {target} kartu: booster +{n}, reset & ulangi!',
           cardDone: 'Terkumpul', cardLocked: 'Terkunci', randomNote: 'Kartu acak muncul di tiap level',
         },
         th: {
@@ -1776,7 +1776,7 @@
           levelMapBtn: 'แผนที่', nextLevel: 'ถัดไป →', retry: 'ลองใหม่',
           clearTitle: 'ผ่าน LV {n}', failMoves: 'ตาหมดแล้ว!', failBlocks: 'ไม่มีที่วาง',
           failAdMoves: '▶ ดูโฆษณา: +5 ตา', failAdBlocks: '▶ ดูโฆษณา: เล่นต่อ',
-          colTitle: 'รางวัล 50 การ์ด', colReward: 'ครบ {target} ใบ: ไอเทม +{n} & 👑',
+          colTitle: 'รางวัล 50 การ์ด', colReward: 'ทุก {target} ใบ: ไอเทม +{n} รีเซ็ตและสะสมซ้ำได้!',
           cardDone: 'เก็บแล้ว', cardLocked: 'ยังไม่เปิด', randomNote: 'การ์ดสุ่มจะปรากฏในแต่ละด่าน',
         },
       };
@@ -2268,7 +2268,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.1 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.2 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2413,7 +2413,9 @@
               levelCards,                        // { [level]: artId }
               collectedCards,                    // string[] (unique artIds collected)
               lastCardId: typeof parsed.lastCardId === 'string' ? parsed.lastCardId : '',
-              collectionRewardClaimed: !!parsed.collectionRewardClaimed,
+              collectionRounds: (Number.isFinite(parsed.collectionRounds) && parsed.collectionRounds >= 0)
+                ? Math.floor(parsed.collectionRounds)
+                : (parsed.collectionRewardClaimed ? 1 : 0),
             };
           }
         } catch {}
@@ -2427,7 +2429,7 @@
           levelCards: {},
           collectedCards: [],
           lastCardId: '',
-          collectionRewardClaimed: false,
+          collectionRounds: 0,
         };
       }
 
@@ -2489,6 +2491,13 @@
         return chosen;
       }
 
+      function updateCrownBadge() {
+        const rounds = saveData.collectionRounds || 0;
+        crownBadge.classList.toggle('hidden', rounds <= 0);
+        crownBadge.textContent = rounds >= 2 ? `👑×${rounds}` : '👑';
+        crownBadge.title = rounds > 0 ? `${t('crownTip')} ×${rounds}` : t('crownTip');
+      }
+
       function populateLangSelect() {
         if (!langSelect) return;
         langSelect.innerHTML = '';
@@ -2505,8 +2514,7 @@
         document.documentElement.lang = curLang;
         document.title = t('appName');
         brandTitleEl.textContent = t('appName');
-        crownBadge.title = t('crownTip');
-        crownBadge.classList.toggle('hidden', !saveData.collectionRewardClaimed);
+        updateCrownBadge();
         diagToggleBtn.title = t('diagTip');
         diagRefillBtn.textContent = t('diagRefill');
         diagCloseBtn.textContent = t('diagClose');
@@ -2943,7 +2951,7 @@
         subtitleEl.textContent = t('appSub', { tier: tierLabel, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
         bestLinesEl.textContent = t('linesCount', { n: totalLines });
-        crownBadge.classList.toggle('hidden', !saveData.collectionRewardClaimed);
+        updateCrownBadge();
         hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
 
         levelChipBtn.textContent = `LV ${currentLevel} ▾`;
@@ -3293,15 +3301,18 @@
           rewards.push(t('rewardLv3'));
         }
 
-        // 50장 전체 수집 달성 시 1회 마스터 보상 (부스터 각 +10 & 왕관 배지)
+        // 50장 전체 수집 달성 시 보상(+10씩 & 왕관 누적) 지급 후 도감 초기화하여 반복 수집!
         let justCompletedCollection = false;
-        if (saveData.collectedCards.length >= COLLECTION_TARGET && !saveData.collectionRewardClaimed) {
-          saveData.collectionRewardClaimed = true;
+        let completedRoundNum = 0;
+        if (saveData.collectedCards.length >= COLLECTION_TARGET) {
+          saveData.collectionRounds = (saveData.collectionRounds || 0) + 1;
+          completedRoundNum = saveData.collectionRounds;
           saveData.boosters.shuffle += COLLECTION_REWARD_EACH;
           saveData.boosters.hammer += COLLECTION_REWARD_EACH;
           saveData.boosters.hint += COLLECTION_REWARD_EACH;
+          saveData.collectedCards = []; // 도감 초기화 → 다시 0/50부터 수집 반복!
           justCompletedCollection = true;
-          rewards.push(t('rewardCollection', { n: COLLECTION_REWARD_EACH }));
+          rewards.push(t('rewardCollection', { n: COLLECTION_REWARD_EACH, round: completedRoundNum }));
         }
         const rewardText = rewards.join(' · ');
         persistSave();
@@ -3326,7 +3337,7 @@
         setTimeout(() => {
           if (!stageCompleted || mode !== 'level') return;
           clearRibbonEl.textContent = justCompletedCollection
-            ? t('clearRibbonCrown')
+            ? t('clearRibbonCrown', { round: completedRoundNum })
             : levelCfg.isSuper
               ? t('clearRibbonBoss')
               : (isNewCard ? t('clearRibbonNew') : t('clearRibbonDone'));
@@ -3749,20 +3760,21 @@
           if (targetEl) setTimeout(() => targetEl.scrollIntoView({ block: 'center' }), 30);
         } else {
           const colCount = saveData.collectedCards.length;
+          const doneRounds = saveData.collectionRounds || 0;
+          const curRound = doneRounds + 1;
           const pct = Math.min(100, Math.round((colCount / COLLECTION_TARGET) * 100));
           const banner = document.createElement('div');
-          banner.className = 'collection-banner' + (saveData.collectionRewardClaimed ? ' claimed' : '');
+          banner.className = 'collection-banner' + (doneRounds > 0 ? ' claimed' : '');
           const avail = CHAPTER_ART.length;
           const rem = Math.max(0, COLLECTION_TARGET - avail);
           banner.innerHTML = `
             <div class="collection-top">
-              <span>${t('colTitle')}</span>
+              <span>${t('colTitle')}${doneRounds > 0 ? ` · 👑×${doneRounds}` : ''}</span>
               <span>${colCount} / ${COLLECTION_TARGET}</span>
             </div>
             <div class="collection-bar"><div class="collection-bar-fill" style="width:${pct}%"></div></div>
-            <div class="collection-desc">${saveData.collectionRewardClaimed
-              ? t('colClaimed', { n: COLLECTION_REWARD_EACH })
-              : t('colReward', { target: COLLECTION_TARGET, n: COLLECTION_REWARD_EACH })}</div>
+            <div class="collection-desc">${t('colReward', { target: COLLECTION_TARGET, n: COLLECTION_REWARD_EACH })}</div>
+            ${doneRounds > 0 ? `<div class="collection-note" style="color:#6ee7b7;">${t('colRoundInfo', { round: curRound, done: doneRounds, target: COLLECTION_TARGET })}</div>` : ''}
             ${rem > 0 ? `<div class="collection-note">${t('colAvailNote', { avail, target: COLLECTION_TARGET, rem })}</div>` : ''}
           `;
           hubScroll.appendChild(banner);
