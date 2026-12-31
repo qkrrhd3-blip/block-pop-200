@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>블록 팝 (BLOCK POP) — 200 레벨 에디션</title>
+  <title>블록팝</title>
   <style>
     :root {
       --bg-top: #1f375a;
@@ -958,6 +958,91 @@
       border: 1px solid rgba(255, 255, 255, 0.12);
     }
     .mini-toggle.on { background: rgba(16, 185, 129, 0.22); border-color: rgba(52, 211, 153, 0.5); color: #6ee7b7; }
+
+    .crown-badge {
+      display: inline-block;
+      margin-left: 3px;
+      font-size: 15px;
+      line-height: 1;
+      filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.7));
+      vertical-align: middle;
+    }
+
+    .lang-select {
+      height: 28px;
+      max-width: 96px;
+      padding: 0 6px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(15, 23, 42, 0.85);
+      color: #e2e8f0;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      outline: none;
+    }
+
+    .lvl-mystery {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.16), rgba(15, 23, 42, 0.65));
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 2px;
+      font-size: 9px;
+      font-weight: 900;
+      color: rgba(186, 230, 253, 0.42);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .collection-banner {
+      margin-bottom: 10px;
+      padding: 10px 11px;
+      border-radius: 13px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      background: linear-gradient(135deg, rgba(120, 53, 15, 0.45) 0%, rgba(15, 23, 42, 0.78) 100%);
+    }
+    .collection-banner.claimed {
+      border-color: rgba(52, 211, 153, 0.55);
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.5) 0%, rgba(15, 23, 42, 0.78) 100%);
+    }
+    .collection-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #fde68a;
+    }
+    .collection-bar {
+      height: 7px;
+      margin: 6px 0 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+    .collection-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f59e0b 0%, #fde047 100%);
+      transition: width 0.3s ease;
+    }
+    .collection-desc {
+      font-size: 10px;
+      font-weight: 700;
+      color: #cbd5e1;
+      line-height: 1.35;
+    }
+    .collection-note {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #93c5fd;
+      margin-top: 3px;
+    }
   </style>
 </head>
 <body>
@@ -969,9 +1054,10 @@
       <div class="brand-wrap">
         <div class="logo-badge">B</div>
         <div style="min-width: 0;">
-          <h1 class="brand-title" style="display:inline-block;">블록 팝 1000</h1>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.0</button>
-          <p id="subtitleEl" class="brand-sub">1,000레벨 · 19종 순차 카드</p>
+          <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
+          <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.1</button>
+          <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
 
@@ -995,10 +1081,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.0 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.1 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.0 | ERR:0 | 초기화 중</span>
+        <span id="diagStatusEl">v3.1 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1048,9 +1134,9 @@
           <p id="clearSubEl" class="modal-sub">밤하늘의 고양이 · 1/5</p>
           <div id="clearRewardChip" class="reward-chip hidden">🎁 클리어 보상 +1</div>
           <div class="stats-grid">
-            <div class="stat-tile"><div class="stat-k">점수</div><div id="clearScoreEl" class="stat-v">0</div></div>
-            <div class="stat-tile"><div class="stat-k">배치 블록</div><div id="clearPiecesEl" class="stat-v">0</div></div>
-            <div class="stat-tile"><div class="stat-k">최고 콤보</div><div id="clearComboEl" class="stat-v">×0</div></div>
+            <div class="stat-tile"><div id="clearScoreLabel" class="stat-k">점수</div><div id="clearScoreEl" class="stat-v">0</div></div>
+            <div class="stat-tile"><div id="clearPiecesLabel" class="stat-k">배치 블록</div><div id="clearPiecesEl" class="stat-v">0</div></div>
+            <div class="stat-tile"><div id="clearComboLabel" class="stat-k">최고 콤보</div><div id="clearComboEl" class="stat-v">×0</div></div>
           </div>
           <div class="cta-row">
             <button id="clearMapBtn" class="cta-btn cta-secondary" type="button">레벨 맵</button>
@@ -1070,9 +1156,9 @@
             <div id="finalScoreEl" class="stat-v" style="font-size:26px; color:#fde047;">0%</div>
           </div>
           <div class="stats-grid">
-            <div class="stat-tile"><div class="stat-k">최고 콤보</div><div id="statMaxCombo" class="stat-v">×0</div></div>
-            <div class="stat-tile"><div class="stat-k">지운 줄</div><div id="statLines" class="stat-v">0</div></div>
-            <div class="stat-tile"><div class="stat-k">배치 블록</div><div id="statPieces" class="stat-v">0</div></div>
+            <div class="stat-tile"><div id="failComboLabel" class="stat-k">최고 콤보</div><div id="statMaxCombo" class="stat-v">×0</div></div>
+            <div class="stat-tile"><div id="failLinesLabel" class="stat-k">지운 줄</div><div id="statLines" class="stat-v">0</div></div>
+            <div class="stat-tile"><div id="failPiecesLabel" class="stat-k">배치 블록</div><div id="statPieces" class="stat-v">0</div></div>
           </div>
           <button id="failContinueAdBtn" class="cta-btn cta-ad" type="button">▶ 광고 보고 이어하기</button>
           <div class="cta-row">
@@ -1085,7 +1171,7 @@
       <!-- 보상형 광고 시뮬레이션 모달 (추후 AdMob SDK 연동 지점) -->
       <div id="adOverlay" class="overlay-backdrop hidden" style="z-index: 30;">
         <div class="game-modal">
-          <span class="ad-badge-pill">▶ 보상형 광고 (테스트 모드)</span>
+          <span id="adBadgePill" class="ad-badge-pill">▶ 보상형 광고 (테스트 모드)</span>
           <h2 id="adTitleEl" class="modal-title">광고 시청 중...</h2>
           <p id="adSubEl" class="modal-sub">완료 시 보상이 지급됩니다</p>
           <div id="adTimerEl" class="ad-timer-num">3</div>
@@ -1098,11 +1184,12 @@
       <div id="hubOverlay" class="overlay-backdrop hidden">
         <div class="hub-modal">
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0;">
-            <div>
-              <h2 class="modal-title" style="margin:0;text-align:left;font-size:16px;">레벨 & 도감</h2>
-              <p id="hubSubEl" class="modal-sub" style="text-align:left;">총 1,000레벨 · 레벨마다 새 카드</p>
+            <div style="min-width:0;">
+              <h2 id="hubTitleEl" class="modal-title" style="margin:0;text-align:left;font-size:16px;">레벨 & 도감</h2>
+              <p id="hubSubEl" class="modal-sub" style="text-align:left;">총 1,000레벨 · 랜덤 카드</p>
             </div>
-            <div style="display:flex;align-items:center;gap:5px;">
+            <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
+              <select id="langSelect" class="lang-select" aria-label="Language"></select>
               <button id="unlockAllBtn" class="mini-toggle" type="button" title="개발/QA용 전체 레벨 열기">전체 열기</button>
               <button id="closeHubBtn" class="jewel-btn" type="button" aria-label="닫기" style="height:30px;min-width:30px;padding:0;">✕</button>
             </div>
@@ -1120,17 +1207,17 @@
     <div class="booster-bar">
       <button id="shuffleBtn" class="booster-btn" type="button" title="남은 블록 새로고침">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-        <span>셔플</span>
+        <span id="shuffleLabelEl">셔플</span>
         <span id="shuffleCountEl" class="booster-count">3</span>
       </button>
       <button id="hammerBtn" class="booster-btn" type="button" title="보드 블록/얼음 1칸 깨기">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fb923c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m15 12-8.5 8.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L12 9"/><path d="M17.64 15 22 10.64"/><path d="m20.91 11.7-1.25-1.25c-.6-.6-.93-1.4-.93-2.25v-.86L16.01 4.6a5.56 5.56 0 0 0-3.94-1.64H9l.92.82A6.18 6.18 0 0 1 12 8.4v1.56l2 2h2.47l2.26 1.91"/></svg>
-        <span>해머</span>
-        <span id="hammerCountEl" class="booster-count">2</span>
+        <span id="hammerLabelEl">해머</span>
+        <span id="hammerCountEl" class="booster-count">3</span>
       </button>
       <button id="hintBtn" class="booster-btn" type="button" title="추천 위치 보기">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#fde047" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
-        <span>힌트</span>
+        <span id="hintLabelEl">힌트</span>
         <span id="hintCountEl" class="booster-count">3</span>
       </button>
     </div>
@@ -1177,31 +1264,576 @@
       const KEY_SAVE = 'block_pop_200_save_v1';
       const KEY_CLASSIC_BEST = 'block_pop_200_classic_v1';
       const KEY_SOUND = 'block_pop_sound_v1';
+      const KEY_LANG = 'block_pop_lang_v1';
+      const COLLECTION_TARGET = 50;
+      const COLLECTION_REWARD_EACH = 10;
 
       // 고퀄리티 AI 일러스트 19장 (assets/card_01.webp ~ card_19.webp)
-      // 이미지 생성 쿼터 복구 후 card_20 ~ card_50을 추가하면 자동으로 50장 순차 표시됩니다.
+      // 추후 card_20 ~ card_50 추가 시 랜덤 카드 풀 및 50장 완성 보상 목표가 자동 연동됩니다.
       const CHAPTER_ART = [
-        { id: 'card_01', title: '밤하늘의 고양이',    subtitle: '초승달 아래 지붕 위' },
-        { id: 'card_02', title: '오로라 바다의 고래',  subtitle: '밤바다를 가르는 도약' },
-        { id: 'card_03', title: '벚꽃 피는 언덕',     subtitle: '봄바람 흩날리는 숲길' },
-        { id: 'card_04', title: '에메랄드 등대섬',    subtitle: '황금 노을과 야자수 해변' },
-        { id: 'card_05', title: '눈 내리는 오두막',   subtitle: '포근한 겨울밤의 불빛' },
-        { id: 'card_06', title: '은하수 로켓 여행',   subtitle: '고리 행성을 향한 비행' },
-        { id: 'card_07', title: '단풍 다리의 여우',   subtitle: '반딧불이와 종이 등불' },
-        { id: 'card_08', title: '산호초 바다거북',    subtitle: '에메랄드 빛 바닷속' },
-        { id: 'card_09', title: '열기구 협곡의 아침', subtitle: '구름 사이 파스텔 여행' },
-        { id: 'card_10', title: '빗속의 라멘 골목',   subtitle: '따뜻한 등불과 고양이' },
-        { id: 'card_11', title: '라벤더 풍차 언덕',   subtitle: '보랏빛 노을 들판' },
-        { id: 'card_12', title: '대나무 숲의 판다',   subtitle: '햇살 가득한 쉼터' },
-        { id: 'card_13', title: '웰시코기 베이커리',  subtitle: '갓 구운 아침 빵집' },
-        { id: 'card_14', title: '달빛 사막 오아시스', subtitle: '별이 비치는 밤의 샘' },
-        { id: 'card_15', title: '해바라기 밭 시바',   subtitle: '눈부신 여름 들판' },
-        { id: 'card_16', title: '조개 품은 수달',     subtitle: '단풍 흐르는 맑은 계곡' },
-        { id: 'card_17', title: '빨간 목도리 펭귄',   subtitle: '포근한 눈 이글루 앞' },
-        { id: 'card_18', title: '별빛 나무집 카페',   subtitle: '거대한 참나무 위의 불빛' },
-        { id: 'card_19', title: '구름 위의 하늘성',   subtitle: '황금 노을 속 폭포 섬' },
+        { id: 'card_01', title: '밤하늘의 고양이',    subtitle: '초승달 아래 지붕 위', en: 'Moonlit Rooftop Cat', ja: '夜空のネコ', zh: '夜空猫咪', 'zh-TW': '夜空貓咪' },
+        { id: 'card_02', title: '오로라 바다의 고래',  subtitle: '밤바다를 가르는 도약', en: 'Aurora Sea Whale', ja: 'オーロラのクジラ', zh: '极光鲸鱼', 'zh-TW': '極光鯨魚' },
+        { id: 'card_03', title: '벚꽃 피는 언덕',     subtitle: '봄바람 흩날리는 숲길', en: 'Sakura Blossom Hill', ja: '桜咲く丘', zh: '樱花山丘', 'zh-TW': '櫻花山丘' },
+        { id: 'card_04', title: '에메랄드 등대섬',    subtitle: '황금 노을과 야자수 해변', en: 'Emerald Lighthouse Isle', ja: '灯台の島', zh: '翡翠灯塔岛', 'zh-TW': '翡翠燈塔島' },
+        { id: 'card_05', title: '눈 내리는 오두막',   subtitle: '포근한 겨울밤의 불빛', en: 'Snowy Cozy Cabin', ja: '雪の山の小屋', zh: '雪夜木屋', 'zh-TW': '雪夜木屋' },
+        { id: 'card_06', title: '은하수 로켓 여행',   subtitle: '고리 행성을 향한 비행', en: 'Milky Way Rocket', ja: '天の川ロケット', zh: '银河火箭', 'zh-TW': '銀河火箭' },
+        { id: 'card_07', title: '단풍 다리의 여우',   subtitle: '반딧불이와 종이 등불', en: 'Fox on Maple Bridge', ja: '紅葉橋のキツネ', zh: '枫桥小狐狸', 'zh-TW': '楓橋小狐狸' },
+        { id: 'card_08', title: '산호초 바다거북',    subtitle: '에메랄드 빛 바닷속', en: 'Coral Reef Sea Turtle', ja: 'サンゴ礁のウミガメ', zh: '珊瑚海龟', 'zh-TW': '珊瑚海龜' },
+        { id: 'card_09', title: '열기구 협곡의 아침', subtitle: '구름 사이 파스텔 여행', en: 'Balloon Canyon Dawn', ja: '気球の渓谷', zh: '热气球峡谷', 'zh-TW': '熱氣球峽谷' },
+        { id: 'card_10', title: '빗속의 라멘 골목',   subtitle: '따뜻한 등불과 고양이', en: 'Rainy Ramen Alley', ja: '雨のラーメン横丁', zh: '雨夜拉面巷', 'zh-TW': '雨夜拉麵巷' },
+        { id: 'card_11', title: '라벤더 풍차 언덕',   subtitle: '보랏빛 노을 들판', en: 'Lavender Windmill Hill', ja: 'ラベンダーの風車', zh: '薰衣草风车', 'zh-TW': '薰衣草風車' },
+        { id: 'card_12', title: '대나무 숲의 판다',   subtitle: '햇살 가득한 쉼터', en: 'Panda in Bamboo Grove', ja: '竹林のパンダ', zh: '竹林熊猫', 'zh-TW': '竹林熊貓' },
+        { id: 'card_13', title: '웰시코기 베이커리',  subtitle: '갓 구운 아침 빵집', en: 'Corgi Bakery Shop', ja: 'コーギーのパン屋', zh: '柯基面包店', 'zh-TW': '柯基麵包店' },
+        { id: 'card_14', title: '달빛 사막 오아시스', subtitle: '별이 비치는 밤의 샘', en: 'Moonlit Desert Oasis', ja: '月夜のオアシス', zh: '月夜绿洲', 'zh-TW': '月夜綠洲' },
+        { id: 'card_15', title: '해바라기 밭 시바',   subtitle: '눈부신 여름 들판', en: 'Shiba in Sunflowers', ja: 'ひまわり畑の柴犬', zh: '向日葵柴犬', 'zh-TW': '向日葵柴犬' },
+        { id: 'card_16', title: '조개 품은 수달',     subtitle: '단풍 흐르는 맑은 계곡', en: 'River Otter with Shell', ja: '貝を抱くカワウソ', zh: '捧贝水獭', 'zh-TW': '捧貝水獺' },
+        { id: 'card_17', title: '빨간 목도리 펭귄',   subtitle: '포근한 눈 이글루 앞', en: 'Red Scarf Penguin', ja: '赤いマフラーのペンギン', zh: '红围巾企鹅', 'zh-TW': '紅圍巾企鵝' },
+        { id: 'card_18', title: '별빛 나무집 카페',   subtitle: '거대한 참나무 위의 불빛', en: 'Starlit Treehouse Cafe', ja: '星降るツリーハウス', zh: '星光树屋咖啡', 'zh-TW': '星光樹屋咖啡' },
+        { id: 'card_19', title: '구름 위의 하늘성',   subtitle: '황금 노을 속 폭포 섬', en: 'Castle Above the Clouds', ja: '雲の上の天空城', zh: '云上天空城', 'zh-TW': '雲上天空城' },
       ];
       function getArtUrl(id) { return `${ART_BASE_PATH}${id}.webp`; }
+
+      // ============================================================
+      // 2-1. 다국어(i18n) 자동 국가/언어 감지
+      // ============================================================
+      const LANG_LABELS = {
+        auto: 'AUTO',
+        ko: '한국어',
+        en: 'English',
+        ja: '日本語',
+        zh: '简体中文',
+        'zh-TW': '繁體中文',
+        es: 'Español',
+        pt: 'Português',
+        fr: 'Français',
+        de: 'Deutsch',
+        vi: 'Tiếng Việt',
+        id: 'Bahasa',
+        th: 'ไทย',
+      };
+
+      const I18N = {
+        en: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Random Card · {collected}/{target}',
+          hubTitle: 'Levels & Cards',
+          hubSub: 'Cleared {cleared}/{total} · Collected {collected}/{target}',
+          tabMap: 'Levels (1–{total})',
+          tabGallery: 'Cards ({collected}/{target})',
+          unlockAll: 'Unlock All',
+          unlockAllOn: 'Unlocked ✓',
+          close: 'Close',
+          soundToggle: 'Toggle Sound',
+          hubBtnTip: 'Levels & Card Album',
+          levelMapTip: 'Open Level Map',
+          diagTip: 'Toggle Debug Log',
+          diagClose: 'Close',
+          diagRefill: 'Boost +3',
+          ddaBadge: 'ASSIST',
+          ddaTip: 'Helpful blocks after retries',
+          movesLeft: 'Left {n}',
+          sealsLeft: 'Left {n}',
+          linesCount: 'Lines {n}',
+          shuffle: 'Shuffle',
+          hammer: 'Hammer',
+          hint: 'Hint',
+          shuffleTip: 'Refresh remaining blocks',
+          hammerTip: 'Smash 1 block or ice tile',
+          hintTip: 'Show suggested move',
+          recTag: 'TIP',
+          footerHammer: 'Hammer ON: tap a glowing cell (tap again to cancel)',
+          footerHint: 'Hint ON: place or tap the glowing spot',
+          footerSelected: 'Selected! Tap where to place on the board',
+          footerIceTip: 'Light-blue ice tiles take 2 clears to open!',
+          footerDefault: 'Drag or tap blocks to open all seals',
+          score: 'Score',
+          pieces: 'Blocks',
+          maxCombo: 'Best Combo',
+          lines: 'Lines',
+          levelMapBtn: 'Level Map',
+          nextLevel: 'Next Level →',
+          replayLv1: 'Replay LV 1',
+          retry: 'Try Again',
+          clearTitle: 'LV {n} Cleared',
+          clearSub: '{card} · {collected}/{target}',
+          clearRibbonBoss: '👑 BOSS Clear!',
+          clearRibbonNew: '🖼 New Card!',
+          clearRibbonDone: '✨ Level Clear!',
+          clearRibbonCrown: '👑 50-Card Complete!',
+          rewardLv10: 'LV 10 Milestone: Hammer +1',
+          rewardLv5: 'LV 5 Milestone: Shuffle +1',
+          rewardLv3: 'LV 3 Milestone: Hint +1',
+          rewardCollection: '50-Card Reward: All Boosters +{n} & 👑',
+          badgeHammer: 'HM',
+          badgeShuffle: 'SH',
+          badgeHint: 'HT',
+          failMoves: 'Out of Moves!',
+          failBlocks: 'No Space Left',
+          failSubDda: 'Lucky block assist will turn on next try!',
+          failSubLeft: '{n} seal layers left · Try again!',
+          failMetric: 'Progress',
+          failAdMoves: '▶ Watch Ad: +5 Moves',
+          failAdBlocks: '▶ Watch Ad: Clear & Continue',
+          adBadge: '▶ Rewarded Ad (Test Mode)',
+          adCancel: 'Close (No Reward)',
+          adBoosterTitle: '{label} +{n}',
+          adBoosterSub: 'Watch a short ad to refill immediately',
+          adBoosterDone: '{label} +{n}!',
+          adContMovesTitle: '+5 Extra Moves',
+          adContMovesSub: 'Watch a short ad to keep playing',
+          adContMovesDone: '+5 Moves!',
+          adContBlkTitle: 'Continue Bonus',
+          adContBlkSub: 'Clear blocking tiles & get small pieces!',
+          adContBlkDone: 'Continue!',
+          dailyRefill: 'Daily Login Refill! 3/3/3',
+          hammerTap: 'Tap a glowing cell!',
+          hammerTrayTitle: 'Tap a glowing cell on the board!',
+          hammerTraySub: 'Tap the Hammer button again to cancel',
+          hammerBoardTip: 'Tap a glowing cell on the board',
+          hintTap: 'Tap here!',
+          hintRec: 'Best spot!',
+          hintNone: 'No moves left!',
+          iceAndOpen: 'Ice+{ice} · Open+{open}',
+          iceCrack: 'Ice Crack ×{ice}',
+          openCells: '+{open} Open',
+          smash: 'SMASH!',
+          allClear: 'ALL CLEAR!',
+          tier1: 'Starter',
+          tier2: 'Basic Gimmick',
+          tier3: 'Twist',
+          tier4: 'Skilled',
+          tier5: 'Master',
+          tier6: 'Grandmaster',
+          colTitle: '50-Card Collection',
+          colClaimed: '👑 Reward Claimed! (+{n} each)',
+          colReward: 'Reward at {target}: Shuffle, Hammer & Hint +{n} + 👑 Crown',
+          colAvailNote: 'Currently {avail}/{target} art cards available · +{rem} coming soon',
+          cardDone: 'Collected',
+          cardLocked: 'Locked',
+          randomNote: 'Random cards appear each level (uncollected cards prioritized)',
+          crownTip: '50-Card Master',
+        },
+        ko: {
+          appName: '블록팝',
+          appSub: '{tier} · 랜덤 카드 · {collected}/{target}',
+          hubTitle: '레벨 & 도감',
+          hubSub: '클리어 {cleared}/{total} · 수집 {collected}/{target}',
+          tabMap: '레벨 맵 (1–{total})',
+          tabGallery: '엽서 도감 ({collected}/{target})',
+          unlockAll: '전체 열기',
+          unlockAllOn: '전체 열림 ✓',
+          close: '닫기',
+          soundToggle: '효과음 켜기/끄기',
+          hubBtnTip: '레벨 맵 & 엽서 도감',
+          levelMapTip: '레벨 맵 열기',
+          diagTip: '진단 로그 열기/닫기',
+          diagClose: '닫기',
+          diagRefill: '부스터+3',
+          ddaBadge: '보정 ON',
+          ddaTip: '연속 실패 시 유리한 블록 보정',
+          movesLeft: '남은 {n}',
+          sealsLeft: '남은 {n}',
+          linesCount: '지운 줄 {n}',
+          shuffle: '셔플',
+          hammer: '해머',
+          hint: '힌트',
+          shuffleTip: '남은 블록 새로고침',
+          hammerTip: '보드 블록/얼음 1칸 깨기',
+          hintTip: '추천 위치 보기',
+          recTag: '추천',
+          footerHammer: '해머 ON: 반짝이는 칸 탭 (재클릭 시 취소)',
+          footerHint: '힌트 ON! 반짝이는 자리에 놓거나 탭하세요',
+          footerSelected: '선택됨! 보드의 놓을 칸을 탭하세요',
+          footerIceTip: '하늘색 얼음 칸은 줄을 2번 지워야 열립니다!',
+          footerDefault: '드래그하거나 탭해서 봉인을 모두 여세요',
+          score: '점수',
+          pieces: '배치 블록',
+          maxCombo: '최고 콤보',
+          lines: '지운 줄',
+          levelMapBtn: '레벨 맵',
+          nextLevel: '다음 레벨 →',
+          replayLv1: 'LV 1 다시',
+          retry: '다시 도전',
+          clearTitle: 'LV {n} 완료',
+          clearSub: '{card} · {collected}/{target}',
+          clearRibbonBoss: '👑 BOSS 클리어!',
+          clearRibbonNew: '🖼 새 카드 획득!',
+          clearRibbonDone: '✨ 레벨 클리어!',
+          clearRibbonCrown: '👑 50장 완성 보상!',
+          rewardLv10: '10단계 클리어 보상: 해머 +1',
+          rewardLv5: '5단계 클리어 보상: 셔플 +1',
+          rewardLv3: '3단계 클리어 보상: 힌트 +1',
+          rewardCollection: '50장 완성 보상: 부스터 각 +{n} & 👑',
+          badgeHammer: '해머',
+          badgeShuffle: '셔플',
+          badgeHint: '힌트',
+          failMoves: '이동 횟수 소진!',
+          failBlocks: '놓을 자리가 없어요',
+          failSubDda: '다음 판에 행운 보정(유리한 블록)이 자동 적용됩니다!',
+          failSubLeft: '남은 봉인 {n}겹 · 한 번 더 도전해 보세요',
+          failMetric: '레벨 진행도',
+          failAdMoves: '▶ 광고 보고 이동 +5회 이어하기',
+          failAdBlocks: '▶ 광고 보고 블록 정리 + 이어하기',
+          adBadge: '▶ 보상형 광고 (테스트 모드)',
+          adCancel: '닫기 (보상 취소)',
+          adBoosterTitle: '{label} +{n} 충전',
+          adBoosterSub: '짧은 광고 시청 후 즉시 충전됩니다',
+          adBoosterDone: '{label} +{n} 충전!',
+          adContMovesTitle: '이동 횟수 +5회 충전',
+          adContMovesSub: '짧은 광고 시청 후 바로 이어서 플레이합니다',
+          adContMovesDone: '이동 +5회!',
+          adContBlkTitle: '이어하기 보상',
+          adContBlkSub: '광고 시청 후 방해 블록 정리 + 새 블록 제공!',
+          adContBlkDone: '이어하기!',
+          dailyRefill: '일일 충전! 부스터 3/3/3',
+          hammerTap: '반짝이는 칸을 탭!',
+          hammerTrayTitle: '보드의 반짝이는 칸을 탭해서 깨세요!',
+          hammerTraySub: '해머 버튼을 다시 누르면 취소됩니다',
+          hammerBoardTip: '보드의 반짝이는 칸을 탭하세요',
+          hintTap: '여기를 탭!',
+          hintRec: '추천 위치!',
+          hintNone: '놓을 위치가 없어요!',
+          iceAndOpen: '얼음+{ice} · 오픈+{open}',
+          iceCrack: '얼음 균열 ×{ice}',
+          openCells: '+{open} 오픈',
+          smash: 'SMASH!',
+          allClear: 'ALL CLEAR!',
+          tier1: '입문',
+          tier2: '기초 기믹',
+          tier3: '변주',
+          tier4: '숙련',
+          tier5: '마스터',
+          tier6: '그랜드마스터',
+          colTitle: '50장 카드 수집 보상',
+          colClaimed: '👑 보상 수령 완료! (각 +{n})',
+          colReward: '{target}장 완성 시 셔플·해머·힌트 각 +{n} & 👑 왕관 배지 지급',
+          colAvailNote: '현재 일러스트 {avail}/{target}장 적용 · 나머지 {rem}장 순차 추가 예정',
+          cardDone: '수집',
+          cardLocked: '미수집',
+          randomNote: '매 레벨 랜덤 카드가 등장합니다 (미수집 카드 우선 등장)',
+          crownTip: '50장 완성 마스터',
+        },
+        ja: {
+          appName: 'ブロックポップ',
+          appSub: '{tier} · ランダムカード · {collected}/{target}',
+          hubTitle: 'レベル & 図鑑',
+          hubSub: 'クリア {cleared}/{total} · 収集 {collected}/{target}',
+          tabMap: 'レベル (1–{total})',
+          tabGallery: 'カード ({collected}/{target})',
+          unlockAll: '全解放',
+          unlockAllOn: '解放済 ✓',
+          close: '閉じる',
+          ddaBadge: 'アシスト',
+          movesLeft: '残り {n}',
+          sealsLeft: '残り {n}',
+          linesCount: '消去 {n}',
+          shuffle: 'シャッフル',
+          hammer: 'ハンマー',
+          hint: 'ヒント',
+          recTag: '推奨',
+          footerHammer: 'ハンマーON: 光るマスをタップ (再タップで解除)',
+          footerHint: 'ヒントON! 光る場所に置くかタップ',
+          footerSelected: '選択中! ボードの置く場所をタップ',
+          footerIceTip: '水色の氷マスは2回消すと開きます!',
+          footerDefault: 'ドラッグまたはタップで封印を開けよう',
+          score: 'スコア',
+          pieces: '配置',
+          maxCombo: '最大コンボ',
+          lines: '消去ライン',
+          levelMapBtn: 'マップ',
+          nextLevel: '次のレベル →',
+          replayLv1: 'LV 1 へ',
+          retry: '再挑戦',
+          clearTitle: 'LV {n} クリア',
+          clearSub: '{card} · {collected}/{target}',
+          clearRibbonBoss: '👑 BOSS クリア!',
+          clearRibbonNew: '🖼 新カード獲得!',
+          clearRibbonDone: '✨ クリア!',
+          clearRibbonCrown: '👑 50枚コンプリート!',
+          rewardLv10: '10段階報酬: ハンマー +1',
+          rewardLv5: '5段階報酬: シャッフル +1',
+          rewardLv3: '3段階報酬: ヒント +1',
+          rewardCollection: '50枚報酬: 各ブースター +{n} & 👑',
+          badgeHammer: '槌',
+          badgeShuffle: '入替',
+          badgeHint: '助',
+          failMoves: '手数切れ!',
+          failBlocks: '置ける場所がありません',
+          failSubDda: '次回は有利なブロック補正が適用されます!',
+          failSubLeft: '残り封印 {n}枚 · もう一度挑戦しよう',
+          failMetric: '進捗',
+          failAdMoves: '▶ 広告を見て +5手 続行',
+          failAdBlocks: '▶ 広告を見て整理して続行',
+          adBadge: '▶ リワード広告 (テスト)',
+          adCancel: '閉じる (報酬なし)',
+          adBoosterTitle: '{label} +{n}',
+          adBoosterSub: '短い広告視聴後にすぐ回復します',
+          adBoosterDone: '{label} +{n}!',
+          dailyRefill: 'ログイン補充! 3/3/3',
+          hammerTap: '光るマスをタップ!',
+          hammerTrayTitle: 'ボードの光るマスをタップ!',
+          hammerTraySub: 'ハンマー再タップでキャンセル',
+          hammerBoardTip: 'ボードの光るマスをタップ',
+          hintTap: 'ここをタップ!',
+          hintRec: 'おすすめ!',
+          hintNone: '置ける場所なし!',
+          iceAndOpen: '氷+{ice} · 開放+{open}',
+          iceCrack: '氷ヒビ ×{ice}',
+          openCells: '+{open} 開放',
+          tier1: '入門', tier2: '基礎', tier3: '応用', tier4: '熟練', tier5: 'マスター', tier6: 'グランド',
+          colTitle: '50枚コンプリート報酬',
+          colClaimed: '👑 報酬受取済! (各 +{n})',
+          colReward: '{target}枚達成で各ブースター +{n} & 👑',
+          colAvailNote: '現在 {avail}/{target}枚実装済 · 残り{rem}枚順次追加',
+          cardDone: '収集済',
+          cardLocked: '未収集',
+          randomNote: '毎レベルランダム登場 (未収集を優先)',
+        },
+        zh: {
+          appName: '方块消消',
+          appSub: '{tier} · 随机卡片 · {collected}/{target}',
+          hubTitle: '关卡与图鉴',
+          hubSub: '已通关 {cleared}/{total} · 收集 {collected}/{target}',
+          tabMap: '关卡 (1–{total})',
+          tabGallery: '图鉴 ({collected}/{target})',
+          unlockAll: '全部解锁',
+          unlockAllOn: '已解锁 ✓',
+          close: '关闭',
+          ddaBadge: '辅助',
+          movesLeft: '剩余 {n}',
+          sealsLeft: '剩余 {n}',
+          linesCount: '消除 {n}',
+          shuffle: '刷新',
+          hammer: '锤子',
+          hint: '提示',
+          recTag: '推荐',
+          footerHammer: '锤子模式：点击发光格子（再点取消）',
+          footerHint: '提示中：放置或点击发光位置',
+          footerSelected: '已选中！点击棋盘位置放置',
+          footerIceTip: '浅蓝冰块需要消除2次才能打开！',
+          footerDefault: '拖动或点击方块打开全部封印',
+          score: '分数', pieces: '方块', maxCombo: '最高连击', lines: '消除行数',
+          levelMapBtn: '关卡地图', nextLevel: '下一关 →', replayLv1: '重玩 LV 1', retry: '重试',
+          clearTitle: 'LV {n} 通关', clearSub: '{card} · {collected}/{target}',
+          clearRibbonBoss: '👑 BOSS 通关!', clearRibbonNew: '🖼 获得新卡!', clearRibbonDone: '✨ 过关!',
+          clearRibbonCrown: '👑 集齐50张奖励!',
+          rewardLv10: '10关奖励：锤子 +1', rewardLv5: '5关奖励：刷新 +1', rewardLv3: '3关奖励：提示 +1',
+          rewardCollection: '50张收集奖励：道具各 +{n} & 👑',
+          badgeHammer: '锤', badgeShuffle: '刷', badgeHint: '提',
+          failMoves: '步数已用完！', failBlocks: '没有可放置的位置',
+          failSubDda: '下次挑战将自动提供幸运辅助方块！',
+          failSubLeft: '剩余封印 {n} 层 · 再试一次吧',
+          failMetric: '进度',
+          failAdMoves: '▶ 看广告 +5 步继续', failAdBlocks: '▶ 看广告清理并继续',
+          adBadge: '▶ 激励广告 (测试模式)', adCancel: '关闭 (无奖励)',
+          adBoosterTitle: '{label} +{n}', adBoosterSub: '观看短广告即可立即获得', adBoosterDone: '{label} +{n}!',
+          dailyRefill: '每日登录补满! 3/3/3',
+          hammerTap: '点击发光格子!', hammerTrayTitle: '点击棋盘上发光的格子!', hammerTraySub: '再次点击锤子取消',
+          hintTap: '点这里!', hintRec: '推荐位置!', hintNone: '无处可放!',
+          tier1: '入门', tier2: '基础', tier3: '进阶', tier4: '熟练', tier5: '大师', tier6: '宗师',
+          colTitle: '50张集齐奖励', colClaimed: '👑 已领取奖励! (各 +{n})',
+          colReward: '集齐{target}张奖励：道具各 +{n} & 👑',
+          colAvailNote: '当前开放 {avail}/{target} 张 · 其余 {rem} 张陆续更新',
+          cardDone: '已收集', cardLocked: '未收集',
+          randomNote: '每关随机出现卡片（优先未收集）',
+        },
+        'zh-TW': {
+          appName: '方塊消消',
+          appSub: '{tier} · 隨機卡片 · {collected}/{target}',
+          hubTitle: '關卡與圖鑑',
+          hubSub: '已通關 {cleared}/{total} · 收集 {collected}/{target}',
+          tabMap: '關卡 (1–{total})',
+          tabGallery: '圖鑑 ({collected}/{target})',
+          unlockAll: '全部解鎖', unlockAllOn: '已解鎖 ✓', close: '關閉',
+          ddaBadge: '輔助', movesLeft: '剩餘 {n}', sealsLeft: '剩餘 {n}', linesCount: '消除 {n}',
+          shuffle: '重排', hammer: '鐵鎚', hint: '提示', recTag: '推薦',
+          footerHammer: '鐵鎚模式：點擊發光格（再點取消）',
+          footerHint: '提示中：放置或點擊發光位置',
+          footerSelected: '已選中！點擊棋盤放置',
+          footerDefault: '拖曳或點擊方塊打開所有封印',
+          score: '分數', pieces: '方塊', maxCombo: '最高連擊', lines: '消除行數',
+          levelMapBtn: '關卡地圖', nextLevel: '下一關 →', retry: '重試',
+          clearTitle: 'LV {n} 通關', clearRibbonNew: '🖼 獲得新卡!', clearRibbonDone: '✨ 過關!',
+          clearRibbonCrown: '👑 集滿50張獎勵!',
+          rewardLv10: '10關獎勵：鐵鎚 +1', rewardLv5: '5關獎勵：重排 +1', rewardLv3: '3關獎勵：提示 +1',
+          rewardCollection: '50張收集獎勵：道具各 +{n} & 👑',
+          badgeHammer: '鎚', badgeShuffle: '排', badgeHint: '提',
+          failMoves: '步數已用完！', failBlocks: '沒有可放置的位置',
+          failAdMoves: '▶ 看廣告 +5 步繼續', failAdBlocks: '▶ 看廣告清理並繼續',
+          adBadge: '▶ 獎勵廣告 (測試模式)', adCancel: '關閉 (無獎勵)',
+          dailyRefill: '每日登入補滿! 3/3/3',
+          cardDone: '已收集', cardLocked: '未收集',
+          colTitle: '50張集滿獎勵', colReward: '集滿{target}張獎勵：道具各 +{n} & 👑',
+          colAvailNote: '目前開放 {avail}/{target} 張 · 其餘 {rem} 張陸續更新',
+          randomNote: '每關隨機出現卡片（優先未收集）',
+        },
+        es: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Carta al azar · {collected}/{target}',
+          hubTitle: 'Niveles y Cartas', hubSub: 'Superados {cleared}/{total} · Cartas {collected}/{target}',
+          tabMap: 'Niveles (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
+          unlockAll: 'Abrir todo', unlockAllOn: 'Abierto ✓', close: 'Cerrar',
+          movesLeft: 'Quedan {n}', sealsLeft: 'Quedan {n}', linesCount: 'Líneas {n}',
+          shuffle: 'Mezclar', hammer: 'Martillo', hint: 'Pista', recTag: 'TIP',
+          footerDefault: 'Arrastra o toca bloques para abrir los sellos',
+          score: 'Puntos', pieces: 'Bloques', maxCombo: 'Mejor combo', lines: 'Líneas',
+          levelMapBtn: 'Mapa', nextLevel: 'Siguiente →', retry: 'Reintentar',
+          clearTitle: 'LV {n} Superado', failMoves: '¡Sin movimientos!', failBlocks: 'Sin espacio',
+          failAdMoves: '▶ Ver anuncio: +5 movimientos', failAdBlocks: '▶ Ver anuncio: Continuar',
+          colTitle: 'Recompensa 50 cartas', colReward: 'Al reunir {target}: potenciadores +{n} y 👑',
+          cardDone: 'Obtenida', cardLocked: 'Bloqueada', randomNote: 'Cartas aleatorias en cada nivel',
+        },
+        pt: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Carta aleatória · {collected}/{target}',
+          hubTitle: 'Níveis e Cartas', hubSub: 'Vencidos {cleared}/{total} · Cartas {collected}/{target}',
+          tabMap: 'Níveis (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
+          unlockAll: 'Liberar tudo', unlockAllOn: 'Liberado ✓', close: 'Fechar',
+          movesLeft: 'Restam {n}', sealsLeft: 'Restam {n}', linesCount: 'Linhas {n}',
+          shuffle: 'Embaralhar', hammer: 'Martelo', hint: 'Dica', recTag: 'DICA',
+          footerDefault: 'Arraste ou toque para abrir todos os selos',
+          score: 'Pontos', pieces: 'Blocos', maxCombo: 'Melhor combo', lines: 'Linhas',
+          levelMapBtn: 'Mapa', nextLevel: 'Próximo →', retry: 'Tentar novamente',
+          clearTitle: 'LV {n} Concluído', failMoves: 'Sem movimentos!', failBlocks: 'Sem espaço',
+          failAdMoves: '▶ Ver anúncio: +5 jogadas', failAdBlocks: '▶ Ver anúncio: Continuar',
+          colTitle: 'Recompensa 50 cartas', colReward: 'Com {target}: reforços +{n} e 👑',
+          cardDone: 'Coletada', cardLocked: 'Bloqueada', randomNote: 'Cartas aleatórias a cada nível',
+        },
+        fr: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Carte aléatoire · {collected}/{target}',
+          hubTitle: 'Niveaux & Cartes', hubSub: 'Réussis {cleared}/{total} · Cartes {collected}/{target}',
+          tabMap: 'Niveaux (1–{total})', tabGallery: 'Cartes ({collected}/{target})',
+          unlockAll: 'Tout ouvrir', unlockAllOn: 'Ouvert ✓', close: 'Fermer',
+          movesLeft: 'Reste {n}', sealsLeft: 'Reste {n}', linesCount: 'Lignes {n}',
+          shuffle: 'Mélanger', hammer: 'Marteau', hint: 'Indice', recTag: 'TIP',
+          footerDefault: 'Glissez ou touchez pour ouvrir tous les sceaux',
+          score: 'Score', pieces: 'Blocs', maxCombo: 'Meilleur combo', lines: 'Lignes',
+          levelMapBtn: 'Carte', nextLevel: 'Suivant →', retry: 'Réessayer',
+          clearTitle: 'LV {n} Réussi', failMoves: 'Plus de coups !', failBlocks: 'Plus de place',
+          failAdMoves: '▶ Pub : +5 coups', failAdBlocks: '▶ Pub : Continuer',
+          colTitle: 'Récompense 50 cartes', colReward: 'À {target} cartes : bonus +{n} & 👑',
+          cardDone: 'Obtenue', cardLocked: 'Verrouillée', randomNote: 'Cartes aléatoires à chaque niveau',
+        },
+        de: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Zufallskarte · {collected}/{target}',
+          hubTitle: 'Level & Karten', hubSub: 'Geschafft {cleared}/{total} · Karten {collected}/{target}',
+          tabMap: 'Level (1–{total})', tabGallery: 'Karten ({collected}/{target})',
+          unlockAll: 'Alle öffnen', unlockAllOn: 'Offen ✓', close: 'Schließen',
+          movesLeft: 'Noch {n}', sealsLeft: 'Noch {n}', linesCount: 'Reihen {n}',
+          shuffle: 'Mischen', hammer: 'Hammer', hint: 'Tipp', recTag: 'TIPP',
+          footerDefault: 'Ziehen oder tippen, um alle Siegel zu öffnen',
+          score: 'Punkte', pieces: 'Blöcke', maxCombo: 'Beste Kombo', lines: 'Reihen',
+          levelMapBtn: 'Karte', nextLevel: 'Weiter →', retry: 'Nochmal',
+          clearTitle: 'LV {n} Geschafft', failMoves: 'Keine Züge mehr!', failBlocks: 'Kein Platz mehr',
+          failAdMoves: '▶ Werbung: +5 Züge', failAdBlocks: '▶ Werbung: Weiter',
+          colTitle: '50-Karten-Belohnung', colReward: 'Bei {target} Karten: Booster +{n} & 👑',
+          cardDone: 'Gesammelt', cardLocked: 'Gesperrt', randomNote: 'Zufällige Karten in jedem Level',
+        },
+        vi: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Thẻ ngẫu nhiên · {collected}/{target}',
+          hubTitle: 'Cấp & Thẻ', hubSub: 'Đã qua {cleared}/{total} · Thẻ {collected}/{target}',
+          tabMap: 'Cấp (1–{total})', tabGallery: 'Thẻ ({collected}/{target})',
+          unlockAll: 'Mở hết', unlockAllOn: 'Đã mở ✓', close: 'Đóng',
+          movesLeft: 'Còn {n}', sealsLeft: 'Còn {n}', linesCount: 'Hàng {n}',
+          shuffle: 'Xáo trộn', hammer: 'Búa', hint: 'Gợi ý', recTag: 'GỢI Ý',
+          footerDefault: 'Kéo hoặc chạm để mở hết phong ấn',
+          score: 'Điểm', pieces: 'Khối', maxCombo: 'Combo cao nhất', lines: 'Hàng',
+          levelMapBtn: 'Bản đồ', nextLevel: 'Tiếp →', retry: 'Chơi lại',
+          clearTitle: 'Qua LV {n}', failMoves: 'Hết lượt!', failBlocks: 'Không còn chỗ',
+          failAdMoves: '▶ Xem quảng cáo: +5 lượt', failAdBlocks: '▶ Xem quảng cáo: Tiếp tục',
+          colTitle: 'Thưởng 50 thẻ', colReward: 'Đủ {target} thẻ: vật phẩm +{n} & 👑',
+          cardDone: 'Đã có', cardLocked: 'Chưa mở', randomNote: 'Thẻ xuất hiện ngẫu nhiên mỗi cấp',
+        },
+        id: {
+          appName: 'Block Pop',
+          appSub: '{tier} · Kartu Acak · {collected}/{target}',
+          hubTitle: 'Level & Kartu', hubSub: 'Selesai {cleared}/{total} · Kartu {collected}/{target}',
+          tabMap: 'Level (1–{total})', tabGallery: 'Kartu ({collected}/{target})',
+          unlockAll: 'Buka Semua', unlockAllOn: 'Terbuka ✓', close: 'Tutup',
+          movesLeft: 'Sisa {n}', sealsLeft: 'Sisa {n}', linesCount: 'Baris {n}',
+          shuffle: 'Acak', hammer: 'Palu', hint: 'Petunjuk', recTag: 'SARAN',
+          footerDefault: 'Geser atau ketuk untuk membuka semua segel',
+          score: 'Skor', pieces: 'Blok', maxCombo: 'Kombo Terbaik', lines: 'Baris',
+          levelMapBtn: 'Peta', nextLevel: 'Lanjut →', retry: 'Coba Lagi',
+          clearTitle: 'LV {n} Selesai', failMoves: 'Langkah Habis!', failBlocks: 'Tidak Ada Ruang',
+          failAdMoves: '▶ Iklan: +5 Langkah', failAdBlocks: '▶ Iklan: Lanjutkan',
+          colTitle: 'Hadiah 50 Kartu', colReward: 'Kumpulkan {target}: booster +{n} & 👑',
+          cardDone: 'Terkumpul', cardLocked: 'Terkunci', randomNote: 'Kartu acak muncul di tiap level',
+        },
+        th: {
+          appName: 'Block Pop',
+          appSub: '{tier} · การ์ดสุ่ม · {collected}/{target}',
+          hubTitle: 'ด่าน & การ์ด', hubSub: 'ผ่านแล้ว {cleared}/{total} · การ์ด {collected}/{target}',
+          tabMap: 'ด่าน (1–{total})', tabGallery: 'การ์ด ({collected}/{target})',
+          unlockAll: 'เปิดทั้งหมด', unlockAllOn: 'เปิดแล้ว ✓', close: 'ปิด',
+          movesLeft: 'เหลือ {n}', sealsLeft: 'เหลือ {n}', linesCount: 'แถว {n}',
+          shuffle: 'สลับ', hammer: 'ค้อน', hint: 'คำใบ้', recTag: 'แนะนำ',
+          footerDefault: 'ลากหรือแตะบล็อกเพื่อเปิดผนึกทั้งหมด',
+          score: 'คะแนน', pieces: 'บล็อก', maxCombo: 'คอมโบสูงสุด', lines: 'แถว',
+          levelMapBtn: 'แผนที่', nextLevel: 'ถัดไป →', retry: 'ลองใหม่',
+          clearTitle: 'ผ่าน LV {n}', failMoves: 'ตาหมดแล้ว!', failBlocks: 'ไม่มีที่วาง',
+          failAdMoves: '▶ ดูโฆษณา: +5 ตา', failAdBlocks: '▶ ดูโฆษณา: เล่นต่อ',
+          colTitle: 'รางวัล 50 การ์ด', colReward: 'ครบ {target} ใบ: ไอเทม +{n} & 👑',
+          cardDone: 'เก็บแล้ว', cardLocked: 'ยังไม่เปิด', randomNote: 'การ์ดสุ่มจะปรากฏในแต่ละด่าน',
+        },
+      };
+
+      function normalizeLangCode(raw) {
+        if (!raw) return 'en';
+        const l = String(raw).toLowerCase().replace('_', '-');
+        if (l.startsWith('ko')) return 'ko';
+        if (l.startsWith('ja')) return 'ja';
+        if (l === 'zh-tw' || l === 'zh-hk' || l === 'zh-mo' || l.includes('hant')) return 'zh-TW';
+        if (l.startsWith('zh')) return 'zh';
+        if (l.startsWith('es')) return 'es';
+        if (l.startsWith('pt')) return 'pt';
+        if (l.startsWith('fr')) return 'fr';
+        if (l.startsWith('de')) return 'de';
+        if (l.startsWith('vi')) return 'vi';
+        if (l.startsWith('id') || l.startsWith('ms')) return 'id';
+        if (l.startsWith('th')) return 'th';
+        return 'en';
+      }
+
+      function detectLanguage() {
+        try {
+          const qp = new URLSearchParams(window.location.search).get('lang');
+          if (qp && qp !== 'auto') return normalizeLangCode(qp);
+        } catch {}
+        try {
+          const saved = localStorage.getItem(KEY_LANG);
+          if (saved && saved !== 'auto') return normalizeLangCode(saved);
+        } catch {}
+        const navLang = (navigator.languages && navigator.languages[0]) || navigator.language || 'en';
+        return normalizeLangCode(navLang);
+      }
+
+      let langPref = 'auto';
+      try { langPref = localStorage.getItem(KEY_LANG) || 'auto'; } catch {}
+      let curLang = detectLanguage();
+
+      function t(key, vars = null) {
+        const dict = I18N[curLang] || I18N.en;
+        let s = (dict && dict[key] !== undefined) ? dict[key] : (I18N.en[key] !== undefined ? I18N.en[key] : key);
+        if (vars) {
+          for (const [k, v] of Object.entries(vars)) {
+            s = s.replaceAll(`{${k}}`, String(v));
+          }
+        }
+        return s;
+      }
+
+      function getCardTitle(art) {
+        if (!art) return '';
+        if (curLang === 'ko') return art.title;
+        if (curLang === 'ja' && art.ja) return art.ja;
+        if (curLang === 'zh' && art.zh) return art.zh;
+        if (curLang === 'zh-TW' && art['zh-TW']) return art['zh-TW'];
+        return art.en || art.title;
+      }
 
       const PALETTE = [
         { main: '#2563EB', light: '#60A5FA', dark: '#1E3A8A', spec: '#DBEAFE' }, // 사파이어
@@ -1329,9 +1961,9 @@
         const rng = seededRand(lvl * 7919 + 4242);
         const chapterIdx = lvl - 1;
         const chapterPos = (lvl - 1) % 5; // 물결형 5판 주기 (0..4)
-        const artIdx = chapterIdx % CHAPTER_ART.length;
-        const season = Math.floor(chapterIdx / CHAPTER_ART.length) + 1;
-        const art = CHAPTER_ART[artIdx];
+        const art = getOrAssignCardForLevel(lvl);
+        const artIdx = Math.max(0, CHAPTER_ART.findIndex(a => a.id === art.id));
+        const season = Math.floor(chapterIdx / Math.max(1, CHAPTER_ART.length)) + 1;
 
         // 물결형(Sawtooth) 난이도 팩터:
         // 0: 시원한 보상판, 1~2: 완만 상승, 3: 약간 긴장, 4: 보스(5·10단위)
@@ -1342,12 +1974,12 @@
         const isHard = isBoss || isSuper;
 
         let tier = 1;
-        let tierName = '입문';
-        if (lvl >= 701) { tier = 6; tierName = '그랜드마스터'; }
-        else if (lvl >= 401) { tier = 5; tierName = '마스터'; }
-        else if (lvl >= 151) { tier = 4; tierName = '숙련'; }
-        else if (lvl >= 51) { tier = 3; tierName = '변주'; }
-        else if (lvl >= 16) { tier = 2; tierName = '기초 기믹'; }
+        if (lvl >= 701) tier = 6;
+        else if (lvl >= 401) tier = 5;
+        else if (lvl >= 151) tier = 4;
+        else if (lvl >= 51) tier = 3;
+        else if (lvl >= 16) tier = 2;
+        const tierName = t(`tier${tier}`);
 
         // 기본 진행도 (0 -> 1)
         const prog = (lvl - 1) / (TOTAL_LEVELS - 1);
@@ -1509,10 +2141,12 @@
         return img;
       }
       function preloadAroundLevel(lvl) {
-        for (let off = 0; off <= 3; off++) {
+        const assigned = saveData && saveData.levelCards ? saveData.levelCards[lvl] : null;
+        if (assigned) ensureArtLoaded(assigned);
+        for (let off = 1; off <= 2; off++) {
           const l = Math.min(TOTAL_LEVELS, lvl + off);
-          const art = CHAPTER_ART[(l - 1) % CHAPTER_ART.length];
-          ensureArtLoaded(art.id);
+          const id = saveData && saveData.levelCards ? saveData.levelCards[l] : null;
+          if (id) ensureArtLoaded(id);
         }
       }
 
@@ -1634,7 +2268,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.0 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.1 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -1707,8 +2341,22 @@
       const adTimerEl = document.getElementById('adTimerEl');
       const adProgressFill = document.getElementById('adProgressFill');
       const adCancelBtn = document.getElementById('adCancelBtn');
+      const brandTitleEl = document.getElementById('brandTitleEl');
+      const crownBadge = document.getElementById('crownBadge');
+      const langSelect = document.getElementById('langSelect');
+      const hubTitleEl = document.getElementById('hubTitleEl');
       const hubOverlay = document.getElementById('hubOverlay');
       const hubSubEl = document.getElementById('hubSubEl');
+      const adBadgePill = document.getElementById('adBadgePill');
+      const shuffleLabelEl = document.getElementById('shuffleLabelEl');
+      const hammerLabelEl = document.getElementById('hammerLabelEl');
+      const hintLabelEl = document.getElementById('hintLabelEl');
+      const clearScoreLabel = document.getElementById('clearScoreLabel');
+      const clearPiecesLabel = document.getElementById('clearPiecesLabel');
+      const clearComboLabel = document.getElementById('clearComboLabel');
+      const failComboLabel = document.getElementById('failComboLabel');
+      const failLinesLabel = document.getElementById('failLinesLabel');
+      const failPiecesLabel = document.getElementById('failPiecesLabel');
       const unlockAllBtn = document.getElementById('unlockAllBtn');
       const closeHubBtn = document.getElementById('closeHubBtn');
       const hubTabMap = document.getElementById('hubTabMap');
@@ -1730,9 +2378,30 @@
             const parsed = JSON.parse(raw);
             const rawB = parsed.boosters || {};
             const norm = (v, def) => (Number.isFinite(v) && v >= 0 ? Math.floor(v) : def);
+            const validIds = new Set(CHAPTER_ART.map(a => a.id));
+            const stars = parsed.stars || {};
+            const levelCards = (parsed.levelCards && typeof parsed.levelCards === 'object') ? parsed.levelCards : {};
+            let collectedCards = Array.isArray(parsed.collectedCards)
+              ? Array.from(new Set(parsed.collectedCards.filter(id => validIds.has(id))))
+              : null;
+            // v3.0 이전 저장 데이터 호환: 이미 클리어한 레벨을 수집 카드에 반영
+            if (collectedCards === null) {
+              const s = new Set();
+              for (const k of Object.keys(stars)) {
+                const lvNum = parseInt(k, 10);
+                if (Number.isFinite(lvNum) && lvNum >= 1 && stars[k] > 0) {
+                  const mapped = levelCards[lvNum] || CHAPTER_ART[(lvNum - 1) % CHAPTER_ART.length].id;
+                  if (validIds.has(mapped)) {
+                    levelCards[lvNum] = mapped;
+                    s.add(mapped);
+                  }
+                }
+              }
+              collectedCards = Array.from(s);
+            }
             return {
               maxUnlocked: parsed.maxUnlocked || 1,
-              stars: parsed.stars || {},         // { [level]: 1..3 }
+              stars,                             // { [level]: 1..3 }
               fails: parsed.fails || {},         // { [level]: consecutiveFailCount }
               boosters: {
                 shuffle: norm(rawB.shuffle, BASE_BOOSTERS.shuffle),
@@ -1741,6 +2410,10 @@
               },
               lastDailyRefillDate: typeof parsed.lastDailyRefillDate === 'string' ? parsed.lastDailyRefillDate : '',
               unlockAll: !!parsed.unlockAll,
+              levelCards,                        // { [level]: artId }
+              collectedCards,                    // string[] (unique artIds collected)
+              lastCardId: typeof parsed.lastCardId === 'string' ? parsed.lastCardId : '',
+              collectionRewardClaimed: !!parsed.collectionRewardClaimed,
             };
           }
         } catch {}
@@ -1751,6 +2424,10 @@
           boosters: { ...BASE_BOOSTERS },
           lastDailyRefillDate: getTodayKey(),
           unlockAll: false,
+          levelCards: {},
+          collectedCards: [],
+          lastCardId: '',
+          collectionRewardClaimed: false,
         };
       }
 
@@ -1783,6 +2460,84 @@
 
       let saveData = loadSave();
       let dailyRefilledOnBoot = applyDailyBoosterRefill();
+
+      function findArtById(id) {
+        return CHAPTER_ART.find(a => a.id === id) || null;
+      }
+
+      // 레벨별 랜덤 카드 배정 (미수집 카드 우선 + 직전 카드 연속 중복 방지)
+      function getOrAssignCardForLevel(lvl) {
+        const existingId = saveData && saveData.levelCards ? saveData.levelCards[lvl] : null;
+        if (existingId) {
+          const found = findArtById(existingId);
+          if (found) return found;
+        }
+        const collected = new Set(saveData && Array.isArray(saveData.collectedCards) ? saveData.collectedCards : []);
+        const prevId = saveData ? (saveData.levelCards[lvl - 1] || saveData.lastCardId || '') : '';
+        let pool = CHAPTER_ART.filter(a => !collected.has(a.id));
+        if (pool.length === 0) pool = CHAPTER_ART.slice();
+        if (pool.length > 1 && prevId) {
+          const noRepeat = pool.filter(a => a.id !== prevId);
+          if (noRepeat.length > 0) pool = noRepeat;
+        }
+        const chosen = pool[Math.floor(Math.random() * pool.length)] || CHAPTER_ART[0];
+        if (saveData) {
+          saveData.levelCards[lvl] = chosen.id;
+          saveData.lastCardId = chosen.id;
+          persistSave();
+        }
+        return chosen;
+      }
+
+      function populateLangSelect() {
+        if (!langSelect) return;
+        langSelect.innerHTML = '';
+        for (const [code, label] of Object.entries(LANG_LABELS)) {
+          const opt = document.createElement('option');
+          opt.value = code;
+          opt.textContent = label;
+          langSelect.appendChild(opt);
+        }
+        langSelect.value = langPref || 'auto';
+      }
+
+      function applyStaticTranslations() {
+        document.documentElement.lang = curLang;
+        document.title = t('appName');
+        brandTitleEl.textContent = t('appName');
+        crownBadge.title = t('crownTip');
+        crownBadge.classList.toggle('hidden', !saveData.collectionRewardClaimed);
+        diagToggleBtn.title = t('diagTip');
+        diagRefillBtn.textContent = t('diagRefill');
+        diagCloseBtn.textContent = t('diagClose');
+        hubBtn.title = t('hubBtnTip');
+        soundBtn.title = t('soundToggle');
+        soundBtn.setAttribute('aria-label', t('soundToggle'));
+        levelChipBtn.title = t('levelMapTip');
+        ddaTagEl.textContent = t('ddaBadge');
+        ddaTagEl.title = t('ddaTip');
+        shuffleBtn.title = t('shuffleTip');
+        hammerBtn.title = t('hammerTip');
+        hintBtn.title = t('hintTip');
+        shuffleLabelEl.textContent = t('shuffle');
+        hammerLabelEl.textContent = t('hammer');
+        hintLabelEl.textContent = t('hint');
+        clearScoreLabel.textContent = t('score');
+        clearPiecesLabel.textContent = t('pieces');
+        clearComboLabel.textContent = t('maxCombo');
+        clearMapBtn.textContent = t('levelMapBtn');
+        failComboLabel.textContent = t('maxCombo');
+        failLinesLabel.textContent = t('lines');
+        failPiecesLabel.textContent = t('pieces');
+        failMapBtn.textContent = t('levelMapBtn');
+        playAgainBtn.textContent = t('retry');
+        adBadgePill.textContent = t('adBadge');
+        adCancelBtn.textContent = t('adCancel');
+        hubTitleEl.textContent = t('hubTitle');
+        closeHubBtn.setAttribute('aria-label', t('close'));
+        hubTabMap.textContent = t('tabMap', { total: TOTAL_LEVELS });
+        hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
+      }
       let adActive = false;
       let adTimerHandle = null;
       let gameFailReason = 'blocks';
@@ -2159,35 +2914,37 @@
       // ============================================================
       function updateHintText() {
         if (hammerMode) {
-          footerHintEl.textContent = '해머 ON: 반짝이는 칸 탭 (재클릭 시 취소)';
+          footerHintEl.textContent = t('footerHammer');
           footerHintEl.style.color = '#fbbf24';
           return;
         }
         if (activeHint && tray[activeHint.trayIdx]) {
-          footerHintEl.textContent = '힌트 ON! 반짝이는 자리에 놓거나 탭하세요';
+          footerHintEl.textContent = t('footerHint');
           footerHintEl.style.color = '#fde047';
           return;
         }
         if (selectedTrayIdx >= 0 && tray[selectedTrayIdx]) {
-          footerHintEl.textContent = '선택됨! 보드의 놓을 칸을 탭하세요';
+          footerHintEl.textContent = t('footerSelected');
           footerHintEl.style.color = '#fbbf24';
           return;
         }
         footerHintEl.style.color = '';
         if (mode === 'level' && levelCfg.iceCount > 0 && currentLevel === 16) {
-          footerHintEl.textContent = '하늘색 얼음 칸은 줄을 2번 지워야 열립니다!';
+          footerHintEl.textContent = t('footerIceTip');
         } else {
-          footerHintEl.textContent = mode === 'level'
-            ? '드래그하거나 탭해서 봉인을 모두 여세요'
-            : '드래그하거나 탭해서 가로·세로 줄 완성!';
+          footerHintEl.textContent = t('footerDefault');
         }
       }
 
       function updateUI(animateScore = false) {
         levelHud.classList.remove('hidden');
-        subtitleEl.textContent = `${levelCfg.tierName} · 카드 ${levelCfg.artIdx + 1}/${CHAPTER_ART.length} · 시즌 ${levelCfg.season}`;
+        const tierLabel = t(`tier${levelCfg.tier}`);
+        levelCfg.tierName = tierLabel;
+        subtitleEl.textContent = t('appSub', { tier: tierLabel, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
-        bestLinesEl.textContent = `지운 줄 ${totalLines}`;
+        bestLinesEl.textContent = t('linesCount', { n: totalLines });
+        crownBadge.classList.toggle('hidden', !saveData.collectionRewardClaimed);
+        hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
 
         levelChipBtn.textContent = `LV ${currentLevel} ▾`;
         levelChipBtn.classList.toggle('hard', levelCfg.isHard);
@@ -2201,11 +2958,11 @@
           diffTagEl.className = 'tag-pill hidden';
         }
         ddaTagEl.classList.toggle('hidden', !isDdaActive());
-        stageTitleEl.textContent = levelCfg.art.title;
+        stageTitleEl.textContent = getCardTitle(levelCfg.art);
 
         if (movesLeft !== null) {
           movesPillEl.classList.remove('hidden');
-          movesPillEl.textContent = `남은 ${movesLeft}`;
+          movesPillEl.textContent = t('movesLeft', { n: movesLeft });
           movesPillEl.classList.toggle('low', movesLeft <= 5);
         } else {
           movesPillEl.classList.add('hidden');
@@ -2216,7 +2973,7 @@
         picComboEl.classList.toggle('lit', combo > 0);
         const clearedLayers = Math.max(0, initialSealLayers - remainingSealLayers);
         progressFill.style.width = `${initialSealLayers > 0 ? Math.round((clearedLayers / initialSealLayers) * 100) : 100}%`;
-        revealCountEl.textContent = `남은 ${remainingSealLayers}`;
+        revealCountEl.textContent = t('sealsLeft', { n: remainingSealLayers });
 
         // 5판 물결형 주기 도트 (현재 구간 내 위치)
         const waveStart = Math.floor((currentLevel - 1) / 5) * 5 + 1;
@@ -2289,15 +3046,19 @@
       }
 
       function promptBoosterAd(key, label) {
-        showRewardedAd(`${label} +${AD_REWARD_AMOUNT} 충전`, '짧은 광고 시청 후 즉시 충전됩니다', () => {
-          saveData.boosters[key] += AD_REWARD_AMOUNT;
-          persistSave();
-          sound.hint();
-          vibrate([12, 18]);
-          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.48, `${label} +${AD_REWARD_AMOUNT} 충전!`, '#FDE047', 17);
-          diagLog(`AD ok ${key}+${AD_REWARD_AMOUNT} -> ${saveData.boosters[key]}`);
-          updateUI(false);
-        });
+        showRewardedAd(
+          t('adBoosterTitle', { label, n: AD_REWARD_AMOUNT }),
+          t('adBoosterSub'),
+          () => {
+            saveData.boosters[key] += AD_REWARD_AMOUNT;
+            persistSave();
+            sound.hint();
+            vibrate([12, 18]);
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.48, t('adBoosterDone', { label, n: AD_REWARD_AMOUNT }), '#FDE047', 17);
+            diagLog(`AD ok ${key}+${AD_REWARD_AMOUNT} -> ${saveData.boosters[key]}`);
+            updateUI(false);
+          }
+        );
       }
 
       function updateSoundButton() {
@@ -2311,7 +3072,7 @@
           return;
         }
         if (saveData.boosters.shuffle <= 0) {
-          promptBoosterAd('shuffle', '셔플');
+          promptBoosterAd('shuffle', t('shuffle'));
           return;
         }
         const slots = [];
@@ -2337,7 +3098,7 @@
           return;
         }
         if (!hammerMode && saveData.boosters.hammer <= 0) {
-          promptBoosterAd('hammer', '해머');
+          promptBoosterAd('hammer', t('hammer'));
           return;
         }
         hammerMode = !hammerMode;
@@ -2345,7 +3106,7 @@
         activeHint = null;
         sound.uiClick();
         if (hammerMode) {
-          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, '깰 칸을 탭하세요!', '#FDE047', 16);
+          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, t('hammerTap'), '#FDE047', 16);
         }
         diagLog(`HM toggle -> ${hammerMode ? 'ON' : 'OFF'} (cnt=${saveData.boosters.hammer})`);
         updateUI(false);
@@ -2378,7 +3139,7 @@
         sound.hammer();
         triggerShake(true);
         vibrate([20, 20, 30]);
-        spawnFloatText(rect.x + rect.s / 2, rect.y + rect.s / 2, 'SMASH!', '#FDE047', 18);
+        spawnFloatText(rect.x + rect.s / 2, rect.y + rect.s / 2, t('smash'), '#FDE047', 18);
         diagLog(`SMASH r=${r},c=${c} blk=${hasBlock} seal=${hasSeal} left=${saveData.boosters.hammer}`);
 
         if (mode === 'level' && remainingSealLayers <= 0 && !stageCompleted) {
@@ -2403,20 +3164,20 @@
           const midCell = hp.shape.cells[Math.floor(hp.shape.cells.length / 2)];
           const rect = cellRect(activeHint.row + midCell[0], activeHint.col + midCell[1]);
           spawnShockwave(rect.x + rect.s / 2, rect.y + rect.s / 2, rect.s * 1.5, '#FDE047');
-          spawnFloatText(rect.x + rect.s / 2, rect.y + rect.s / 2, '여기를 탭!', '#FEF08A', 15);
+          spawnFloatText(rect.x + rect.s / 2, rect.y + rect.s / 2, t('hintTap'), '#FEF08A', 15);
           sound.hint();
           diagLog(`HT pulse slot=${activeHint.trayIdx} @${activeHint.row},${activeHint.col}`);
           updateUI(false);
           return;
         }
         if (saveData.boosters.hint <= 0) {
-          promptBoosterAd('hint', '힌트');
+          promptBoosterAd('hint', t('hint'));
           return;
         }
         const move = findBestHintMove();
         if (!move) {
           sound.invalid();
-          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize / 2, '놓을 위치가 없어요!', '#FCA5A5', 15);
+          spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize / 2, t('hintNone'), '#FCA5A5', 15);
           diagLog('HT no valid move');
           return;
         }
@@ -2429,7 +3190,7 @@
         const midCell = hp.shape.cells[Math.floor(hp.shape.cells.length / 2)];
         const rect = cellRect(move.row + midCell[0], move.col + midCell[1]);
         spawnShockwave(rect.x + rect.s / 2, rect.y + rect.s / 2, rect.s * 1.8, '#FDE047');
-        spawnFloatText(rect.x + rect.s / 2, Math.max(layout.boardY + 26, rect.y - 6), '추천 위치!', '#FEF08A', 15);
+        spawnFloatText(rect.x + rect.s / 2, Math.max(layout.boardY + 26, rect.y - 6), t('hintRec'), '#FEF08A', 15);
         sound.hint();
         vibrate(10);
         diagLog(`HT ok slot=${move.trayIdx} @${move.row},${move.col} left=${saveData.boosters.hint}`);
@@ -2512,19 +3273,37 @@
           saveData.maxUnlocked = currentLevel + 1;
         }
 
+        // 랜덤 카드 도감 수집 처리
+        const isNewCard = !!(levelCfg.art && !saveData.collectedCards.includes(levelCfg.art.id));
+        if (isNewCard) {
+          saveData.collectedCards.push(levelCfg.art.id);
+        }
+
         // 부스터 3/3/3 복구는 하루 첫 접속 시에만 적용!
         // 클리어 시에는 끝자리 3/5/10 레벨에서만 +1 보상 지급 (일반 레벨은 보상 없음)
-        let rewardText = '';
+        const rewards = [];
         if (levelCfg.reward === 'hammer') {
           saveData.boosters.hammer++;
-          rewardText = '10단계 클리어 보상: 해머 +1';
+          rewards.push(t('rewardLv10'));
         } else if (levelCfg.reward === 'shuffle') {
           saveData.boosters.shuffle++;
-          rewardText = '5단계 클리어 보상: 셔플 +1';
+          rewards.push(t('rewardLv5'));
         } else if (levelCfg.reward === 'hint') {
           saveData.boosters.hint++;
-          rewardText = '3단계 클리어 보상: 힌트 +1';
+          rewards.push(t('rewardLv3'));
         }
+
+        // 50장 전체 수집 달성 시 1회 마스터 보상 (부스터 각 +10 & 왕관 배지)
+        let justCompletedCollection = false;
+        if (saveData.collectedCards.length >= COLLECTION_TARGET && !saveData.collectionRewardClaimed) {
+          saveData.collectionRewardClaimed = true;
+          saveData.boosters.shuffle += COLLECTION_REWARD_EACH;
+          saveData.boosters.hammer += COLLECTION_REWARD_EACH;
+          saveData.boosters.hint += COLLECTION_REWARD_EACH;
+          justCompletedCollection = true;
+          rewards.push(t('rewardCollection', { n: COLLECTION_REWARD_EACH }));
+        }
+        const rewardText = rewards.join(' · ');
         persistSave();
 
         for (let r = 0; r < 8; r++) {
@@ -2546,11 +3325,13 @@
         const chDone = isChapterCleared(levelCfg.chapterIdx);
         setTimeout(() => {
           if (!stageCompleted || mode !== 'level') return;
-          clearRibbonEl.textContent = levelCfg.isSuper
-            ? '👑 BOSS 클리어!'
-            : (currentLevel <= CHAPTER_ART.length ? '🖼 새 카드 완성!' : '✨ 레벨 클리어!');
-          clearTitleEl.textContent = `LV ${currentLevel} 완료`;
-          clearSubEl.textContent = `${levelCfg.art.title} · 카드 #${levelCfg.artIdx + 1}`;
+          clearRibbonEl.textContent = justCompletedCollection
+            ? t('clearRibbonCrown')
+            : levelCfg.isSuper
+              ? t('clearRibbonBoss')
+              : (isNewCard ? t('clearRibbonNew') : t('clearRibbonDone'));
+          clearTitleEl.textContent = t('clearTitle', { n: currentLevel });
+          clearSubEl.textContent = t('clearSub', { card: getCardTitle(levelCfg.art), collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
           if (rewardText) {
             clearRewardChip.textContent = `🎁 ${rewardText}`;
             clearRewardChip.classList.remove('hidden');
@@ -2560,7 +3341,7 @@
           clearScoreEl.textContent = score.toLocaleString();
           clearPiecesEl.textContent = totalPieces.toLocaleString();
           clearComboEl.textContent = `×${maxCombo}`;
-          nextStageBtn.textContent = currentLevel < TOTAL_LEVELS ? '다음 레벨 →' : 'LV 1 다시';
+          nextStageBtn.textContent = currentLevel < TOTAL_LEVELS ? t('nextLevel') : t('replayLv1');
 
           const starEls = clearStarsRow.children;
           for (let i = 0; i < 3; i++) starEls[i].classList.remove('lit');
@@ -2594,12 +3375,12 @@
               ? Math.round(((initialSealLayers - remainingSealLayers) / initialSealLayers) * 100)
               : 0;
             newBestBadge.classList.add('hidden');
-            gameOverTitleEl.textContent = reason === 'moves' ? '이동 횟수 소진!' : '놓을 자리가 없어요';
+            gameOverTitleEl.textContent = reason === 'moves' ? t('failMoves') : t('failBlocks');
             const fCnt = getFailStreak(currentLevel);
             gameOverSubEl.textContent = fCnt >= 2
-              ? '다음 판에 행운 보정(유리한 블록)이 자동 적용됩니다!'
-              : `남은 봉인 ${remainingSealLayers}겹 · 한 번 더 도전해 보세요`;
-            finalMetricLabel.textContent = '레벨 진행도';
+              ? t('failSubDda')
+              : t('failSubLeft', { n: remainingSealLayers });
+            finalMetricLabel.textContent = t('failMetric');
             finalScoreEl.textContent = `${pct}%`;
           } else {
             newBestBadge.classList.toggle('hidden', !brokeRecord);
@@ -2609,8 +3390,8 @@
             finalScoreEl.textContent = score.toLocaleString();
           }
           failContinueAdBtn.textContent = reason === 'moves'
-            ? '▶ 광고 보고 이동 +5회 이어하기'
-            : '▶ 광고 보고 블록 정리 + 이어하기';
+            ? t('failAdMoves')
+            : t('failAdBlocks');
           statMaxCombo.textContent = `×${maxCombo}`;
           statLines.textContent = totalLines.toLocaleString();
           statPieces.textContent = totalPieces.toLocaleString();
@@ -2620,15 +3401,13 @@
 
       function continueAfterRewardedAd() {
         gameOverOverlay.classList.add('hidden');
-        const title = gameFailReason === 'moves' ? '이동 횟수 +5회 충전' : '이어하기 보상';
-        const sub = gameFailReason === 'moves'
-          ? '짧은 광고 시청 후 바로 이어서 플레이합니다'
-          : '광고 시청 후 방해 블록 정리 + 새 블록 제공!';
+        const title = gameFailReason === 'moves' ? t('adContMovesTitle') : t('adContBlkTitle');
+        const sub = gameFailReason === 'moves' ? t('adContMovesSub') : t('adContBlkSub');
         showRewardedAd(title, sub, () => {
           gameOver = false;
           if (gameFailReason === 'moves' && movesLeft !== null) {
             movesLeft += 5;
-            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, '이동 +5회!', '#FDE047', 18);
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, t('adContMovesDone'), '#FDE047', 18);
             diagLog('AD continue moves+5');
           } else {
             // 배치된 일반 블록 중 최대 4칸을 비우고, 바로 놓을 수 있는 작은 블록으로 트레이 교체
@@ -2652,7 +3431,7 @@
             const h2 = SHAPES.find(s => s.id === 'h2');
             const v2 = SHAPES.find(s => s.id === 'v2');
             tray = [dot, h2, v2].map((sh, i) => makeTrayPiece(canFitAnywhere(grid, sh) ? sh : dot, pickColorIndex(), now + i * 65));
-            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, '이어하기!', '#FDE047', 18);
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, t('adContBlkDone'), '#FDE047', 18);
             diagLog(`AD continue cleared=${cleared.length}`);
           }
           sound.hint();
@@ -2753,13 +3532,13 @@
           const midX = layout.boardX + layout.boardSize / 2;
           const clampedX = Math.max(layout.boardX + 74, Math.min(layout.boardX + layout.boardSize - 74, centerX));
           if (allEmpty) {
-            spawnFloatText(midX, layout.boardY + layout.boardSize * 0.45, 'ALL CLEAR!', '#FDE047', 23);
+            spawnFloatText(midX, layout.boardY + layout.boardSize * 0.45, t('allClear'), '#FDE047', 23);
           } else if (iceCracked > 0 && newlyRevealed > 0) {
-            spawnFloatText(clampedX, centerY - 14, `얼음+${iceCracked} · 오픈+${newlyRevealed}`, '#BAE6FD', 17);
+            spawnFloatText(clampedX, centerY - 14, t('iceAndOpen', { ice: iceCracked, open: newlyRevealed }), '#BAE6FD', 17);
           } else if (iceCracked > 0) {
-            spawnFloatText(clampedX, centerY - 14, `얼음 균열 ×${iceCracked}`, '#BAE6FD', 18);
+            spawnFloatText(clampedX, centerY - 14, t('iceCrack', { ice: iceCracked }), '#BAE6FD', 18);
           } else if (newlyRevealed > 0) {
-            spawnFloatText(clampedX, centerY - 14, `+${newlyRevealed} 오픈`, '#FDE047', 19);
+            spawnFloatText(clampedX, centerY - 14, t('openCells', { open: newlyRevealed }), '#FDE047', 19);
           } else {
             spawnFloatText(clampedX, centerY - 14, `+${gained}`, '#FEF08A', clearedLines >= 2 ? 23 : 19);
           }
@@ -2877,17 +3656,25 @@
       // ============================================================
       function isArtCardUnlocked(artIdx) {
         if (saveData.unlockAll) return true;
-        for (let l = artIdx + 1; l <= TOTAL_LEVELS; l += CHAPTER_ART.length) {
-          if (saveData.stars[l]) return true;
+        const art = CHAPTER_ART[artIdx];
+        if (!art) return false;
+        return saveData.collectedCards.includes(art.id);
+      }
+
+      function findFirstLevelForCard(artId) {
+        for (const [lvKey, id] of Object.entries(saveData.levelCards)) {
+          if (id === artId) return parseInt(lvKey, 10);
         }
-        return false;
+        return null;
       }
 
       function renderHubContent() {
         hubTabMap.classList.toggle('active', hubTab === 'map');
         hubTabGallery.classList.toggle('active', hubTab === 'gallery');
+        hubTabMap.textContent = t('tabMap', { total: TOTAL_LEVELS });
+        hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         unlockAllBtn.classList.toggle('on', !!saveData.unlockAll);
-        unlockAllBtn.textContent = saveData.unlockAll ? '전체 열림 ✓' : '전체 열기';
+        unlockAllBtn.textContent = saveData.unlockAll ? t('unlockAllOn') : t('unlockAll');
         hubScroll.innerHTML = '';
 
         if (hubTab === 'map') {
@@ -2930,17 +3717,22 @@
             const isBoss = l % 5 === 0 && !isSuper;
             const isHint = l % 10 === 3;
             const st = saveData.stars[l] || 0;
-            const art = CHAPTER_ART[(l - 1) % CHAPTER_ART.length];
+            const assignedId = saveData.levelCards[l];
+            const art = assignedId ? findArtById(assignedId) : null;
             btn.className = 'lvl-cell'
               + (isSuper ? ' super' : isBoss ? ' boss' : '')
               + (l === currentLevel ? ' current' : '')
               + (!unlocked ? ' locked' : '');
             btn.disabled = !unlocked;
-            const rewardBadge = isSuper ? '<span class="lvl-reward-dot">해머</span>'
-              : isBoss ? '<span class="lvl-reward-dot">셔플</span>'
-              : isHint ? '<span class="lvl-reward-dot">힌트</span>' : '';
+            const rewardBadge = isSuper ? `<span class="lvl-reward-dot">${t('badgeHammer')}</span>`
+              : isBoss ? `<span class="lvl-reward-dot">${t('badgeShuffle')}</span>`
+              : isHint ? `<span class="lvl-reward-dot">${t('badgeHint')}</span>` : '';
+            const hasTopBadge = isSuper || isBoss || isHint;
+            const bgHtml = art
+              ? `<img class="lvl-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="" />`
+              : (hasTopBadge ? '<span class="lvl-mystery"></span>' : '<span class="lvl-mystery">?</span>');
             btn.innerHTML = `
-              <img class="lvl-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="" />
+              ${bgHtml}
               ${rewardBadge}
               ${isSuper ? '<span class="lvl-tag">BOSS</span>' : isBoss ? '<span class="lvl-tag">HARD</span>' : ''}
               <span>${l}</span>
@@ -2956,33 +3748,53 @@
           hubScroll.appendChild(gridEl);
           if (targetEl) setTimeout(() => targetEl.scrollIntoView({ block: 'center' }), 30);
         } else {
+          const colCount = saveData.collectedCards.length;
+          const pct = Math.min(100, Math.round((colCount / COLLECTION_TARGET) * 100));
+          const banner = document.createElement('div');
+          banner.className = 'collection-banner' + (saveData.collectionRewardClaimed ? ' claimed' : '');
+          const avail = CHAPTER_ART.length;
+          const rem = Math.max(0, COLLECTION_TARGET - avail);
+          banner.innerHTML = `
+            <div class="collection-top">
+              <span>${t('colTitle')}</span>
+              <span>${colCount} / ${COLLECTION_TARGET}</span>
+            </div>
+            <div class="collection-bar"><div class="collection-bar-fill" style="width:${pct}%"></div></div>
+            <div class="collection-desc">${saveData.collectionRewardClaimed
+              ? t('colClaimed', { n: COLLECTION_REWARD_EACH })
+              : t('colReward', { target: COLLECTION_TARGET, n: COLLECTION_REWARD_EACH })}</div>
+            ${rem > 0 ? `<div class="collection-note">${t('colAvailNote', { avail, target: COLLECTION_TARGET, rem })}</div>` : ''}
+          `;
+          hubScroll.appendChild(banner);
+
           const note = document.createElement('div');
           note.style.cssText = 'font-size:10.5px;color:#93c5fd;margin-bottom:8px;padding:0 2px;';
-          note.textContent = `LV 1–${CHAPTER_ART.length}까지 매 레벨 다른 그림이 순차 등장합니다 (이후 시즌 순환)`;
+          note.textContent = t('randomNote');
           hubScroll.appendChild(note);
 
           const wrap = document.createElement('div');
           wrap.className = 'gallery-grid';
           CHAPTER_ART.forEach((art, idx) => {
             const unlocked = isArtCardUnlocked(idx);
+            const title = getCardTitle(art);
             const card = document.createElement('button');
             card.type = 'button';
             card.className = 'gallery-card';
             card.innerHTML = `
               <div class="gallery-thumb-wrap">
-                <img class="gallery-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="${art.title}" />
-                ${unlocked ? '' : `<div class="gallery-cover">LV ${idx + 1}</div>`}
+                <img class="gallery-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="${title}" />
+                ${unlocked ? '' : '<div class="gallery-cover">?</div>'}
               </div>
               <div class="gallery-meta">
-                <span class="gallery-name">#${idx + 1} ${art.title}</span>
-                <span class="gallery-badge" style="color:${unlocked ? '#34d399' : '#fde68a'};">${unlocked ? '완성' : '잠김'}</span>
+                <span class="gallery-name">#${idx + 1} ${title}</span>
+                <span class="gallery-badge" style="color:${unlocked ? '#34d399' : '#fde68a'};">${unlocked ? t('cardDone') : t('cardLocked')}</span>
               </div>
             `;
             card.addEventListener('click', () => {
-              const targetLvl = idx + 1;
-              if (saveData.unlockAll || targetLvl <= saveData.maxUnlocked) {
+              const firstLv = findFirstLevelForCard(art.id);
+              if (unlocked && firstLv && (saveData.unlockAll || firstLv <= saveData.maxUnlocked)) {
                 mode = 'level';
-                loadLevel(targetLvl);
+                loadLevel(firstLv);
               } else {
                 sound.invalid();
               }
@@ -2998,8 +3810,7 @@
         hubTab = tab;
         mapPageIdx = Math.floor((currentLevel - 1) / MAP_PAGE_SIZE);
         const clearedLvls = Object.keys(saveData.stars).length;
-        const unlockedCards = CHAPTER_ART.filter((_, i) => isArtCardUnlocked(i)).length;
-        hubSubEl.textContent = `클리어 ${clearedLvls}/${TOTAL_LEVELS} · 도감 ${unlockedCards}/${CHAPTER_ART.length}`;
+        hubSubEl.textContent = t('hubSub', { cleared: clearedLvls, total: TOTAL_LEVELS, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         renderHubContent();
         hubOverlay.classList.remove('hidden');
       }
@@ -3375,8 +4186,11 @@
                 ctx.lineWidth = 2.4; ctx.stroke();
               }
               // 바운싱 '추천' 뱃지 (윗줄 공간 없으면 아래쪽에 표시)
+              const recTxt = t('recTag');
+              ctx.font = '900 10px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
+              const bw = Math.max(42, Math.ceil(ctx.measureText(recTxt).width + 16));
+              const bh = 19;
               const cx = (minX + maxX) / 2;
-              const bw = 46, bh = 19;
               const bounce = Math.sin(now * 0.012) * 3;
               const placeBelow = minY < innerY + bh + 8;
               const bxLabel = Math.max(innerX + 2, Math.min(innerX + innerSize - bw - 2, cx - bw / 2));
@@ -3385,9 +4199,8 @@
               ctx.fillStyle = 'rgba(245,158,11,0.96)'; ctx.fill();
               ctx.strokeStyle = '#FEF9C3'; ctx.lineWidth = 1.4; ctx.stroke();
               ctx.fillStyle = '#451a03';
-              ctx.font = '900 10.5px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
               ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-              ctx.fillText('추천', bxLabel + bw / 2, byLabel + bh / 2 + 0.5);
+              ctx.fillText(recTxt, bxLabel + bw / 2, byLabel + bh / 2 + 0.5);
               ctx.restore();
             }
           }
@@ -3504,12 +4317,15 @@
 
           if (isHinted) {
             ctx.save();
-            roundRectPath(sxSlot + swSlot - 38, sySlot + 5, 33, 15, 7.5);
+            const recTxt = t('recTag');
+            ctx.font = '900 9px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
+            const rw = Math.max(30, Math.ceil(ctx.measureText(recTxt).width + 10));
+            const rx = sxSlot + swSlot - rw - 4;
+            roundRectPath(rx, sySlot + 5, rw, 15, 7.5);
             ctx.fillStyle = '#F59E0B'; ctx.fill();
             ctx.fillStyle = '#451a03';
-            ctx.font = '900 9.5px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
             ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            ctx.fillText('추천', sxSlot + swSlot - 21.5, sySlot + 12.8);
+            ctx.fillText(recTxt, rx + rw / 2, sySlot + 12.8);
             ctx.restore();
           }
         }
@@ -3524,10 +4340,10 @@
           const midY = layout.trayY + layout.trayH / 2;
           ctx.fillStyle = '#FDE047';
           ctx.font = '900 13.5px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
-          ctx.fillText('보드의 반짝이는 칸을 탭해서 깨세요!', midX, midY - 9);
+          ctx.fillText(t('hammerTrayTitle'), midX, midY - 9);
           ctx.fillStyle = '#CBD5E1';
           ctx.font = '700 11px -apple-system, BlinkMacSystemFont, "Noto Sans KR", system-ui, sans-serif';
-          ctx.fillText('해머 버튼을 다시 누르면 취소됩니다', midX, midY + 12);
+          ctx.fillText(t('hammerTraySub'), midX, midY + 12);
           ctx.restore();
         }
 
@@ -3650,13 +4466,13 @@
             if (!smashCell(r, c)) {
               sound.invalid();
               triggerShake(false);
-              spawnFloatText(pt.x, pt.y, '반짝이는 칸을 탭!', '#FDE047', 13);
+              spawnFloatText(pt.x, pt.y, t('hammerTap'), '#FDE047', 13);
             }
             return true;
           }
           if (pt.y >= layout.trayY - 6 && pt.y <= layout.trayY + layout.trayH + 10) {
             sound.invalid();
-            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize - 24, '보드의 반짝이는 칸을 탭하세요', '#FDE047', 13);
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize - 24, t('hammerBoardTip'), '#FDE047', 13);
             return true;
           }
           return false;
@@ -3785,13 +4601,33 @@
       window.addEventListener('resize', computeLayout);
       if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => computeLayout()).observe(canvasStage);
 
+      if (langSelect) {
+        langSelect.addEventListener('change', () => {
+          langPref = langSelect.value || 'auto';
+          try { localStorage.setItem(KEY_LANG, langPref); } catch {}
+          curLang = langPref === 'auto'
+            ? normalizeLangCode((navigator.languages && navigator.languages[0]) || navigator.language || 'en')
+            : normalizeLangCode(langPref);
+          sound.uiClick();
+          applyStaticTranslations();
+          updateUI(false);
+          if (!hubOverlay.classList.contains('hidden')) {
+            const clearedLvls = Object.keys(saveData.stars).length;
+            hubSubEl.textContent = t('hubSub', { cleared: clearedLvls, total: TOTAL_LEVELS, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
+            renderHubContent();
+          }
+        });
+      }
+
       // 초기화
+      populateLangSelect();
+      applyStaticTranslations();
       computeLayout();
       updateSoundButton();
       loadLevel(currentLevel);
       if (dailyRefilledOnBoot) {
-        spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.44, '일일 충전! 부스터 3/3/3', '#FDE047', 16);
-        diagLog('일일 첫 접속 최소 충전 완료 (3/3/3)');
+        spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.44, t('dailyRefill'), '#FDE047', 16);
+        diagLog('daily refill 3/3/3');
       }
       requestAnimationFrame(render);
     })();
