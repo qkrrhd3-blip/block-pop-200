@@ -1169,7 +1169,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.11</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.12</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1194,10 +1194,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.11 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.12 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.11 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.12 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1425,6 +1425,19 @@
         { id: 'card_18', title: '별빛 나무집 카페',   subtitle: '거대한 참나무 위의 불빛', en: 'Starlit Treehouse Cafe', ja: '星降るツリーハウス', zh: '星光树屋咖啡', 'zh-TW': '星光樹屋咖啡' },
         { id: 'card_19', title: '구름 위의 하늘성',   subtitle: '황금 노을 속 폭포 섬', en: 'Castle Above the Clouds', ja: '雲の上の天空城', zh: '云上天空城', 'zh-TW': '雲上天空城' },
         { id: 'card_20', title: '토끼의 정원 티파티', subtitle: '수국 꽃밭의 오후 찻자리', en: 'Bunny Garden Tea Party', ja: 'うさぎのティーパーティー', zh: '兔子花园茶会', 'zh-TW': '兔子花園茶會' },
+        { id: 'card_21', title: '단풍 협곡의 증기열차', subtitle: '황금빛 아치 다리 위 여행', en: 'Autumn Viaduct Train', ja: '紅葉渓谷の蒸気機関車', zh: '枫谷蒸汽列车', 'zh-TW': '楓谷蒸汽列車' },
+        { id: 'card_22', title: '반딧불이 숲속의 사슴', subtitle: '등불 다리와 황금빛 밤', en: 'Firefly Forest Fawn', ja: 'ホタル森の子鹿', zh: '萤火虫森林小鹿', 'zh-TW': '螢火蟲森林小鹿' },
+        { id: 'card_23', title: '해변 절벽의 자전거', subtitle: '해바라기 바구니와 여름 바다', en: 'Seaside Sunflower Bike', ja: '海辺のひまわり自転車', zh: '海边向日葵单车', 'zh-TW': '海邊向日葵單車' },
+        { id: 'card_24', title: '햇살 유리 온실 고양이', subtitle: '장미 덩굴 아래 낮잠', en: 'Sunlit Greenhouse Cat', ja: '陽だまり温室のネコ', zh: '阳光温室猫咪', 'zh-TW': '陽光溫室貓咪' },
+        { id: 'card_25', title: '눈 내리는 산속 온천', subtitle: '모락모락 김 나는 겨울밤', en: 'Snowy Mountain Onsen', ja: '雪見温泉のサル', zh: '雪山温泉小猴', 'zh-TW': '雪山溫泉小猴' },
+        { id: 'card_26', title: '튤립 운하의 봄날', subtitle: '꽃다리 아래 작은 나룻배', en: 'Tulip Canal Village', ja: 'チューリップ運河の春', zh: '郁金香运河春色', 'zh-TW': '鬱金香運河春色' },
+        { id: 'card_27', title: '비 오는 서점의 부엉이', subtitle: '따뜻한 램프와 오래된 책장', en: 'Rainy Bookshop Owl', ja: '雨の古書店のフクロウ', zh: '雨夜书店猫头鹰', 'zh-TW': '雨夜書店貓頭鷹' },
+        { id: 'card_28', title: '유칼립투스 아기 코알라', subtitle: '아침 햇살 가득한 숲속 계곡', en: 'Eucalyptus Baby Koala', ja: '森の赤ちゃんコアラ', zh: '尤加利树小考拉', 'zh-TW': '尤加利樹小無尾熊' },
+        { id: 'card_29', title: '연꽃 연못의 비단잉어', subtitle: '햇빛이 춤추는 초록 수면', en: 'Lotus & Koi Pond', ja: '蓮の池の錦鯉', zh: '荷塘锦鲤', 'zh-TW': '荷塘錦鯉' },
+        { id: 'card_30', title: '은하수 등대 부두', subtitle: '별빛 바다 위의 작은 돛단배', en: 'Starry Lighthouse Pier', ja: '天の川の灯台桟橋', zh: '星河灯塔栈桥', 'zh-TW': '星河燈塔棧橋' },
+        { id: 'card_31', title: '단풍나무 레서판다', subtitle: '붉은 잎새 위의 포근한 낮잠', en: 'Maple Branch Red Panda', ja: '紅葉のレッサーパンダ', zh: '枫叶小熊猫', 'zh-TW': '楓葉小熊貓' },
+        { id: 'card_32', title: '레몬 테라스의 여름 바다', subtitle: '푸른 지중해 바람과 햇살', en: 'Lemon Terrace by the Sea', ja: 'レモン棚の海辺テラス', zh: '柠檬海景露台', 'zh-TW': '檸檬海景露台' },
+        { id: 'card_33', title: '유자 온천 카피바라', subtitle: '따뜻한 히노키 탕의 휴식', en: 'Yuzu Bath Capybara', ja: 'ゆず湯のカピバラ', zh: '柚子浴水豚', 'zh-TW': '柚子浴水豚' },
       ];
       function getArtUrl(id) { return `${ART_BASE_PATH}${id}.webp`; }
 
@@ -2410,7 +2423,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.11 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.12 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
