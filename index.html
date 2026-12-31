@@ -27,7 +27,8 @@
       margin: 0;
       padding: 0;
       width: 100%;
-      min-height: 100%;
+      height: 100%;
+      height: 100dvh;
       overflow: hidden;
       overscroll-behavior: none;
       touch-action: none;
@@ -43,8 +44,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 8px 10px 10px;
+      justify-content: flex-start;
+      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
       position: relative;
     }
 
@@ -74,10 +75,11 @@
       position: relative;
       z-index: 1;
       width: 100%;
-      max-width: 440px;
+      max-width: 480px;
+      height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 6px;
     }
 
     .ver-pill {
@@ -474,8 +476,11 @@
     .canvas-stage {
       position: relative;
       width: 100%;
+      flex: 1 1 auto;
+      min-height: 0;
       touch-action: none;
       display: flex;
+      align-items: flex-start;
       justify-content: center;
     }
 
@@ -508,9 +513,12 @@
 
     /* 부스터 툴바 */
     .booster-bar {
+      flex-shrink: 0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 7px;
+      padding-top: 2px;
+      padding-bottom: 2px;
     }
 
     .booster-btn {
@@ -518,7 +526,7 @@
       align-items: center;
       justify-content: center;
       gap: 5px;
-      height: 39px;
+      height: 42px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: linear-gradient(180deg, rgba(36, 59, 94, 0.92) 0%, rgba(19, 34, 57, 0.96) 100%);
@@ -1057,7 +1065,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.7</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.8</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1082,10 +1090,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.7 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.8 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.7 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.8 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -2271,7 +2279,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.7 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.8 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3837,21 +3845,24 @@
       // 12. 레이아웃 & 렌더링 (주얼 블록 / 얼음 이중 봉인 / 석재 장애물)
       // ============================================================
       function computeLayout() {
-        const stageW = Math.max(260, Math.min(440, canvasStage.clientWidth || 440));
-        const availH = window.innerHeight ? Math.max(360, window.innerHeight - 196) : 600;
-        const maxBoardByH = Math.floor((availH - 14) / 1.29);
-        const boardSize = Math.max(244, Math.min(Math.floor(stageW), maxBoardByH));
-        const boardPad = Math.max(8, Math.round(boardSize * 0.028));
-        const cellGap = Math.max(2, Math.round(boardSize * 0.008));
+        const stageW = Math.max(260, Math.min(468, canvasStage.clientWidth || 400));
+        const stageH = Math.max(360, canvasStage.clientHeight || Math.max(360, (window.innerHeight || 720) - 160));
+        const trayH = Math.round(Math.max(88, Math.min(122, stageW * 0.275, stageH * 0.23)));
+        const minGap = 14;
+        const maxBoardByH = Math.floor(stageH - trayH - minGap - 4);
+        const boardSize = Math.max(248, Math.min(Math.floor(stageW), maxBoardByH));
+        const boardPad = Math.max(6, Math.round(boardSize * 0.02));
+        const cellGap = Math.max(2, Math.round(boardSize * 0.007));
         const cellSize = (boardSize - boardPad * 2 - cellGap * (GRID_SIZE - 1)) / GRID_SIZE;
-        const trayGapTop = 10;
-        const trayH = Math.round(Math.max(88, Math.min(120, boardSize * 0.275)));
-        const totalH = boardSize + trayGapTop + trayH + 4;
+        const leftover = Math.max(0, stageH - boardSize - trayH - 4);
+        const boardTop = Math.min(34, Math.floor(leftover * 0.30));
+        const trayGapTop = Math.max(minGap, Math.min(116, Math.floor(stageH - boardTop - boardSize - trayH - 4)));
+        const totalH = boardTop + boardSize + trayGapTop + trayH + 4;
 
         layout.width = boardSize; layout.height = totalH;
-        layout.boardX = 0; layout.boardY = 0; layout.boardSize = boardSize;
+        layout.boardX = 0; layout.boardY = boardTop; layout.boardSize = boardSize;
         layout.boardPad = boardPad; layout.cellGap = cellGap; layout.cellSize = cellSize;
-        layout.trayX = 0; layout.trayY = boardSize + trayGapTop;
+        layout.trayX = 0; layout.trayY = boardTop + boardSize + trayGapTop;
         layout.trayW = boardSize; layout.trayH = trayH;
         layout.slotW = boardSize / 3;
         layout.slotCenters = [0, 1, 2].map(i => ({ x: layout.trayX + layout.slotW * (i + 0.5), y: layout.trayY + trayH * 0.5 }));
