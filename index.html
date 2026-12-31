@@ -621,11 +621,12 @@
     .footer-tip {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      justify-content: center;
+      text-align: center;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       color: #93a7c4;
-      padding: 0 3px;
+      padding: 0 4px;
       gap: 6px;
     }
 
@@ -1056,7 +1057,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.6</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.7</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1081,10 +1082,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.6 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.7 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.6 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.7 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1222,10 +1223,9 @@
       </button>
     </div>
 
-    <!-- 하단 안내 -->
-    <div class="footer-tip">
+    <!-- 하단 안내 (부스터/선택 활성 시에만 표시) -->
+    <div id="footerTipBar" class="footer-tip hidden">
       <span id="footerHintEl"></span>
-      <span id="bestLinesEl" style="font-variant-numeric:tabular-nums;flex-shrink:0;">지운 줄 0</span>
     </div>
   </div>
 
@@ -2271,7 +2271,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.6 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v3.7 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2307,7 +2307,7 @@
       const progressFill = document.getElementById('progressFill');
       const revealCountEl = document.getElementById('revealCountEl');
       const chapterDotsEl = document.getElementById('chapterDotsEl');
-      const bestLinesEl = document.getElementById('bestLinesEl');
+      const footerTipBar = document.getElementById('footerTipBar');
       const footerHintEl = document.getElementById('footerHintEl');
       const shuffleBtn = document.getElementById('shuffleBtn');
       const hammerBtn = document.getElementById('hammerBtn');
@@ -2927,24 +2927,20 @@
         if (hammerMode) {
           footerHintEl.textContent = t('footerHammer');
           footerHintEl.style.color = '#fbbf24';
-          return;
-        }
-        if (activeHint && tray[activeHint.trayIdx]) {
+        } else if (activeHint && tray[activeHint.trayIdx]) {
           footerHintEl.textContent = t('footerHint');
           footerHintEl.style.color = '#fde047';
-          return;
-        }
-        if (selectedTrayIdx >= 0 && tray[selectedTrayIdx]) {
+        } else if (selectedTrayIdx >= 0 && tray[selectedTrayIdx]) {
           footerHintEl.textContent = t('footerSelected');
           footerHintEl.style.color = '#fbbf24';
-          return;
-        }
-        footerHintEl.style.color = '';
-        if (mode === 'level' && levelCfg.iceCount > 0 && currentLevel === 16) {
+        } else if (mode === 'level' && levelCfg.iceCount > 0 && currentLevel === 16) {
+          footerHintEl.style.color = '';
           footerHintEl.textContent = t('footerIceTip');
         } else {
+          footerHintEl.style.color = '';
           footerHintEl.textContent = '';
         }
+        footerTipBar.classList.toggle('hidden', !footerHintEl.textContent);
       }
 
       function updateUI(animateScore = false) {
@@ -2953,7 +2949,6 @@
         levelCfg.tierName = tierLabel;
         subtitleEl.textContent = t('appSub', { tier: tierLabel, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
-        bestLinesEl.textContent = t('linesCount', { n: totalLines });
         updateCrownBadge();
         hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
 
