@@ -533,7 +533,7 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       background: linear-gradient(180deg, rgba(36, 59, 94, 0.92) 0%, rgba(19, 34, 57, 0.96) 100%);
       color: #e2e8f0;
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
@@ -1169,7 +1169,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.13</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.14</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1194,10 +1194,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.13 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.14 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.13 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.14 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1843,7 +1843,7 @@
           tabMap: 'Níveis (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
           unlockAll: 'Liberar tudo', unlockAllOn: 'Liberado ✓', close: 'Fechar',
           movesLeft: 'Restam {n}', sealsLeft: 'Restam {n}', linesCount: 'Linhas {n}',
-          undo: 'Desf.', shuffle: 'Embaralhar', hammer: 'Martelo', hint: 'Dica', recTag: 'DICA',
+          undo: 'Desf.', shuffle: 'Misturar', hammer: 'Martelo', hint: 'Dica', recTag: 'DICA',
           footerDefault: 'Arraste ou toque para abrir todos os selos',
           score: 'Pontos', pieces: 'Blocos', maxCombo: 'Melhor combo', lines: 'Linhas',
           levelMapBtn: 'Mapa', nextLevel: 'Próximo →', retry: 'Tentar novamente',
@@ -1934,6 +1934,272 @@
         },
       };
 
+
+      // 누락 키 완역 보충 (12개 언어 전체 109/109 UI 키 100% 완성)
+      const I18N_FILL = {
+        ja: {
+          adContBlkDone: '続行!',
+          adContBlkSub: 'お邪魔ブロックを整理して新ブロックを獲得!',
+          adContBlkTitle: 'コンティニュー報酬',
+          adContMovesDone: '+5手!',
+          adContMovesSub: '短い広告の後にすぐ続けられます',
+          adContMovesTitle: '手数 +5回 補充',
+          allClear: 'ALL CLEAR!',
+          crownTip: '50枚マスター',
+          ddaTip: '連続失敗時の有利ブロック補正',
+          diagClose: '閉じる',
+          diagRefill: '補充+3',
+          diagTip: 'デバッグログ切替',
+          hammerTip: 'ブロック/氷を1マス破壊',
+          hintTip: 'おすすめの位置を表示',
+          hubBtnTip: 'レベル & カード図鑑',
+          levelMapTip: 'レベルマップを開く',
+          shuffleTip: '残りのブロックを入れ替え',
+          smash: 'SMASH!',
+          soundToggle: '効果音ON/OFF',
+        },
+        zh: {
+          adContBlkDone: '继续!',
+          adContBlkSub: '清理障碍方块并提供小方块!',
+          adContBlkTitle: '继续奖励',
+          adContMovesDone: '+5步!',
+          adContMovesSub: '观看短广告后立即继续游玩',
+          adContMovesTitle: '额外 +5 步',
+          allClear: 'ALL CLEAR!',
+          crownTip: '50张大师',
+          ddaTip: '连续失败后自动幸运辅助',
+          diagClose: '关闭',
+          diagRefill: '补满+3',
+          diagTip: '开关调试日志',
+          hammerBoardTip: '请点击棋盘上发光的格子',
+          hammerTip: '敲碎1格方块或冰块',
+          hintTip: '显示推荐位置',
+          hubBtnTip: '关卡与图鉴',
+          iceAndOpen: '冰+{ice} · 解锁+{open}',
+          iceCrack: '冰裂 ×{ice}',
+          interstitialBadge: '▶ 插屏广告 (测试模式)',
+          interstitialClose: '关闭并下一关 →',
+          interstitialSub: '通过 LV {lv} 后的短暂休息',
+          interstitialTitle: '正在加载下一关...',
+          levelMapTip: '打开关卡地图',
+          openCells: '+{open} 解锁',
+          replayCard: '重玩关卡',
+          shuffleTip: '刷新剩余方块',
+          smash: 'SMASH!',
+          soundToggle: '开关音效',
+          undoTip: '撤销上一步 (1步)',
+        },
+        'zh-TW': {
+          adBoosterDone: '{label} +{n}!',
+          adBoosterSub: '觀看短廣告即可立即補充',
+          adBoosterTitle: '{label} +{n}',
+          adContBlkDone: '繼續!',
+          adContBlkSub: '清理障礙方塊並提供小方塊!',
+          adContBlkTitle: '繼續獎勵',
+          adContMovesDone: '+5步!',
+          adContMovesSub: '觀看短廣告後立即繼續遊玩',
+          adContMovesTitle: '額外 +5 步',
+          allClear: 'ALL CLEAR!',
+          clearRibbonBoss: '👑 BOSS 通關!',
+          clearSub: '{card} · {collected}/{target}',
+          crownTip: '50張大師',
+          ddaTip: '連續失敗後自動幸運輔助',
+          diagClose: '關閉',
+          diagRefill: '補滿+3',
+          diagTip: '開關除錯日誌',
+          failMetric: '進度',
+          failSubDda: '下次挑戰將自動提供幸運輔助方塊!',
+          failSubLeft: '剩餘封印 {n} 層 · 再試一次吧',
+          footerIceTip: '淺藍冰塊需要消除2次才能打開!',
+          hammerBoardTip: '請點擊棋盤上發光的格子',
+          hammerTap: '點擊發光格!',
+          hammerTip: '敲碎1格方塊或冰塊',
+          hammerTraySub: '再次點擊鐵鎚按鈕取消',
+          hammerTrayTitle: '點擊棋盤上發光的格子!',
+          hintNone: '無處可放!',
+          hintRec: '推薦位置!',
+          hintTap: '點這裡!',
+          hintTip: '顯示推薦位置',
+          hubBtnTip: '關卡與圖鑑',
+          iceAndOpen: '冰+{ice} · 解鎖+{open}',
+          iceCrack: '冰裂 ×{ice}',
+          interstitialBadge: '▶ 插頁廣告 (測試模式)',
+          interstitialClose: '關閉並下一關 →',
+          interstitialSub: '通過 LV {lv} 後的短暫休息',
+          interstitialTitle: '正在載入下一關...',
+          levelMapTip: '打開關卡地圖',
+          openCells: '+{open} 解鎖',
+          replayCard: '重玩關卡',
+          replayLv1: '重玩 LV 1',
+          shuffleTip: '重排剩餘方塊',
+          smash: 'SMASH!',
+          soundToggle: '開關音效',
+          tier1: '入門', tier2: '基礎', tier3: '進階', tier4: '熟練', tier5: '大師', tier6: '宗師',
+          undoTip: '撤銷上一步 (1步)',
+        },
+        es: {
+          adBadge: '▶ Anuncio (Prueba)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'Mira un anuncio breve para recargar', adBoosterTitle: '{label} +{n}', adCancel: 'Cerrar (Sin premio)',
+          adContBlkDone: '¡Continúa!', adContBlkSub: 'Limpia bloques y obtén piezas pequeñas', adContBlkTitle: 'Bono continuar',
+          adContMovesDone: '+5 movs!', adContMovesSub: 'Mira un anuncio breve para seguir', adContMovesTitle: '+5 movimientos extra',
+          allClear: 'ALL CLEAR!', badgeHammer: 'MT', badgeHint: 'PI', badgeShuffle: 'MZ', badgeUndo: 'DH',
+          clearRibbonBoss: '👑 ¡BOSS Superado!', clearRibbonCrown: '👑 ¡50 cartas! (Ronda {round})', clearRibbonDone: '✨ ¡Nivel superado!', clearRibbonNew: '🖼 ¡Carta nueva!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: 'Ahora {avail}/{target} cartas disponibles · +{rem} próximamente', colRoundInfo: 'Ronda {round} · Completado ×{done} (reinicio 0/{target})',
+          crownTip: 'Maestro 50 cartas', dailyRefill: '¡Recarga diaria! 3/3/3/2', ddaBadge: 'AYUDA', ddaTip: 'Bloques útiles tras reintentos',
+          diagClose: 'Cerrar', diagRefill: '+3 Boost', diagTip: 'Registro depuración',
+          failMetric: 'Progreso', failSubDda: '¡La ayuda de suerte se activará la próxima vez!', failSubLeft: 'Quedan {n} sellos · ¡Inténtalo de nuevo!',
+          footerHammer: 'Martillo ON: toca una celda brillante', footerHint: 'Pista ON: coloca o toca la zona brillante', footerIceTip: '¡El hielo azul requiere 2 líneas!', footerSelected: '¡Elegido! Toca donde colocarlo',
+          hammerBoardTip: 'Toca una celda brillante del tablero', hammerTap: '¡Toca celda brillante!', hammerTip: 'Rompe 1 bloque o hielo', hammerTraySub: 'Toca Martillo otra vez para cancelar', hammerTrayTitle: '¡Toca una celda brillante!',
+          hintNone: '¡Sin movimientos!', hintRec: '¡Mejor lugar!', hintTap: '¡Toca aquí!', hintTip: 'Mostrar movimiento sugerido',
+          hubBtnTip: 'Niveles y cartas', iceAndOpen: 'Hielo+{ice} · Abierto+{open}', iceCrack: 'Grieta ×{ice}',
+          interstitialBadge: '▶ Pausa (Prueba)', interstitialClose: 'Cerrar y seguir →', interstitialSub: 'Breve pausa tras LV {lv}', interstitialTitle: 'Cargando siguiente...',
+          levelMapTip: 'Abrir mapa de niveles', openCells: '+{open} abierto', replayCard: 'Jugar nivel', replayLv1: 'Repetir LV 1',
+          rewardCollection: 'Premio 50 cartas (#{round}): 6/6/6/4 y reinicio', rewardLv10: 'Hito LV 10: Martillo +1', rewardLv3: 'Hito LV 3: Pista +1', rewardLv5: 'Hito LV 5: Mezclar +1', rewardLv57: 'Hito difícil: Desh. +1',
+          shuffleTip: 'Renovar bloques', smash: 'SMASH!', soundToggle: 'Sonido ON/OFF',
+          tier1: 'Inicio', tier2: 'Básico', tier3: 'Giro', tier4: 'Hábil', tier5: 'Maestro', tier6: 'Gran Maestro',
+          undoBlocked: 'No se puede deshacer', undoDone: '¡Deshecho!', undoTip: 'Deshacer último paso',
+        },
+        pt: {
+          adBadge: '▶ Anúncio (Teste)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'Veja um anúncio rápido para recarregar', adBoosterTitle: '{label} +{n}', adCancel: 'Fechar (Sem prêmio)',
+          adContBlkDone: 'Continue!', adContBlkSub: 'Limpa blocos e dá peças pequenas', adContBlkTitle: 'Bônus continuar',
+          adContMovesDone: '+5 jogadas!', adContMovesSub: 'Veja um anúncio rápido para continuar', adContMovesTitle: '+5 jogadas extras',
+          allClear: 'ALL CLEAR!', badgeHammer: 'MT', badgeHint: 'DC', badgeShuffle: 'EM', badgeUndo: 'DF',
+          clearRibbonBoss: '👑 BOSS Vencido!', clearRibbonCrown: '👑 50 cartas! (Rodada {round})', clearRibbonDone: '✨ Nível concluído!', clearRibbonNew: '🖼 Nova carta!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: 'Agora {avail}/{target} cartas · +{rem} em breve', colRoundInfo: 'Rodada {round} · Concluído ×{done} (reinicia 0/{target})',
+          crownTip: 'Mestre 50 cartas', dailyRefill: 'Recarga diária! 3/3/3/2', ddaBadge: 'AJUDA', ddaTip: 'Blocos úteis após falhas',
+          diagClose: 'Fechar', diagRefill: '+3 Boost', diagTip: 'Log de depuração',
+          failMetric: 'Progresso', failSubDda: 'Ajuda da sorte ativada na próxima!', failSubLeft: 'Restam {n} selos · Tente novamente!',
+          footerHammer: 'Martelo ON: toque numa célula brilhante', footerHint: 'Dica ON: coloque ou toque no local', footerIceTip: 'Gelo azul precisa de 2 limpezas!', footerSelected: 'Selecionado! Toque onde colocar',
+          hammerBoardTip: 'Toque numa célula brilhante', hammerTap: 'Toque na célula!', hammerTip: 'Quebrar 1 bloco ou gelo', hammerTraySub: 'Toque Martelo novamente para cancelar', hammerTrayTitle: 'Toque uma célula brilhante!',
+          hintNone: 'Sem jogadas!', hintRec: 'Melhor local!', hintTap: 'Toque aqui!', hintTip: 'Mostrar jogada sugerida',
+          hubBtnTip: 'Níveis e cartas', iceAndOpen: 'Gelo+{ice} · Aberto+{open}', iceCrack: 'Trinca ×{ice}',
+          interstitialBadge: '▶ Intervalo (Teste)', interstitialClose: 'Fechar e ir →', interstitialSub: 'Pausa curta após LV {lv}', interstitialTitle: 'Carregando nível...',
+          levelMapTip: 'Abrir mapa de níveis', openCells: '+{open} aberto', replayCard: 'Jogar nível', replayLv1: 'Repetir LV 1',
+          rewardCollection: 'Prêmio 50 (#{round}): 6/6/6/4 e reinício', rewardLv10: 'Marco LV 10: Martelo +1', rewardLv3: 'Marco LV 3: Dica +1', rewardLv5: 'Marco LV 5: Embaralhar +1', rewardLv57: 'Marco difícil: Desf. +1',
+          shuffleTip: 'Trocar blocos restantes', smash: 'SMASH!', soundToggle: 'Som ON/OFF',
+          tier1: 'Início', tier2: 'Básico', tier3: 'Variação', tier4: 'Habil', tier5: 'Mestre', tier6: 'Grão-Mestre',
+          undoBlocked: 'Não é possível desfazer', undoDone: 'Desfeito!', undoTip: 'Desfazer última jogada',
+        },
+        fr: {
+          adBadge: '▶ Pub (Test)', adBoosterDone: '{label} +{n} !', adBoosterSub: 'Regardez une courte pub pour recharger', adBoosterTitle: '{label} +{n}', adCancel: 'Fermer (Sans bonus)',
+          adContBlkDone: 'Reprise !', adContBlkSub: 'Efface des blocs et donne de petites pièces', adContBlkTitle: 'Bonus reprise',
+          adContMovesDone: '+5 coups !', adContMovesSub: 'Regardez une courte pub pour continuer', adContMovesTitle: '+5 coups extra',
+          allClear: 'ALL CLEAR!', badgeHammer: 'MR', badgeHint: 'IN', badgeShuffle: 'ML', badgeUndo: 'AN',
+          clearRibbonBoss: '👑 BOSS Réussi !', clearRibbonCrown: '👑 50 cartes ! (Tour {round})', clearRibbonDone: '✨ Niveau réussi !', clearRibbonNew: '🖼 Nouvelle carte !', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: '{avail}/{target} cartes dispo · +{rem} à venir', colRoundInfo: 'Tour {round} · Réussi ×{done} (reset 0/{target})',
+          crownTip: 'Maître 50 cartes', dailyRefill: 'Recharge jour ! 3/3/3/2', ddaBadge: 'AIDE', ddaTip: 'Blocs utiles après échecs',
+          diagClose: 'Fermer', diagRefill: '+3 Boost', diagTip: 'Journal debug',
+          failMetric: 'Progrès', failSubDda: 'Aide chance active au prochain essai !', failSubLeft: '{n} sceaux restants · Réessayez !',
+          footerHammer: 'Marteau ON : touchez une case brillante', footerHint: 'Indice ON : placez ou touchez la zone', footerIceTip: 'La glace bleue demande 2 lignes !', footerSelected: 'Choisi ! Touchez où placer',
+          hammerBoardTip: 'Touchez une case brillante du plateau', hammerTap: 'Touchez la case !', hammerTip: 'Casser 1 bloc ou glace', hammerTraySub: 'Touchez Marteau encore pour annuler', hammerTrayTitle: 'Touchez une case brillante !',
+          hintNone: 'Aucun coup !', hintRec: 'Meilleur lieu !', hintTap: 'Touchez ici !', hintTip: 'Voir le coup conseillé',
+          hubBtnTip: 'Niveaux & Cartes', iceAndOpen: 'Glace+{ice} · Ouvert+{open}', iceCrack: 'Fissure ×{ice}',
+          interstitialBadge: '▶ Pause pub (Test)', interstitialClose: 'Fermer et suivre →', interstitialSub: 'Courte pause après LV {lv}', interstitialTitle: 'Chargement...',
+          levelMapTip: 'Ouvrir la carte', openCells: '+{open} ouvert', replayCard: 'Jouer niveau', replayLv1: 'Rejouer LV 1',
+          rewardCollection: 'Bonus 50 (#{round}) : 6/6/6/4 et reset', rewardLv10: 'Palier LV 10 : Marteau +1', rewardLv3: 'Palier LV 3 : Indice +1', rewardLv5: 'Palier LV 5 : Mélanger +1', rewardLv57: 'Palier dur : Annul. +1',
+          shuffleTip: 'Renouveler les blocs', smash: 'SMASH!', soundToggle: 'Son ON/OFF',
+          tier1: 'Début', tier2: 'Bases', tier3: 'Astuce', tier4: 'Doué', tier5: 'Maître', tier6: 'Grand Maître',
+          undoBlocked: 'Annulation impossible', undoDone: 'Annulé !', undoTip: 'Annuler dernier coup',
+        },
+        de: {
+          adBadge: '▶ Werbung (Test)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'Kurze Werbung zum Auffüllen ansehen', adBoosterTitle: '{label} +{n}', adCancel: 'Schließen (Ohne Bonus)',
+          adContBlkDone: 'Weiter!', adContBlkSub: 'Blöcke lösen & kleine Teile erhalten', adContBlkTitle: 'Weiter-Bonus',
+          adContMovesDone: '+5 Züge!', adContMovesSub: 'Kurze Werbung zum Weiterspielen', adContMovesTitle: '+5 Extra-Züge',
+          allClear: 'ALL CLEAR!', badgeHammer: 'HM', badgeHint: 'TP', badgeShuffle: 'MS', badgeUndo: 'ZK',
+          clearRibbonBoss: '👑 BOSS Geschafft!', clearRibbonCrown: '👑 50 Karten! (Runde {round})', clearRibbonDone: '✨ Geschafft!', clearRibbonNew: '🖼 Neue Karte!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: '{avail}/{target} Karten verfügbar · +{rem} bald', colRoundInfo: 'Runde {round} · Fertig ×{done} (Reset 0/{target})',
+          crownTip: '50-Karten-Meister', dailyRefill: 'Tagesbonus! 3/3/3/2', ddaBadge: 'HILFE', ddaTip: 'Hilfreiche Blöcke nach Versuchen',
+          diagClose: 'Schließen', diagRefill: '+3 Boost', diagTip: 'Debug-Log',
+          failMetric: 'Fortschritt', failSubDda: 'Glückshilfe beim nächsten Versuch!', failSubLeft: '{n} Siegel übrig · Nochmal!',
+          footerHammer: 'Hammer AN: leuchtendes Feld tippen', footerHint: 'Tipp AN: auf leuchtende Stelle legen', footerIceTip: 'Blaues Eis braucht 2 Reihen!', footerSelected: 'Gewählt! Zielfeld tippen',
+          hammerBoardTip: 'Leuchtendes Feld auf dem Brett tippen', hammerTap: 'Feld antippen!', hammerTip: '1 Block oder Eis zerschlagen', hammerTraySub: 'Hammer erneut tippen zum Abbrechen', hammerTrayTitle: 'Leuchtendes Feld tippen!',
+          hintNone: 'Kein Zug frei!', hintRec: 'Beste Stelle!', hintTap: 'Hier tippen!', hintTip: 'Zugvorschlag anzeigen',
+          hubBtnTip: 'Level & Karten', iceAndOpen: 'Eis+{ice} · Offen+{open}', iceCrack: 'Riss ×{ice}',
+          interstitialBadge: '▶ Werbepause (Test)', interstitialClose: 'Schließen & Weiter →', interstitialSub: 'Kurze Pause nach LV {lv}', interstitialTitle: 'Nächstes Level...',
+          levelMapTip: 'Levelkarte öffnen', openCells: '+{open} offen', replayCard: 'Level spielen', replayLv1: 'LV 1 nochmal',
+          rewardCollection: '50er Bonus (#{round}): 6/6/6/4 & Reset', rewardLv10: 'LV 10: Hammer +1', rewardLv3: 'LV 3: Tipp +1', rewardLv5: 'LV 5: Mischen +1', rewardLv57: 'Schwer-Bonus: Zurück +1',
+          shuffleTip: 'Blöcke neu mischen', smash: 'SMASH!', soundToggle: 'Ton AN/AUS',
+          tier1: 'Start', tier2: 'Basis', tier3: 'Kniff', tier4: 'Geübt', tier5: 'Meister', tier6: 'Großmeister',
+          undoBlocked: 'Rückgängig gesperrt', undoDone: 'Zurück!', undoTip: 'Letzten Zug zurück',
+        },
+        vi: {
+          adBadge: '▶ Quảng cáo (Thử)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'Xem quảng cáo ngắn để nạp ngay', adBoosterTitle: '{label} +{n}', adCancel: 'Đóng (Không thưởng)',
+          adContBlkDone: 'Tiếp tục!', adContBlkSub: 'Dọn khối cản & nhận khối nhỏ!', adContBlkTitle: 'Thưởng tiếp tục',
+          adContMovesDone: '+5 lượt!', adContMovesSub: 'Xem quảng cáo ngắn để chơi tiếp', adContMovesTitle: 'Thêm +5 lượt',
+          allClear: 'ALL CLEAR!', badgeHammer: 'BÚ', badgeHint: 'GÝ', badgeShuffle: 'XT', badgeUndo: 'HN',
+          clearRibbonBoss: '👑 Qua BOSS!', clearRibbonCrown: '👑 Đủ 50 thẻ! (Vòng {round})', clearRibbonDone: '✨ Qua màn!', clearRibbonNew: '🖼 Thẻ mới!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: 'Hiện có {avail}/{target} thẻ · +{rem} sắp ra mắt', colRoundInfo: 'Vòng {round} · Hoàn tất ×{done} (về 0/{target})',
+          crownTip: 'Bậc thầy 50 thẻ', dailyRefill: 'Nạp ngày! 3/3/3/2', ddaBadge: 'HỖ TRỢ', ddaTip: 'Khối dễ hơn sau vài lần thua',
+          diagClose: 'Đóng', diagRefill: '+3 Vật', diagTip: 'Nhật ký lỗi',
+          failMetric: 'Tiến độ', failSubDda: 'Lần sau sẽ có hỗ trợ may mắn!', failSubLeft: 'Còn {n} lớp ấn · Thử lại nhé!',
+          footerHammer: 'Búa BẬT: chạm ô phát sáng', footerHint: 'Gợi ý BẬT: đặt hoặc chạm ô sáng', footerIceTip: 'Băng xanh cần xóa 2 lần!', footerSelected: 'Đã chọn! Chạm nơi muốn đặt',
+          hammerBoardTip: 'Chạm ô phát sáng trên bàn', hammerTap: 'Chạm ô sáng!', hammerTip: 'Đập 1 khối hoặc băng', hammerTraySub: 'Chạm Búa lần nữa để hủy', hammerTrayTitle: 'Chạm ô sáng trên bàn!',
+          hintNone: 'Hết chỗ đặt!', hintRec: 'Vị trí tốt!', hintTap: 'Chạm đây!', hintTip: 'Xem vị trí gợi ý',
+          hubBtnTip: 'Cấp & Bộ sưu tập', iceAndOpen: 'Băng+{ice} · Mở+{open}', iceCrack: 'Nứt ×{ice}',
+          interstitialBadge: '▶ Nghỉ quảng cáo (Thử)', interstitialClose: 'Đóng & Tiếp →', interstitialSub: 'Nghỉ ngắn sau LV {lv}', interstitialTitle: 'Đang tải màn tiếp...',
+          levelMapTip: 'Mở bản đồ cấp', openCells: '+{open} mở', replayCard: 'Chơi lại', replayLv1: 'Chơi LV 1',
+          rewardCollection: 'Thưởng 50 (#{round}): nạp 6/6/6/4 & reset', rewardLv10: 'Mốc LV 10: Búa +1', rewardLv3: 'Mốc LV 3: Gợi ý +1', rewardLv5: 'Mốc LV 5: Xáo trộn +1', rewardLv57: 'Mốc khó: Hoàn +1',
+          shuffleTip: 'Làm mới khối còn lại', smash: 'SMASH!', soundToggle: 'Bật/Tắt tiếng',
+          tier1: 'Mới', tier2: 'Cơ bản', tier3: 'Biến tấu', tier4: 'Thành thạo', tier5: 'Cao thủ', tier6: 'Đại sư',
+          undoBlocked: 'Không thể hoàn tác', undoDone: 'Đã hoàn!', undoTip: 'Hoàn tác bước vừa rồi',
+        },
+        id: {
+          adBadge: '▶ Iklan (Uji Coba)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'Tonton iklan singkat untuk isi ulang', adBoosterTitle: '{label} +{n}', adCancel: 'Tutup (Tanpa hadiah)',
+          adContBlkDone: 'Lanjut!', adContBlkSub: 'Bersihkan blok & dapat blok kecil!', adContBlkTitle: 'Bonus lanjut',
+          adContMovesDone: '+5 langkah!', adContMovesSub: 'Tonton iklan singkat untuk lanjut', adContMovesTitle: '+5 langkah ekstra',
+          allClear: 'ALL CLEAR!', badgeHammer: 'PL', badgeHint: 'PT', badgeShuffle: 'AC', badgeUndo: 'BT',
+          clearRibbonBoss: '👑 BOSS Selesai!', clearRibbonCrown: '👑 50 kartu! (Putaran {round})', clearRibbonDone: '✨ Level selesai!', clearRibbonNew: '🖼 Kartu baru!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: '{avail}/{target} kartu tersedia · +{rem} segera', colRoundInfo: 'Putaran {round} · Selesai ×{done} (reset 0/{target})',
+          crownTip: 'Master 50 kartu', dailyRefill: 'Bonus harian! 3/3/3/2', ddaBadge: 'BANTU', ddaTip: 'Blok mudah setelah gagal',
+          diagClose: 'Tutup', diagRefill: '+3 Item', diagTip: 'Log debug',
+          failMetric: 'Progres', failSubDda: 'Bantuan hoki aktif percobaan berikut!', failSubLeft: 'Sisa {n} segel · Coba lagi!',
+          footerHammer: 'Palu ON: ketuk kotak bercahaya', footerHint: 'Petunjuk ON: taruh atau ketuk spot', footerIceTip: 'Es biru butuh 2 kali hapus!', footerSelected: 'Dipilih! Ketuk lokasi papan',
+          hammerBoardTip: 'Ketuk kotak bercahaya di papan', hammerTap: 'Ketuk kotak!', hammerTip: 'Hancurkan 1 blok atau es', hammerTraySub: 'Ketuk Palu lagi untuk batal', hammerTrayTitle: 'Ketuk kotak bercahaya!',
+          hintNone: 'Tidak ada langkah!', hintRec: 'Posisi terbaik!', hintTap: 'Ketuk sini!', hintTip: 'Lihat posisi saran',
+          hubBtnTip: 'Level & Album Kartu', iceAndOpen: 'Es+{ice} · Buka+{open}', iceCrack: 'Retak ×{ice}',
+          interstitialBadge: '▶ Jeda iklan (Uji)', interstitialClose: 'Tutup & Lanjut →', interstitialSub: 'Jeda singkat usai LV {lv}', interstitialTitle: 'Memuat level berikut...',
+          levelMapTip: 'Buka peta level', openCells: '+{open} terbuka', replayCard: 'Mainkan level', replayLv1: 'Ulang LV 1',
+          rewardCollection: 'Hadiah 50 (#{round}): isi 6/6/6/4 & reset', rewardLv10: 'Target LV 10: Palu +1', rewardLv3: 'Target LV 3: Petunjuk +1', rewardLv5: 'Target LV 5: Acak +1', rewardLv57: 'Target sulit: Batal +1',
+          shuffleTip: 'Acak ulang blok', smash: 'SMASH!', soundToggle: 'Suara ON/OFF',
+          tier1: 'Pemula', tier2: 'Dasar', tier3: 'Variasi', tier4: 'Mahir', tier5: 'Master', tier6: 'Grandmaster',
+          undoBlocked: 'Tidak bisa batal', undoDone: 'Dibatalkan!', undoTip: 'Batalkan 1 langkah terakhir',
+        },
+        th: {
+          adBadge: '▶ โฆษณา (ทดสอบ)', adBoosterDone: '{label} +{n}!', adBoosterSub: 'ดูโฆษณาสั้น ๆ เพื่อเติมทันที', adBoosterTitle: '{label} +{n}', adCancel: 'ปิด (ไม่ได้รางวัล)',
+          adContBlkDone: 'เล่นต่อ!', adContBlkSub: 'ล้างบล็อกเกะกะ & รับชิ้นเล็ก!', adContBlkTitle: 'โบนัสเล่นต่อ',
+          adContMovesDone: '+5 ตา!', adContMovesSub: 'ดูโฆษณาสั้น ๆ เพื่อเล่นต่อ', adContMovesTitle: 'เพิ่ม +5 ตา',
+          allClear: 'ALL CLEAR!', badgeHammer: 'ค้อน', badgeHint: 'ใบ้', badgeShuffle: 'สลับ', badgeUndo: 'ย้อน',
+          clearRibbonBoss: '👑 ผ่าน BOSS!', clearRibbonCrown: '👑 ครบ 50 ใบ! (รอบ {round})', clearRibbonDone: '✨ ผ่านด่าน!', clearRibbonNew: '🖼 การ์ดใหม่!', clearSub: '{card} · {collected}/{target}',
+          colAvailNote: 'มี {avail}/{target} การ์ด · +{rem} เร็ว ๆ นี้', colRoundInfo: 'รอบ {round} · สำเร็จ ×{done} (รีเซ็ต 0/{target})',
+          crownTip: 'มาสเตอร์ 50 การ์ด', dailyRefill: 'เติมรายวัน! 3/3/3/2', ddaBadge: 'ช่วย', ddaTip: 'บล็อกง่ายขึ้นหลังแพ้ติดกัน',
+          diagClose: 'ปิด', diagRefill: '+3 ไอเทม', diagTip: 'เปิด/ปิดล็อก',
+          failMetric: 'ความคืบหน้า', failSubDda: 'ตาหน้าจะมีตัวช่วยโชคดีให้!', failSubLeft: 'เหลือผนึก {n} ชั้น · ลองอีกครั้ง!',
+          footerHammer: 'ค้อนเปิด: แตะช่องที่เรืองแสง', footerHint: 'คำใบ้เปิด: วางหรือแตะช่องสว่าง', footerIceTip: 'น้ำแข็งฟ้าต้องลบ 2 ครั้ง!', footerSelected: 'เลือกแล้ว! แตะตำแหน่งวาง',
+          hammerBoardTip: 'แตะช่องเรืองแสงบนกระดาน', hammerTap: 'แตะช่องสว่าง!', hammerTip: 'ทุบบล็อกหรือน้ำแข็ง 1 ช่อง', hammerTraySub: 'แตะค้อนอีกครั้งเพื่อยกเลิก', hammerTrayTitle: 'แตะช่องเรืองแสง!',
+          hintNone: 'ไม่มีตาเดิน!', hintRec: 'จุดแนะนำ!', hintTap: 'แตะที่นี่!', hintTip: 'ดูตำแหน่งแนะนำ',
+          hubBtnTip: 'ด่าน & อัลบั้มการ์ด', iceAndOpen: 'น้ำแข็ง+{ice} · เปิด+{open}', iceCrack: 'ร้าว ×{ice}',
+          interstitialBadge: '▶ โฆษณาคั่น (ทดสอบ)', interstitialClose: 'ปิดและไปต่อ →', interstitialSub: 'พักสั้น ๆ หลัง LV {lv}', interstitialTitle: 'กำลังโหลดด่านถัดไป...',
+          levelMapTip: 'เปิดแผนที่ด่าน', openCells: '+{open} เปิด', replayCard: 'เล่นด่านนี้', replayLv1: 'เล่น LV 1',
+          rewardCollection: 'รางวัล 50 (#{round}): เติม 6/6/6/4 & รีเซ็ต', rewardLv10: 'รางวัล LV 10: ค้อน +1', rewardLv3: 'รางวัล LV 3: คำใบ้ +1', rewardLv5: 'รางวัล LV 5: สลับ +1', rewardLv57: 'รางวัลยาก: ย้อน +1',
+          shuffleTip: 'สลับบล็อกที่เหลือ', smash: 'SMASH!', soundToggle: 'เปิด/ปิดเสียง',
+          tier1: 'เริ่มต้น', tier2: 'พื้นฐาน', tier3: 'พลิกแพลง', tier4: 'ชำนาญ', tier5: 'มาสเตอร์', tier6: 'แกรนด์',
+          undoBlocked: 'ย้อนกลับไม่ได้ตอนนี้', undoDone: 'ย้อนกลับ!', undoTip: 'ย้อนกลับ 1 ตาล่าสุด',
+        },
+      };
+      for (const [lc, extra] of Object.entries(I18N_FILL)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
+      // 33장 카드 제목 나머지 7개 언어 완역
+      const CARD_TITLES_EXTRA = {
+        es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu'],
+        pt: ['Gato no telhado', 'Baleia aurora', 'Colina de cerejeiras', 'Ilha do farol', 'Cabana nevada', 'Foguete galáctico', 'Raposa na ponte', 'Tartaruga coral', 'Vale de balões', 'Beco do lámen', 'Moinho lavanda', 'Panda de bambu', 'Padaria corgi', 'Oásis lunar', 'Shiba e girassóis', 'Lontra do rio', 'Pinguim cachecol', 'Café na árvore', 'Castelo nas nuvens', 'Chá de coelhos', 'Trem de outono', 'Cervo vagalume', 'Bike costeira', 'Gato na estufa', 'Onsen nevado', 'Canal tulipas', 'Coruja livraria', 'Coala eucalipto', 'Lago de carpas', 'Cais estrelado', 'Panda vermelho', 'Terraço limão', 'Capivara yuzu'],
+        fr: ['Chat sur le toit', 'Baleine aurore', 'Colline cerisiers', 'Île du phare', 'Chalet enneigé', 'Fusée lactée', 'Renard au pont', 'Tortue corail', 'Vallée montgolfière', 'Ruelle ramen', 'Moulin lavande', 'Panda bambou', 'Boulangerie corgi', 'Oasis lunaire', 'Shiba tournesols', 'Loutre rivière', 'Pingouin écharpe', 'Café cabane', 'Château nuages', 'Thé des lapins', 'Train d\'automne', 'Faon lucioles', 'Vélo côtier', 'Chat en serre', 'Onsen enneigé', 'Canal tulipes', 'Hibou librairie', 'Koala eucalyptus', 'Étang carpes koi', 'Quai étoilé', 'Panda roux', 'Terrasse citrons', 'Capybara yuzu'],
+        de: ['Mondschein-Katze', 'Aurora-Wal', 'Kirschblütenhügel', 'Leuchtturminsel', 'Schneehütte', 'Milchstraßen-Rakete', 'Fuchsbrücke', 'Korallenschildkröte', 'Ballontal', 'Ramen-Gasse', 'Lavendelmühle', 'Bambus-Panda', 'Corgi-Bäckerei', 'Mond-Oase', 'Shiba Sonnenblumen', 'Flussotter', 'Schal-Pinguin', 'Baumhaus-Café', 'Wolkenschloss', 'Hasen-Teeparty', 'Herbstzug', 'Glühwürmchen-Reh', 'Küstenrad', 'Gewächshaus-Katze', 'Schnee-Onsen', 'Tulpenkanal', 'Buchladen-Eule', 'Eukalyptus-Koala', 'Koi-Teich', 'Sternen-Pier', 'Roter Panda', 'Zitronenterrasse', 'Yuzu-Capybara'],
+        vi: ['Mèo đêm trăng', 'Cá voi cực quang', 'Đồi hoa anh đào', 'Đảo hải đăng', 'Nhà gỗ tuyết', 'Tên lửa ngân hà', 'Cáo cầu lá đỏ', 'Rùa san hô', 'Thung lũng bóng bay', 'Hẻm ramen mưa', 'Cối xay oải hương', 'Gấu trúc rừng tre', 'Tiệm bánh corgi', 'Ốc đảo trăng', 'Shiba hướng dương', 'Rái cá suối', 'Chim cánh cụt khăn', 'Quán cà phê cây', 'Lâu đài mây', 'Tiệc trà thỏ', 'Tàu mùa thu', 'Hươu đom đóm', 'Xe đạp bờ biển', 'Mèo nhà kính', 'Suối nóng tuyết', 'Kênh hoa tulip', 'Cú hiệu sách', 'Koala khuynh diệp', 'Hồ cá koi', 'Bến tàu sao', 'Gấu trúc đỏ', 'Hiên chanh biển', 'Capybara yuzu'],
+        id: ['Kucing atap bulan', 'Paus aurora', 'Bukit sakura', 'Pulau mercusuar', 'Kabin salju', 'Roket galaksi', 'Rubah jembatan', 'Penyu karang', 'Lembah balon', 'Gang ramen hujan', 'Kincir lavender', 'Panda bambu', 'Toko roti corgi', 'Oasis bulan', 'Shiba bunga matahari', 'Berang-berang sungai', 'Penguin syal merah', 'Kafe rumah pohon', 'Kastil awan', 'Pesta teh kelinci', 'Kereta musim gugur', 'Rusa kunang-kunang', 'Sepeda tepi laut', 'Kucing rumah kaca', 'Onsen salju', 'Kanal tulip', 'Burung hantu buku', 'Koala eukaliptus', 'Kolam koi teratai', 'Dermaga bintang', 'Panda merah', 'Teras lemon laut', 'Kapibara yuzu'],
+        th: ['แมวใต้จันทร์', 'วาฬแสงเหนือ', 'เนินซากุระ', 'เกาะประภาคาร', 'บ้านไม้หิมะ', 'จรวดทางช้างเผือก', 'จิ้งจอกสะพานแดง', 'เต่าปะการัง', 'หุบเขาบอลลูน', 'ตรอกราเมนสายฝน', 'กังหันลาเวนเดอร์', 'แพนด้าป่าไผ่', 'ร้านขนมปังคอร์กี้', 'โอเอซิสแสงจันทร์', 'ชิบะทานตะวัน', 'นากน้อยลำธาร', 'เพนกวินผ้าพันคอ', 'คาเฟ่บ้านต้นไม้', 'ปราสาทเมฆ', 'ปาร์ตี้น้ำชากระต่าย', 'รถไฟใบไม้แดง', 'กวางหิ่งห้อย', 'จักรยานริมผา', 'แมวเรือนกระจก', 'ออนเซ็นหิมะ', 'คลองทิวลิป', 'นกฮูกร้านหนังสือ', 'โคอาลาต้นยูคา', 'สระปลาคาร์ป', 'ท่าเรือดวงดาว', 'แพนด้าแดง', 'ระเบียงเลมอน', 'คาปิบาราส้มยูซุ'],
+      };
+
       function normalizeLangCode(raw) {
         if (!raw) return 'en';
         const l = String(raw).toLowerCase().replace('_', '-');
@@ -1985,6 +2251,12 @@
         if (curLang === 'ja' && art.ja) return art.ja;
         if (curLang === 'zh' && art.zh) return art.zh;
         if (curLang === 'zh-TW' && art['zh-TW']) return art['zh-TW'];
+        const extra = CARD_TITLES_EXTRA[curLang];
+        if (extra) {
+          const m = String(art.id || '').match(/card_(\d+)/);
+          const idx = m ? parseInt(m[1], 10) - 1 : -1;
+          if (idx >= 0 && extra[idx]) return extra[idx];
+        }
         return art.en || art.title;
       }
 
@@ -2423,7 +2695,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.13 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.14 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
