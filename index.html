@@ -915,7 +915,7 @@
         <div class="logo-badge">B</div>
         <div style="min-width: 0;">
           <h1 class="brand-title" style="display:inline-block;">블록 팝 200</h1>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.3</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.4</button>
           <p id="subtitleEl" class="brand-sub">물결형 난이도 · 5레벨마다 엽서 완성</p>
         </div>
       </div>
@@ -946,10 +946,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v2.3 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v2.4 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v2.3 | ERR:0 | 초기화 중</span>
+        <span id="diagStatusEl">v2.4 | ERR:0 | 초기화 중</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1030,7 +1030,7 @@
           </div>
           <h2 id="clearTitleEl" class="modal-title">LV 1 완료</h2>
           <p id="clearSubEl" class="modal-sub">밤하늘의 고양이 · 1/5</p>
-          <div id="clearRewardChip" class="reward-chip hidden">🎁 보너스 셔플 +1</div>
+          <div id="clearRewardChip" class="reward-chip hidden">🎁 부스터 3/3/3 복구 완료!</div>
           <div class="stats-grid">
             <div class="stat-tile"><div class="stat-k">점수</div><div id="clearScoreEl" class="stat-v">0</div></div>
             <div class="stat-tile"><div class="stat-k">배치 블록</div><div id="clearPiecesEl" class="stat-v">0</div></div>
@@ -1424,8 +1424,8 @@
         const star3 = Math.max(8, Math.round(totalSealLayers * 0.44 + 8));
         const star2 = Math.max(star3 + 5, Math.round(totalSealLayers * 0.62 + 12));
 
-        // 보상
-        const reward = isSuper ? 'hammer' : isBoss ? 'shuffle' : null;
+        // 추가 보너스 부스터 없음 (클리어 시 3/3/3 복구 규칙으로 통일)
+        const reward = null;
 
         return {
           level: lvl,
@@ -1583,7 +1583,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v2.3 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v2.4 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2495,15 +2495,8 @@
             refilledAny = true;
           }
         }
-        // 보스/슈퍼 추가 보상
-        let rewardText = refilledAny ? '부스터 3 / 3 / 3 복구 완료!' : '부스터 보유량 유지!';
-        if (levelCfg.reward === 'hammer') {
-          saveData.boosters.hammer++;
-          rewardText = refilledAny ? '부스터 3/3/3 복구 + 해머 +1' : '보스 보상: 해머 +1';
-        } else if (levelCfg.reward === 'shuffle') {
-          saveData.boosters.shuffle++;
-          rewardText = refilledAny ? '부스터 3/3/3 복구 + 셔플 +1' : '하드 보상: 셔플 +1';
-        }
+        // 클리어 시 추가 보너스 지급 없음 (사용한 부스터만 3/3/3으로 복구)
+        const rewardText = refilledAny ? '부스터 3 / 3 / 3 복구 완료!' : '';
         persistSave();
 
         for (let r = 0; r < 8; r++) {
@@ -2722,10 +2715,7 @@
             + newlyRevealed * 8 + iceCracked * 6;
 
           if (allEmpty) {
-            gained += 300;
             allClearFlash = 1;
-            saveData.boosters.shuffle++;
-            persistSave();
           }
 
           sound.clear(clearedLines, combo, allEmpty, newlyRevealed, iceCracked);
@@ -2735,8 +2725,7 @@
           const midX = layout.boardX + layout.boardSize / 2;
           const clampedX = Math.max(layout.boardX + 74, Math.min(layout.boardX + layout.boardSize - 74, centerX));
           if (allEmpty) {
-            spawnFloatText(midX, layout.boardY + layout.boardSize * 0.43, 'ALL CLEAR! +300', '#FDE047', 23);
-            spawnFloatText(midX, layout.boardY + layout.boardSize * 0.52, '셔플 +1 보너스!', '#34D399', 15);
+            spawnFloatText(midX, layout.boardY + layout.boardSize * 0.45, 'ALL CLEAR!', '#FDE047', 23);
           } else if (iceCracked > 0 && newlyRevealed > 0) {
             spawnFloatText(clampedX, centerY - 14, `얼음+${iceCracked} · 오픈+${newlyRevealed}`, '#BAE6FD', 17);
           } else if (iceCracked > 0) {
