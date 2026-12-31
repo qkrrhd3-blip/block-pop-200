@@ -832,10 +832,34 @@
       height: 100%;
       object-fit: cover;
       border-radius: 9px;
-      opacity: 0.34;
+      opacity: 0.86;
+      filter: contrast(1.04) saturate(1.08);
       pointer-events: none;
+      z-index: 0;
     }
-    .lvl-cell > span { position: relative; z-index: 1; text-shadow: 0 1px 3px rgba(0,0,0,0.9); }
+    .lvl-cell.cleared .lvl-thumb {
+      opacity: 1;
+      filter: contrast(1.06) saturate(1.12);
+    }
+    .lvl-cell.has-art {
+      border-color: rgba(253, 230, 138, 0.52);
+    }
+    .lvl-cell .lvl-scrim {
+      position: absolute;
+      inset: 0;
+      border-radius: 9px;
+      background: linear-gradient(180deg, rgba(0,0,0,0.04) 0%, rgba(0,0,0,0.16) 52%, rgba(0,0,0,0.52) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .lvl-cell > span {
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 1px 2px #000, 0 0 5px rgba(0,0,0,0.95), 0 0 2px rgba(0,0,0,0.95);
+    }
+    .lvl-cell.has-art > span:not(.lvl-tag):not(.lvl-reward-dot):not(.lvl-stars) {
+      color: #ffffff;
+    }
     .lvl-reward-dot {
       position: absolute;
       top: -5px;
@@ -1145,7 +1169,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.10</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.11</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1170,10 +1194,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.10 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.11 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.10 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.11 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -2386,7 +2410,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.10 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.11 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3981,6 +4005,8 @@
             const art = assignedId ? findArtById(assignedId) : null;
             btn.className = 'lvl-cell'
               + (isSuper ? ' super' : isBoss ? ' boss' : '')
+              + (art ? ' has-art' : '')
+              + (st > 0 ? ' cleared' : '')
               + (l === currentLevel ? ' current' : '')
               + (!unlocked ? ' locked' : '');
             btn.disabled = !unlocked;
@@ -3990,7 +4016,7 @@
               : isUndo ? `<span class="lvl-reward-dot">${t('badgeUndo')}</span>` : '';
             const hasTopBadge = isSuper || isBoss || isHint || isUndo;
             const bgHtml = art
-              ? `<img class="lvl-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="" />`
+              ? `<img class="lvl-thumb" decoding="sync" src="${getArtUrl(art.id)}" alt="" /><div class="lvl-scrim"></div>`
               : (hasTopBadge ? '<span class="lvl-mystery"></span>' : '<span class="lvl-mystery">?</span>');
             btn.innerHTML = `
               ${bgHtml}
