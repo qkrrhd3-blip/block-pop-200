@@ -1169,7 +1169,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.12</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.13</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1194,10 +1194,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.12 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.13 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.12 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.13 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -2423,7 +2423,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.12 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.13 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -4128,32 +4128,38 @@
       // 12. 레이아웃 & 렌더링 (주얼 블록 / 얼음 이중 봉인 / 석재 장애물)
       // ============================================================
       function computeLayout() {
-        const stageW = Math.max(260, Math.min(468, canvasStage.clientWidth || 400));
-        const stageH = Math.max(360, canvasStage.clientHeight || Math.max(360, (window.innerHeight || 720) - 160));
-        const trayH = Math.round(Math.max(88, Math.min(122, stageW * 0.275, stageH * 0.23)));
-        const minGap = 14;
+        // 상단 HUD·하단 부스터 바와 왼쪽/오른쪽 끝선을 정확히 맞추기 위해 stageW 전체 폭 사용
+        const stageW = Math.max(260, Math.floor(canvasStage.clientWidth || 400));
+        const stageH = Math.max(320, Math.floor(canvasStage.clientHeight || Math.max(360, (window.innerHeight || 720) - 160)));
+        const trayH = Math.round(Math.max(76, Math.min(118, stageW * 0.25, stageH * 0.205)));
+        const minGap = 8;
         const maxBoardByH = Math.floor(stageH - trayH - minGap - 4);
-        const boardSize = Math.max(248, Math.min(Math.floor(stageW), maxBoardByH));
-        const boardPad = Math.max(6, Math.round(boardSize * 0.02));
-        const cellGap = Math.max(2, Math.round(boardSize * 0.007));
-        const cellSize = (boardSize - boardPad * 2 - cellGap * (GRID_SIZE - 1)) / GRID_SIZE;
-        const leftover = Math.max(0, stageH - boardSize - trayH - 4);
-        const boardTop = Math.min(34, Math.floor(leftover * 0.30));
-        const trayGapTop = Math.max(minGap, Math.min(116, Math.floor(stageH - boardTop - boardSize - trayH - 4)));
-        const totalH = boardTop + boardSize + trayGapTop + trayH + 4;
+        const boardW = stageW;
+        const boardH = Math.max(220, Math.min(boardW, maxBoardByH));
+        const boardPad = Math.max(6, Math.round(boardW * 0.02));
+        const cellGap = Math.max(2, Math.round(Math.min(boardW, boardH) * 0.007));
+        const cellW = (boardW - boardPad * 2 - cellGap * (GRID_SIZE - 1)) / GRID_SIZE;
+        const cellH = (boardH - boardPad * 2 - cellGap * (GRID_SIZE - 1)) / GRID_SIZE;
+        const cellSize = Math.min(cellW, cellH);
+        const leftover = Math.max(0, stageH - boardH - trayH - 4);
+        const boardTop = Math.min(28, Math.floor(leftover * 0.28));
+        const trayGapTop = Math.max(minGap, Math.min(110, Math.floor(stageH - boardTop - boardH - trayH - 4)));
+        const totalH = boardTop + boardH + trayGapTop + trayH + 4;
 
-        layout.width = boardSize; layout.height = totalH;
-        layout.boardX = 0; layout.boardY = boardTop; layout.boardSize = boardSize;
-        layout.boardPad = boardPad; layout.cellGap = cellGap; layout.cellSize = cellSize;
-        layout.trayX = 0; layout.trayY = boardTop + boardSize + trayGapTop;
-        layout.trayW = boardSize; layout.trayH = trayH;
-        layout.slotW = boardSize / 3;
+        layout.width = boardW; layout.height = totalH;
+        layout.boardX = 0; layout.boardY = boardTop;
+        layout.boardW = boardW; layout.boardH = boardH; layout.boardSize = boardW;
+        layout.boardPad = boardPad; layout.cellGap = cellGap;
+        layout.cellW = cellW; layout.cellH = cellH; layout.cellSize = cellSize;
+        layout.trayX = 0; layout.trayY = boardTop + boardH + trayGapTop;
+        layout.trayW = boardW; layout.trayH = trayH;
+        layout.slotW = boardW / 3;
         layout.slotCenters = [0, 1, 2].map(i => ({ x: layout.trayX + layout.slotW * (i + 0.5), y: layout.trayY + trayH * 0.5 }));
 
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const targetW = Math.round(boardSize * dpr), targetH = Math.round(totalH * dpr);
+        const targetW = Math.round(boardW * dpr), targetH = Math.round(totalH * dpr);
         if (canvas.width !== targetW || canvas.height !== targetH) { canvas.width = targetW; canvas.height = targetH; }
-        canvas.style.width = `${boardSize}px`;
+        canvas.style.width = `${boardW}px`;
         canvas.style.height = `${totalH}px`;
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
@@ -4168,6 +4174,22 @@
         ctx.arcTo(x, y + h, x, y, rad);
         ctx.arcTo(x, y, x + w, y, rad);
         ctx.closePath();
+      }
+
+      function drawImageCover(img, dx, dy, dw, dh) {
+        const iw = img.naturalWidth || dw;
+        const ih = img.naturalHeight || dh;
+        const srcRatio = iw / ih;
+        const dstRatio = dw / dh;
+        let sx = 0, sy = 0, sw = iw, sh = ih;
+        if (srcRatio > dstRatio) {
+          sw = ih * dstRatio;
+          sx = (iw - sw) / 2;
+        } else if (srcRatio < dstRatio) {
+          sh = iw / dstRatio;
+          sy = (ih - sh) / 2;
+        }
+        ctx.drawImage(img, sx, sy, sw, sh, dx, dy, dw, dh);
       }
 
       function drawDiamond(cx, cy, r) {
@@ -4188,8 +4210,17 @@
       }
 
       function cellRect(r, c) {
-        const step = layout.cellSize + layout.cellGap;
-        return { x: layout.boardX + layout.boardPad + c * step, y: layout.boardY + layout.boardPad + r * step, s: layout.cellSize };
+        const cw = layout.cellW ?? layout.cellSize;
+        const ch = layout.cellH ?? layout.cellSize;
+        const stepX = cw + layout.cellGap;
+        const stepY = ch + layout.cellGap;
+        return {
+          x: layout.boardX + layout.boardPad + c * stepX,
+          y: layout.boardY + layout.boardPad + r * stepY,
+          s: Math.min(cw, ch),
+          w: cw,
+          h: ch,
+        };
       }
 
       // 초기 고정 석재 방해 블록
@@ -4316,10 +4347,12 @@
 
         ctx.clearRect(0, 0, layout.width, layout.height);
 
-        const bx = layout.boardX, by = layout.boardY, bs = layout.boardSize;
-        const frameGrad = ctx.createLinearGradient(bx, by, bx, by + bs);
+        const bx = layout.boardX, by = layout.boardY;
+        const bwBoard = layout.boardW ?? layout.boardSize;
+        const bhBoard = layout.boardH ?? layout.boardSize;
+        const frameGrad = ctx.createLinearGradient(bx, by, bx, by + bhBoard);
         frameGrad.addColorStop(0, '#233b5e'); frameGrad.addColorStop(0.5, '#162640'); frameGrad.addColorStop(1, '#0d192c');
-        roundRectPath(bx, by, bs, bs, 18);
+        roundRectPath(bx, by, bwBoard, bhBoard, 18);
         ctx.fillStyle = frameGrad; ctx.fill();
         const hammerPulse = hammerMode ? (0.5 + 0.5 * Math.sin(now * 0.01)) : 0;
         ctx.strokeStyle = hammerMode
@@ -4331,30 +4364,34 @@
         ctx.stroke();
 
         const isLvl = mode === 'level';
-        const innerX = bx + layout.boardPad, innerY = by + layout.boardPad, innerSize = bs - layout.boardPad * 2;
+        const innerX = bx + layout.boardPad, innerY = by + layout.boardPad;
+        const innerW = bwBoard - layout.boardPad * 2;
+        const innerH = bhBoard - layout.boardPad * 2;
+        const innerSize = innerW;
         const artImg = isLvl ? ensureArtLoaded(levelCfg.art.id) : null;
         const artReady = artImg && artImg.complete && artImg.naturalWidth > 0;
 
-        roundRectPath(innerX, innerY, innerSize, innerSize, 12);
+        roundRectPath(innerX, innerY, innerW, innerH, 12);
         ctx.fillStyle = '#091322'; ctx.fill();
 
         if (isLvl && stageCompleted && artReady) {
           ctx.save();
-          roundRectPath(innerX, innerY, innerSize, innerSize, 12); ctx.clip();
-          ctx.drawImage(artImg, innerX, innerY, innerSize, innerSize);
+          roundRectPath(innerX, innerY, innerW, innerH, 12); ctx.clip();
+          drawImageCover(artImg, innerX, innerY, innerW, innerH);
           ctx.restore();
         } else {
           if (isLvl && artReady) {
             ctx.save();
-            roundRectPath(innerX, innerY, innerSize, innerSize, 10); ctx.clip();
-            ctx.drawImage(artImg, innerX, innerY, innerSize, innerSize);
+            roundRectPath(innerX, innerY, innerW, innerH, 10); ctx.clip();
+            drawImageCover(artImg, innerX, innerY, innerW, innerH);
             ctx.strokeStyle = 'rgba(0,0,0,0.22)'; ctx.lineWidth = layout.cellGap;
-            const step = layout.cellSize + layout.cellGap;
+            const stepX = (layout.cellW ?? layout.cellSize) + layout.cellGap;
+            const stepY = (layout.cellH ?? layout.cellSize) + layout.cellGap;
             for (let i = 1; i < 8; i++) {
-              const gx = innerX + i * step - layout.cellGap / 2;
-              const gy = innerY + i * step - layout.cellGap / 2;
-              ctx.beginPath(); ctx.moveTo(gx, innerY); ctx.lineTo(gx, innerY + innerSize); ctx.stroke();
-              ctx.beginPath(); ctx.moveTo(innerX, gy); ctx.lineTo(innerX + innerSize, gy); ctx.stroke();
+              const gx = innerX + i * stepX - layout.cellGap / 2;
+              const gy = innerY + i * stepY - layout.cellGap / 2;
+              ctx.beginPath(); ctx.moveTo(gx, innerY); ctx.lineTo(gx, innerY + innerH); ctx.stroke();
+              ctx.beginPath(); ctx.moveTo(innerX, gy); ctx.lineTo(innerX + innerW, gy); ctx.stroke();
             }
             ctx.restore();
           }
@@ -4364,50 +4401,46 @@
 
           for (let r = 0; r < 8; r++) {
             for (let c = 0; c < 8; c++) {
-              const { x, y, s } = cellRect(r, c);
+              const { x, y, s, w, h } = cellRect(r, c);
               const willClear = hiRows.has(r) || hiCols.has(c);
               if (!isLvl) {
-                roundRectPath(x, y, s, s, Math.max(4, s * 0.18));
+                roundRectPath(x, y, w, h, Math.max(4, s * 0.18));
                 ctx.fillStyle = willClear ? 'rgba(245,158,11,0.34)' : 'rgba(22,37,63,0.92)'; ctx.fill();
                 ctx.strokeStyle = willClear ? '#FDE047' : 'rgba(255,255,255,0.05)';
                 ctx.lineWidth = willClear ? 1.8 : 1; ctx.stroke();
               } else {
                 const seal = sealMap[r][c];
                 if (seal >= 2) {
-                  // 이중 얼음 봉인 타일 (선명한 크리스탈 아이스)
-                  roundRectPath(x, y, s, s, Math.max(3, s * 0.16));
-                  const ig = ctx.createLinearGradient(x, y, x + s, y + s);
+                  roundRectPath(x, y, w, h, Math.max(3, s * 0.16));
+                  const ig = ctx.createLinearGradient(x, y, x + w, y + h);
                   ig.addColorStop(0, willClear ? '#FEF08A' : '#BAE6FD');
                   ig.addColorStop(0.5, willClear ? '#F59E0B' : '#38BDF8');
                   ig.addColorStop(1, willClear ? '#D97706' : '#0369A1');
                   ctx.fillStyle = ig; ctx.fill();
                   ctx.strokeStyle = willClear ? '#FFFFFF' : 'rgba(240,249,255,0.85)';
                   ctx.lineWidth = willClear ? 2.2 : 1.4; ctx.stroke();
-                  // 사선 광택
                   ctx.save(); ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2;
-                  ctx.beginPath(); ctx.moveTo(x + s * 0.22, y + s * 0.72); ctx.lineTo(x + s * 0.72, y + s * 0.22); ctx.stroke();
+                  ctx.beginPath(); ctx.moveTo(x + w * 0.22, y + h * 0.72); ctx.lineTo(x + w * 0.72, y + h * 0.22); ctx.stroke();
                   ctx.restore();
-                  // '2' 배지
                   ctx.fillStyle = '#082F49';
                   ctx.font = `900 ${Math.max(10, Math.round(s * 0.34))}px system-ui, sans-serif`;
                   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-                  ctx.fillText('2', x + s / 2, y + s / 2 + 1);
+                  ctx.fillText('2', x + w / 2, y + h / 2 + 1);
                 } else if (seal === 1) {
-                  // 단일 모자이크 커버 타일
-                  roundRectPath(x, y, s, s, Math.max(3, s * 0.16));
+                  roundRectPath(x, y, w, h, Math.max(3, s * 0.16));
                   if (willClear) {
                     ctx.fillStyle = 'rgba(245,158,11,0.52)'; ctx.fill();
                     ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 2; ctx.stroke();
                   } else {
-                    const cg = ctx.createLinearGradient(x, y, x, y + s);
+                    const cg = ctx.createLinearGradient(x, y, x, y + h);
                     cg.addColorStop(0, '#2a4166'); cg.addColorStop(1, '#162640');
                     ctx.fillStyle = cg; ctx.fill();
                     ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1; ctx.stroke();
                     ctx.fillStyle = 'rgba(253,230,138,0.4)';
-                    drawDiamond(x + s / 2, y + s / 2, Math.max(2.5, s * 0.11)); ctx.fill();
+                    drawDiamond(x + w / 2, y + h / 2, Math.max(2.5, s * 0.11)); ctx.fill();
                   }
                 } else if (willClear) {
-                  roundRectPath(x, y, s, s, Math.max(3, s * 0.16));
+                  roundRectPath(x, y, w, h, Math.max(3, s * 0.16));
                   ctx.fillStyle = 'rgba(253,224,71,0.28)'; ctx.fill();
                   ctx.strokeStyle = '#FEF08A'; ctx.lineWidth = 1.8; ctx.stroke();
                 }
@@ -4430,14 +4463,23 @@
               const colorIdx = grid[r][c];
               const hasSeal = isLvl && sealMap[r][c] > 0;
               if (colorIdx === null && !(hammerMode && hasSeal)) continue;
-              const { x, y, s } = cellRect(r, c);
+              const { x, y, s, w, h } = cellRect(r, c);
+              const ox = x + (w - s) / 2, oy = y + (h - s) / 2;
               if (colorIdx !== null) {
                 const willClear = hiRows.has(r) || hiCols.has(c);
-                drawBlockCell(x, y, s, colorIdx, hammerMode ? 0.92 : 1, popMap.get(r * 8 + c) ?? 1, willClear);
+                ctx.save();
+                if (Math.abs(w - h) > 0.5) {
+                  ctx.translate(x + w / 2, y + h / 2);
+                  ctx.scale(w / s, h / s);
+                  drawBlockCell(-s / 2, -s / 2, s, colorIdx, hammerMode ? 0.92 : 1, popMap.get(r * 8 + c) ?? 1, willClear);
+                } else {
+                  drawBlockCell(ox, oy, s, colorIdx, hammerMode ? 0.92 : 1, popMap.get(r * 8 + c) ?? 1, willClear);
+                }
+                ctx.restore();
                 if (!hammerMode && hasSeal && !willClear) {
                   ctx.save();
                   ctx.fillStyle = sealMap[r][c] >= 2 ? '#7DD3FC' : '#FEF08A';
-                  drawDiamond(x + s - s * 0.19, y + s * 0.19, Math.max(2.3, s * 0.08)); ctx.fill();
+                  drawDiamond(x + w - s * 0.19, y + s * 0.19, Math.max(2.3, s * 0.08)); ctx.fill();
                   ctx.restore();
                 }
               }
@@ -4519,8 +4561,16 @@
 
           if (drag && drag.valid) {
             for (const [dr, dc] of drag.piece.shape.cells) {
-              const { x, y, s } = cellRect(drag.hoverRow + dr, drag.hoverCol + dc);
-              drawBlockCell(x, y, s, drag.piece.colorIdx, 0.42, 0.96, false);
+              const { x, y, s, w, h } = cellRect(drag.hoverRow + dr, drag.hoverCol + dc);
+              ctx.save();
+              if (Math.abs(w - h) > 0.5) {
+                ctx.translate(x + w / 2, y + h / 2);
+                ctx.scale(w / s, h / s);
+                drawBlockCell(-s / 2, -s / 2, s, drag.piece.colorIdx, 0.42, 0.96, false);
+              } else {
+                drawBlockCell(x, y, s, drag.piece.colorIdx, 0.42, 0.96, false);
+              }
+              ctx.restore();
             }
           }
 
@@ -4530,15 +4580,15 @@
             if (p >= 1) { lineBeams.splice(i, 1); continue; }
             ctx.save(); ctx.globalAlpha = (1 - p) * 0.68;
             if (bm.type === 'row') {
-              const { y, s } = cellRect(bm.idx, 0);
-              const g = ctx.createLinearGradient(innerX, y, innerX, y + s);
+              const { y, h } = cellRect(bm.idx, 0);
+              const g = ctx.createLinearGradient(innerX, y, innerX, y + h);
               g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, '#FEF9C3'); g.addColorStop(1, 'rgba(255,255,255,0)');
-              ctx.fillStyle = g; ctx.fillRect(innerX, y, innerSize, s);
+              ctx.fillStyle = g; ctx.fillRect(innerX, y, innerW, h);
             } else {
-              const { x, s } = cellRect(0, bm.idx);
-              const g = ctx.createLinearGradient(x, innerY, x + s, innerY);
+              const { x, w } = cellRect(0, bm.idx);
+              const g = ctx.createLinearGradient(x, innerY, x + w, innerY);
               g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, '#FEF9C3'); g.addColorStop(1, 'rgba(255,255,255,0)');
-              ctx.fillStyle = g; ctx.fillRect(x, innerY, s, innerSize);
+              ctx.fillStyle = g; ctx.fillRect(x, innerY, w, innerH);
             }
             ctx.restore();
           }
@@ -4572,7 +4622,7 @@
 
         if (allClearFlash > 0) {
           allClearFlash = Math.max(0, allClearFlash - dt / 600);
-          ctx.save(); roundRectPath(bx, by, bs, bs, 18);
+          ctx.save(); roundRectPath(bx, by, bwBoard, bhBoard, 18);
           ctx.fillStyle = `rgba(253,224,71,${allClearFlash * 0.36})`; ctx.fill(); ctx.restore();
         }
 
@@ -4717,12 +4767,15 @@
       }
 
       function getBoardSnap(shape, cx, cy) {
-        const step = layout.cellSize + layout.cellGap;
-        const w = shape.cols * layout.cellSize + (shape.cols - 1) * layout.cellGap;
-        const h = shape.rows * layout.cellSize + (shape.rows - 1) * layout.cellGap;
+        const cw = layout.cellW ?? layout.cellSize;
+        const ch = layout.cellH ?? layout.cellSize;
+        const stepX = cw + layout.cellGap;
+        const stepY = ch + layout.cellGap;
+        const w = shape.cols * cw + (shape.cols - 1) * layout.cellGap;
+        const h = shape.rows * ch + (shape.rows - 1) * layout.cellGap;
         return {
-          row: Math.round(((cy - h / 2) - (layout.boardY + layout.boardPad)) / step),
-          col: Math.round(((cx - w / 2) - (layout.boardX + layout.boardPad)) / step),
+          row: Math.round(((cy - h / 2) - (layout.boardY + layout.boardPad)) / stepY),
+          col: Math.round(((cx - w / 2) - (layout.boardX + layout.boardPad)) / stepX),
         };
       }
 
@@ -4741,13 +4794,15 @@
 
       function tryTapPlaceOnBoard(pt) {
         if (selectedTrayIdx < 0 || !tray[selectedTrayIdx]) return false;
-        if (pt.y < layout.boardY - 8 || pt.y > layout.boardY + layout.boardSize + 8) return false;
+        const bH = layout.boardH ?? layout.boardSize;
+        if (pt.y < layout.boardY - 8 || pt.y > layout.boardY + bH + 8) return false;
         const piece = tray[selectedTrayIdx];
         // 힌트 표시 중일 때 깜박이는 추천 칸 중 아무 칸이나 탭해도 정확히 배치!
         if (activeHint && activeHint.trayIdx === selectedTrayIdx && canPlaceOn(grid, piece.shape, activeHint.row, activeHint.col)) {
-          const step = layout.cellSize + layout.cellGap;
-          const tr = Math.floor((pt.y - (layout.boardY + layout.boardPad)) / step);
-          const tc = Math.floor((pt.x - (layout.boardX + layout.boardPad)) / step);
+          const stepX = (layout.cellW ?? layout.cellSize) + layout.cellGap;
+          const stepY = (layout.cellH ?? layout.cellSize) + layout.cellGap;
+          const tr = Math.floor((pt.y - (layout.boardY + layout.boardPad)) / stepY);
+          const tc = Math.floor((pt.x - (layout.boardX + layout.boardPad)) / stepX);
           for (const [dr, dc] of piece.shape.cells) {
             if (activeHint.row + dr === tr && activeHint.col + dc === tc) {
               placePiece(selectedTrayIdx, activeHint.row, activeHint.col);
@@ -4771,10 +4826,11 @@
         const pt = getCanvasPoint(clientX, clientY);
 
         if (hammerMode) {
-          if (pt.y >= layout.boardY && pt.y <= layout.boardY + layout.boardSize) {
-            const step = layout.cellSize + layout.cellGap;
-            const c = Math.floor((pt.x - (layout.boardX + layout.boardPad)) / step);
-            const r = Math.floor((pt.y - (layout.boardY + layout.boardPad)) / step);
+          if (pt.y >= layout.boardY && pt.y <= layout.boardY + (layout.boardH ?? layout.boardSize)) {
+            const stepX = (layout.cellW ?? layout.cellSize) + layout.cellGap;
+            const stepY = (layout.cellH ?? layout.cellSize) + layout.cellGap;
+            const c = Math.floor((pt.x - (layout.boardX + layout.boardPad)) / stepX);
+            const r = Math.floor((pt.y - (layout.boardY + layout.boardPad)) / stepY);
             if (!smashCell(r, c)) {
               sound.invalid();
               triggerShake(false);
