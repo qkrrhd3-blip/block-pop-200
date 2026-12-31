@@ -857,7 +857,7 @@
         <div class="logo-badge">B</div>
         <div style="min-width: 0;">
           <h1 class="brand-title" style="display:inline-block;">블록 팝 200</h1>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.1</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v2.2</button>
           <p id="subtitleEl" class="brand-sub">물결형 난이도 · 5레벨마다 엽서 완성</p>
         </div>
       </div>
@@ -888,10 +888,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v2.1 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v2.2 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v2.1 | ERR:0 | 초기화 중</span>
+        <span id="diagStatusEl">v2.2 | ERR:0 | 초기화 중</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1314,11 +1314,10 @@
         let totalSealLayers = 0;
         for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) totalSealLayers += seals[r][c];
 
-        // 3) 초기 고정 방해 블록(석재) — Lv 11부터 소량, Lv 16+에서 본격 등장 (항상 대칭, 줄이 이미 꽉 차지 않도록!)
+        // 3) 초기 고정 방해 블록(석재) — Lv 1~15는 완전 빈 보드, Lv 16+부터 대칭 등장 (줄이 이미 꽉 차지 않도록!)
         const obstacles = [];
         let obstaclePairs = 0;
-        if (lvl >= 11 && lvl <= 15) obstaclePairs = chapterPos === 4 ? 2 : 1;
-        else if (lvl >= 16 && lvl <= 50) obstaclePairs = isHard ? 3 : (chapterPos === 0 ? 0 : 1 + (rng() < 0.45 ? 1 : 0));
+        if (lvl >= 16 && lvl <= 50) obstaclePairs = isHard ? 3 : (chapterPos === 0 ? 0 : (lvl <= 22 ? 1 : 1 + (rng() < 0.4 ? 1 : 0)));
         else if (lvl >= 51 && lvl <= 100) obstaclePairs = isHard ? 4 : (chapterPos === 0 ? 1 : 2);
         else if (lvl >= 101) obstaclePairs = isHard ? 5 : (chapterPos === 0 ? 1 : 2 + (rng() < 0.5 ? 1 : 0));
 
@@ -1345,10 +1344,10 @@
           maxMoves = Math.max(18, Math.min(52, baseEst - (tier === 4 ? 2 : 0)));
         }
 
-        // 5) 블록 난이도 & 스마트 생성 보정 강도
-        const bigShapeFactor = tier === 1 ? 0.45 : tier === 2 ? 0.8 : tier === 3 ? 1.15 : 1.35 + (isHard ? 0.2 : -0.15);
-        const clearBiasBase = tier === 1 ? 0.82 : tier === 2 ? 0.65 : tier === 3 ? 0.52 : 0.44;
-        const clearBias = Math.max(0.28, Math.min(0.88, clearBiasBase - wave * 0.25));
+        // 5) 블록 난이도 & 스마트 생성 보정 강도 (초반은 시원하고 쉽게!)
+        const bigShapeFactor = lvl <= 5 ? 0 : (lvl <= 15 ? 0 : (lvl <= 30 ? 0.35 : (tier === 2 ? 0.65 : tier === 3 ? 1.0 : 1.25 + (isHard ? 0.15 : -0.15))));
+        const clearBiasBase = lvl <= 10 ? 0.94 : (tier === 1 ? 0.88 : tier === 2 ? 0.7 : tier === 3 ? 0.56 : 0.48);
+        const clearBias = Math.max(0.32, Math.min(0.95, clearBiasBase - wave * 0.22));
 
         // 별 3개 / 2개 기준 배치 횟수
         const star3 = Math.max(8, Math.round(totalSealLayers * 0.44 + 8));
@@ -1513,7 +1512,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v2.1 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
+          diagStatusEl.textContent = `v2.2 LV${lv} ${go}${sc} | ERR:${diagErrCount} | HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint}) SH:${b.shuffle}`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -1774,17 +1773,39 @@
         return idx;
       }
 
+      function getAllowedShapesForCurrentState() {
+        if (mode !== 'level') return SHAPES;
+        const lvl = currentLevel;
+        if (lvl <= 5) {
+          // 입문 1~5: 직관적인 기본 도형만 (1~4칸, 큰 사각형·S/Z·대각 제외)
+          const easyIds = new Set(['dot','h2','v2','h3','v3','h4','v4','sq2','c1','c2','c3','c4']);
+          return SHAPES.filter(s => easyIds.has(s.id));
+        }
+        if (lvl <= 15) {
+          // 입문 6~15: S/Z, 3x3, 5칸 대형 L, 2x3, 대각 2칸 제외
+          return SHAPES.filter(s => s.tier < 2 && s.id !== 'r2x3' && s.id !== 'r3x2');
+        }
+        if (lvl <= 50) {
+          // 기본 기믹: 대각 2칸(d2a/d2b)만 제외
+          return SHAPES.filter(s => s.id !== 'd2a' && s.id !== 'd2b');
+        }
+        return SHAPES;
+      }
+
       function getDynamicShapePool(fill) {
         const dda = isDdaActive();
-        const factor = mode === 'level' ? Math.max(0.3, levelCfg.bigShapeFactor - (dda ? 0.45 : 0)) : 1;
-        return SHAPES.map(s => {
+        const allowed = getAllowedShapesForCurrentState();
+        const lvl = mode === 'level' ? currentLevel : 50;
+        const factor = mode === 'level' ? Math.max(0, levelCfg.bigShapeFactor - (dda ? 0.45 : 0)) : 1;
+        return allowed.map(s => {
           let w = s.weight;
           if (s.tier === 2) w *= factor;
-          else if (s.tier === 1) w *= (0.85 + factor * 0.2);
-          if (fill > 0.62 && s.size >= 5) w *= 0.35;
-          if (dda && s.size <= 3) w *= 1.45;
-          return { shape: s, weight: Math.max(0.3, w) };
-        });
+          else if (s.tier === 1) w *= (lvl <= 5 ? 0.45 : lvl <= 15 ? 0.65 : (0.85 + factor * 0.18));
+          else if (lvl <= 15) w *= 1.45;
+          if (fill > 0.58 && s.size >= 5) w *= 0.25;
+          if ((dda || lvl <= 10) && s.size <= 3) w *= 1.55;
+          return { shape: s, weight: Math.max(0.05, w) };
+        }).filter(x => x.weight > 0.06);
       }
 
       function weightedPickPool(weighted) {
@@ -1838,19 +1859,22 @@
       function generateSmartTray(count = 3) {
         const fill = getBoardFillRatio(grid);
         const now = performance.now();
-        const fitShapes = SHAPES.filter(s => canFitAnywhere(grid, s));
+        const allowed = getAllowedShapesForCurrentState();
+        let fitShapes = allowed.filter(s => canFitAnywhere(grid, s));
+        if (fitShapes.length === 0) fitShapes = SHAPES.filter(s => canFitAnywhere(grid, s));
         if (fitShapes.length === 0) {
           const dot = SHAPES.find(s => s.id === 'dot');
           return Array.from({ length: count }, (_, i) => makeTrayPiece(dot, pickColorIndex(), now + i * 65));
         }
 
         const dda = isDdaActive();
+        const isEarly = mode === 'level' && currentLevel <= 15;
         const endgameBoost = mode === 'level' && remainingSealLayers <= 6;
-        const baseBias = mode === 'level' ? levelCfg.clearBias : 0.5;
-        const bias = Math.min(0.92, baseBias + (dda ? 0.24 : 0) + (endgameBoost ? 0.22 : 0) + (fill > 0.6 ? 0.2 : 0));
+        const baseBias = mode === 'level' ? levelCfg.clearBias : 0.52;
+        const bias = Math.min(0.96, baseBias + (dda ? 0.24 : 0) + (endgameBoost ? 0.22 : 0) + (fill > 0.55 ? 0.2 : 0));
 
         const lineClearers = [];
-        if (fill >= 0.24 || endgameBoost || dda) {
+        if (fill >= 0.12 || endgameBoost || dda || isEarly) {
           for (const s of fitShapes) {
             let best = 0;
             for (const [r, c] of findValidPlacements(grid, s)) {
@@ -1865,20 +1889,29 @@
           }
         }
 
-        const pool = getDynamicShapePool(fill);
+        const pool = getDynamicShapePool(fill).filter(x => canFitAnywhere(grid, x.shape));
+        const fallbackPool = fitShapes.map(s => ({ shape: s, weight: Math.max(0.5, 6 - s.size) }));
+        const pickPool = pool.length > 0 ? pool : fallbackPool;
+        const smallFits = fitShapes.filter(s => s.size <= 3);
+
         let bestSet = null;
-        for (let attempt = 0; attempt < (fill > 0.5 ? 28 : 16); attempt++) {
+        let bestFitCnt = -1;
+        const maxAttempts = (fill > 0.45 || isEarly) ? 36 : 22;
+        for (let attempt = 0; attempt < maxAttempts; attempt++) {
           const picked = [];
           const used = new Set();
           for (let slot = 0; slot < count; slot++) {
             let shape = null;
             if (slot === 0 && lineClearers.length > 0 && Math.random() < bias) {
               const sorted = lineClearers.slice().sort((a, b) => b.score - a.score);
-              const top = sorted.slice(0, Math.min(5, sorted.length));
+              const top = sorted.slice(0, Math.min(isEarly ? 3 : 5, sorted.length));
               shape = top[Math.floor(Math.random() * top.length)].shape;
+            } else if ((isEarly || dda) && slot === count - 1 && smallFits.length > 0 && !picked.some(p => p && p.size <= 3)) {
+              // 초반·보정 구간에서는 트레이 3칸 중 최소 1칸은 꼭 작은 만능 블록(1~3칸) 제공!
+              shape = smallFits[Math.floor(Math.random() * smallFits.length)];
             } else {
               for (let t = 0; t < 6; t++) {
-                const cand = weightedPickPool(pool);
+                const cand = weightedPickPool(pickPool);
                 if (!used.has(cand.id) || t === 5) { shape = cand; break; }
               }
             }
@@ -1887,11 +1920,17 @@
           }
           const fitCnt = picked.filter(s => canFitAnywhere(grid, s)).length;
           if (fitCnt === 0) continue;
-          if (count === 3 ? canSequencePlayable(grid, picked) : fitCnt === count) {
+          const seqOk = count === 3 ? canSequencePlayable(grid, picked) : fitCnt === count;
+          // 3개 모두 지금 바로 놓을 수 있고(fitCnt === count), 순서대로 다 놓이는 조합 최우선!
+          if (fitCnt === count && seqOk) {
             bestSet = picked;
+            bestFitCnt = fitCnt;
             break;
           }
-          if (!bestSet && fitCnt >= Math.min(count, 2)) bestSet = picked;
+          if (fitCnt > bestFitCnt || (fitCnt === bestFitCnt && seqOk)) {
+            bestSet = picked;
+            bestFitCnt = fitCnt;
+          }
         }
 
         if (!bestSet) {
