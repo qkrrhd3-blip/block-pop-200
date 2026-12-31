@@ -190,7 +190,7 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -1081,18 +1081,51 @@
       vertical-align: middle;
     }
 
-    .lang-select {
-      height: 28px;
-      max-width: 96px;
-      padding: 0 6px;
+    .lang-wrap {
+      position: relative;
+      z-index: 40;
+      display: inline-flex;
+    }
+    .lang-menu {
+      position: absolute;
+      top: calc(100% + 7px);
+      right: -36px;
+      min-width: 146px;
+      max-height: min(460px, 72dvh);
+      overflow-y: auto;
+      padding: 5px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(253, 230, 138, 0.32);
+      background: linear-gradient(180deg, rgba(24, 42, 70, 0.98) 0%, rgba(11, 21, 38, 0.99) 100%);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 50;
+      touch-action: pan-y;
+    }
+    .lang-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 10px;
+      border: none;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(15, 23, 42, 0.85);
+      background: transparent;
       color: #e2e8f0;
-      font-size: 10.5px;
-      font-weight: 800;
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      outline: none;
+      text-align: left;
+      touch-action: manipulation;
+    }
+    .lang-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .lang-item.active {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      font-weight: 900;
     }
 
     .lvl-mystery {
@@ -1169,17 +1202,27 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.14</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.15</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
 
       <div class="top-actions">
-        <button id="hubBtn" class="jewel-btn gold" type="button" title="레벨 맵 & 엽서 도감">
+        <button id="hubBtn" class="jewel-btn gold" type="button" title="레벨 맵 & 엽서 도감" style="padding:0 8px;">
           <span>★</span>
           <span id="totalStarsBadge" style="font-variant-numeric: tabular-nums;">0/3000</span>
         </button>
-        <button id="soundBtn" class="jewel-btn" type="button" title="효과음 켜기/끄기" aria-label="효과음 토글">
+        <div id="langWrap" class="lang-wrap">
+          <button id="langBtn" class="jewel-btn" type="button" title="Language" aria-label="Language" style="padding:0;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </button>
+          <div id="langMenu" class="lang-menu hidden" role="menu"></div>
+        </div>
+        <button id="soundBtn" class="jewel-btn" type="button" title="효과음 켜기/끄기" aria-label="효과음 토글" style="padding:0;">
           <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
             <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
@@ -1194,10 +1237,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.14 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.15 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.14 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.15 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1302,7 +1345,6 @@
               <p id="hubSubEl" class="modal-sub" style="text-align:left;">총 1,000레벨 · 랜덤 카드</p>
             </div>
             <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-              <select id="langSelect" class="lang-select" aria-label="Language"></select>
               <button id="unlockAllBtn" class="mini-toggle" type="button" title="개발/QA용 전체 레벨 열기">전체 열기</button>
               <button id="closeHubBtn" class="jewel-btn" type="button" aria-label="닫기" style="height:30px;min-width:30px;padding:0;">✕</button>
             </div>
@@ -2695,7 +2737,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.14 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.15 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2773,7 +2815,9 @@
       const adCancelBtn = document.getElementById('adCancelBtn');
       const brandTitleEl = document.getElementById('brandTitleEl');
       const crownBadge = document.getElementById('crownBadge');
-      const langSelect = document.getElementById('langSelect');
+      const langWrap = document.getElementById('langWrap');
+      const langBtn = document.getElementById('langBtn');
+      const langMenu = document.getElementById('langMenu');
       const hubTitleEl = document.getElementById('hubTitleEl');
       const hubOverlay = document.getElementById('hubOverlay');
       const hubSubEl = document.getElementById('hubSubEl');
@@ -2936,16 +2980,40 @@
         crownBadge.title = rounds > 0 ? `${t('crownTip')} ×${rounds}` : t('crownTip');
       }
 
-      function populateLangSelect() {
-        if (!langSelect) return;
-        langSelect.innerHTML = '';
-        for (const [code, label] of Object.entries(LANG_LABELS)) {
-          const opt = document.createElement('option');
-          opt.value = code;
-          opt.textContent = label;
-          langSelect.appendChild(opt);
+      function selectLanguage(code) {
+        langPref = code || 'auto';
+        try { localStorage.setItem(KEY_LANG, langPref); } catch {}
+        curLang = langPref === 'auto'
+          ? normalizeLangCode((navigator.languages && navigator.languages[0]) || navigator.language || 'en')
+          : normalizeLangCode(langPref);
+        sound.uiClick();
+        renderLangMenu();
+        applyStaticTranslations();
+        updateUI(false);
+        if (!hubOverlay.classList.contains('hidden')) {
+          const clearedLvls = Object.keys(saveData.stars).length;
+          hubSubEl.textContent = t('hubSub', { cleared: clearedLvls, total: TOTAL_LEVELS, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
+          renderHubContent();
         }
-        langSelect.value = langPref || 'auto';
+        if (langMenu) langMenu.classList.add('hidden');
+      }
+
+      function renderLangMenu() {
+        if (!langMenu) return;
+        langMenu.innerHTML = '';
+        for (const [code, label] of Object.entries(LANG_LABELS)) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('role', 'menuitem');
+          const active = (langPref || 'auto') === code;
+          btn.className = 'lang-item' + (active ? ' active' : '');
+          btn.innerHTML = `<span>${label}</span><span>${active ? '✓' : ''}</span>`;
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectLanguage(code);
+          });
+          langMenu.appendChild(btn);
+        }
       }
 
       function applyStaticTranslations() {
@@ -4387,6 +4455,7 @@
       }
 
       function openHub(tab = 'map') {
+        if (langMenu) langMenu.classList.add('hidden');
         sound.uiClick();
         hubTab = tab;
         mapPageIdx = Math.floor((currentLevel - 1) / MAP_PAGE_SIZE);
@@ -5261,26 +5330,27 @@
       window.addEventListener('resize', computeLayout);
       if (typeof ResizeObserver !== 'undefined') new ResizeObserver(() => computeLayout()).observe(canvasStage);
 
-      if (langSelect) {
-        langSelect.addEventListener('change', () => {
-          langPref = langSelect.value || 'auto';
-          try { localStorage.setItem(KEY_LANG, langPref); } catch {}
-          curLang = langPref === 'auto'
-            ? normalizeLangCode((navigator.languages && navigator.languages[0]) || navigator.language || 'en')
-            : normalizeLangCode(langPref);
+      if (langBtn && langMenu) {
+        langBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
           sound.uiClick();
-          applyStaticTranslations();
-          updateUI(false);
-          if (!hubOverlay.classList.contains('hidden')) {
-            const clearedLvls = Object.keys(saveData.stars).length;
-            hubSubEl.textContent = t('hubSub', { cleared: clearedLvls, total: TOTAL_LEVELS, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
-            renderHubContent();
+          renderLangMenu();
+          langMenu.classList.toggle('hidden');
+        });
+        document.addEventListener('click', (e) => {
+          if (!langMenu.classList.contains('hidden') && langWrap && !langWrap.contains(e.target)) {
+            langMenu.classList.add('hidden');
+          }
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && !langMenu.classList.contains('hidden')) {
+            langMenu.classList.add('hidden');
           }
         });
       }
 
       // 초기화
-      populateLangSelect();
+      renderLangMenu();
       applyStaticTranslations();
       computeLayout();
       updateSoundButton();
