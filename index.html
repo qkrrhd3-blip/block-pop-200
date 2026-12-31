@@ -937,22 +937,97 @@
 
     .gallery-card {
       padding: 0;
-      border-radius: 13px;
+      border-radius: 14px;
       border: 1.5px solid rgba(255, 255, 255, 0.12);
-      background: rgba(6, 12, 24, 0.6);
+      background: rgba(6, 12, 24, 0.68);
       overflow: hidden;
       cursor: pointer;
       text-align: left;
+      transition: transform 110ms ease, box-shadow 140ms ease;
+    }
+    .gallery-card:active { transform: scale(0.97); }
+    .gallery-card.unlocked {
+      border: 2px solid rgba(251, 191, 36, 0.85);
+      background: linear-gradient(180deg, rgba(30, 46, 76, 0.96) 0%, rgba(12, 22, 40, 0.98) 100%);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+    .gallery-card.locked {
+      opacity: 0.72;
     }
 
-    .gallery-thumb-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #0f172a; }
+    .gallery-thumb-wrap { position: relative; width: 100%; aspect-ratio: 1 / 1; background: #0f172a; overflow: hidden; }
     .gallery-thumb { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .gallery-card.unlocked .gallery-thumb {
+      opacity: 1;
+      filter: contrast(1.04) saturate(1.08);
+    }
+    .gallery-card.locked .gallery-thumb {
+      filter: blur(8px) brightness(0.55) saturate(0.45);
+      transform: scale(1.12);
+    }
     .gallery-cover {
       position: absolute; inset: 0;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      background: rgba(10, 19, 34, 0.68);
-      backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px);
-      color: #fde68a; font-weight: 900; font-size: 14px;
+      background: rgba(8, 15, 28, 0.42);
+      color: #fde68a; font-weight: 900; font-size: 16px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+    }
+    .gallery-card-num {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(7, 13, 24, 0.78);
+      border: 1px solid rgba(253, 230, 138, 0.48);
+      color: #fef08a;
+      font-size: 9.5px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* 획득 카드 크게 보기(라이트박스) */
+    .card-preview-modal {
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      padding: 12px;
+      background: linear-gradient(180deg, #1b2f4f 0%, #0b1628 100%);
+      border: 2px solid rgba(251, 191, 36, 0.72);
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.78);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card-preview-img-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0a1220;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+    .card-preview-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.03) saturate(1.06);
+    }
+    .card-preview-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 900;
+      color: #fef3c7;
+      text-align: center;
+    }
+    .card-preview-sub {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #93c5fd;
+      text-align: center;
     }
     .gallery-meta { padding: 6px 8px; display: flex; align-items: center; justify-content: space-between; gap: 4px; }
     .gallery-name { font-size: 11px; font-weight: 800; color: #f1f5f9; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1070,7 +1145,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.9</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.10</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1095,10 +1170,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.9 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.10 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.9 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.10 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1213,6 +1288,23 @@
             <button id="hubTabGallery" class="hub-tab" type="button">엽서 도감 (19)</button>
           </div>
           <div id="hubScroll" class="hub-scroll"></div>
+        </div>
+      </div>
+
+      <!-- 획득 카드 확대 보기 모달 -->
+      <div id="cardPreviewOverlay" class="overlay-backdrop hidden" style="z-index: 25;">
+        <div class="card-preview-modal">
+          <div class="card-preview-img-wrap">
+            <img id="cardPreviewImg" class="card-preview-img" alt="" />
+          </div>
+          <div>
+            <h3 id="cardPreviewTitle" class="card-preview-title"></h3>
+            <p id="cardPreviewSub" class="card-preview-sub"></p>
+          </div>
+          <div class="cta-row">
+            <button id="cardPreviewCloseBtn" class="cta-btn cta-secondary" type="button">닫기</button>
+            <button id="cardPreviewPlayBtn" class="cta-btn cta-primary" type="button">다시 플레이</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1428,7 +1520,7 @@
           colRoundInfo: 'Round {round} · Completed ×{done} (resets to 0/{target})',
           colReward: 'Every {target} cards: refill to 6/6/6 (Undo 4) incl. remaining + 👑, then resets & repeats!',
           colAvailNote: 'Currently {avail}/{target} art cards available · +{rem} coming soon',
-          cardDone: 'Collected',
+          cardDone: 'Collected', replayCard: 'Play Level',
           cardLocked: 'Locked',
           randomNote: 'Random cards appear each level (uncollected cards prioritized)',
           crownTip: '50-Card Master',
@@ -1529,7 +1621,7 @@
           colRoundInfo: '{round}회차 수집 중 · 누적 완성 {done}회 (완성 시 0/{target} 초기화)',
           colReward: '{target}장 완성마다 남아있는 개수 포함 셔플·해머·힌트 6 / 취소 4 보충 & 👑 지급 후 도감 초기화·반복!',
           colAvailNote: '현재 일러스트 {avail}/{target}장 적용 · 나머지 {rem}장 순차 추가 예정',
-          cardDone: '수집',
+          cardDone: '수집', replayCard: '다시 플레이',
           cardLocked: '미수집',
           randomNote: '매 레벨 랜덤 카드가 등장합니다 (미수집 카드 우선 등장)',
           crownTip: '50장 완성 마스터',
@@ -1607,7 +1699,7 @@
           colRoundInfo: '{round}周目 · 累計達成 {done}回 (達成で0/{target}にリセット)',
           colReward: '{target}枚ごとに残りを含め 6/6/6 (戻す4) まで補充 & 👑、図鑑リセットで繰り返し!',
           colAvailNote: '現在 {avail}/{target}枚実装済 · 残り{rem}枚順次追加',
-          cardDone: '収集済',
+          cardDone: '収集済', replayCard: 'プレイ',
           cardLocked: '未収集',
           randomNote: '毎レベルランダム登場 (未収集を優先)',
         },
@@ -2294,7 +2386,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.9 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.10 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2391,6 +2483,13 @@
       const hubTabMap = document.getElementById('hubTabMap');
       const hubTabGallery = document.getElementById('hubTabGallery');
       const hubScroll = document.getElementById('hubScroll');
+      const cardPreviewOverlay = document.getElementById('cardPreviewOverlay');
+      const cardPreviewImg = document.getElementById('cardPreviewImg');
+      const cardPreviewTitle = document.getElementById('cardPreviewTitle');
+      const cardPreviewSub = document.getElementById('cardPreviewSub');
+      const cardPreviewCloseBtn = document.getElementById('cardPreviewCloseBtn');
+      const cardPreviewPlayBtn = document.getElementById('cardPreviewPlayBtn');
+      let previewTargetLv = null;
 
       const BASE_BOOSTERS = { undo: 2, shuffle: 3, hammer: 3, hint: 3 };
       const AD_REWARD_AMOUNT = 2;
@@ -3744,6 +3843,7 @@
         stageClearOverlay.classList.add('hidden');
         gameOverOverlay.classList.add('hidden');
         hubOverlay.classList.add('hidden');
+        cardPreviewOverlay.classList.add('hidden');
       }
 
       function loadLevel(lvl) {
@@ -3936,30 +4036,38 @@
 
           const wrap = document.createElement('div');
           wrap.className = 'gallery-grid';
-          CHAPTER_ART.forEach((art, idx) => {
-            const unlocked = isArtCardUnlocked(idx);
+          // 획득한 카드를 상단에 먼저 정렬해 선명하게 감상할 수 있도록 표시
+          const entries = CHAPTER_ART.map((art, idx) => ({ art, idx, unlocked: isArtCardUnlocked(idx) }));
+          entries.sort((a, b) => (a.unlocked === b.unlocked ? a.idx - b.idx : (a.unlocked ? -1 : 1)));
+
+          entries.forEach(({ art, idx, unlocked }) => {
             const title = getCardTitle(art);
             const card = document.createElement('button');
             card.type = 'button';
-            card.className = 'gallery-card';
+            card.className = 'gallery-card ' + (unlocked ? 'unlocked' : 'locked');
             card.innerHTML = `
               <div class="gallery-thumb-wrap">
-                <img class="gallery-thumb" loading="lazy" src="${getArtUrl(art.id)}" alt="${title}" />
-                ${unlocked ? '' : '<div class="gallery-cover">?</div>'}
+                <img class="gallery-thumb" ${unlocked ? 'decoding="sync"' : 'loading="lazy"'} src="${getArtUrl(art.id)}" alt="${title}" />
+                ${unlocked ? `<span class="gallery-card-num">#${idx + 1}</span>` : '<div class="gallery-cover">?</div>'}
               </div>
               <div class="gallery-meta">
-                <span class="gallery-name">#${idx + 1} ${title}</span>
-                <span class="gallery-badge" style="color:${unlocked ? '#34d399' : '#fde68a'};">${unlocked ? t('cardDone') : t('cardLocked')}</span>
+                <span class="gallery-name">${unlocked ? title : `#${idx + 1}`}</span>
+                <span class="gallery-badge" style="color:${unlocked ? '#34d399' : '#94a3b8'};">${unlocked ? t('cardDone') : t('cardLocked')}</span>
               </div>
             `;
             card.addEventListener('click', () => {
+              if (!unlocked) { sound.invalid(); return; }
+              sound.uiClick();
+              cardPreviewImg.src = getArtUrl(art.id);
+              cardPreviewImg.alt = title;
+              cardPreviewTitle.textContent = `#${idx + 1} ${title}`;
+              cardPreviewSub.textContent = curLang === 'ko' ? (art.subtitle || '') : '';
               const firstLv = findFirstLevelForCard(art.id);
-              if (unlocked && firstLv && (saveData.unlockAll || firstLv <= saveData.maxUnlocked)) {
-                mode = 'level';
-                loadLevel(firstLv);
-              } else {
-                sound.invalid();
-              }
+              previewTargetLv = (firstLv && (saveData.unlockAll || firstLv <= saveData.maxUnlocked)) ? firstLv : null;
+              cardPreviewCloseBtn.textContent = t('close');
+              cardPreviewPlayBtn.textContent = t('replayCard');
+              cardPreviewPlayBtn.classList.toggle('hidden', !previewTargetLv);
+              cardPreviewOverlay.classList.remove('hidden');
             });
             wrap.appendChild(card);
           });
@@ -4734,7 +4842,16 @@
       clearMapBtn.addEventListener('click', () => { stageClearOverlay.classList.add('hidden'); openHub('map'); });
       failContinueAdBtn.addEventListener('click', continueAfterRewardedAd);
       failMapBtn.addEventListener('click', () => { gameOverOverlay.classList.add('hidden'); openHub('map'); });
-      closeHubBtn.addEventListener('click', () => { sound.uiClick(); hubOverlay.classList.add('hidden'); });
+      closeHubBtn.addEventListener('click', () => { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); hubOverlay.classList.add('hidden'); });
+      cardPreviewCloseBtn.addEventListener('click', () => { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); });
+      cardPreviewOverlay.addEventListener('click', e => { if (e.target === cardPreviewOverlay) { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); } });
+      cardPreviewPlayBtn.addEventListener('click', () => {
+        if (previewTargetLv) {
+          cardPreviewOverlay.classList.add('hidden');
+          mode = 'level';
+          loadLevel(previewTargetLv);
+        }
+      });
       hubTabMap.addEventListener('click', () => { hubTab = 'map'; sound.uiClick(); renderHubContent(); });
       hubTabGallery.addEventListener('click', () => { hubTab = 'gallery'; sound.uiClick(); renderHubContent(); });
       unlockAllBtn.addEventListener('click', () => {
