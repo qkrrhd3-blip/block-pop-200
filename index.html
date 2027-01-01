@@ -1333,7 +1333,7 @@
         <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
           <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.28</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.29</button>
         </div>
       </div>
 
@@ -1380,10 +1380,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.28) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.29) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.28 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.29 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1612,7 +1612,7 @@
         useTestMode: false, // true로 바꾸면 SDK 내부 테스트 모드 강제 (개발 확인용)
         androidAppId: 'ca-app-pub-1589121187855891~3118394872',
         interstitialUnitId: 'ca-app-pub-1589121187855891/5393350219',
-        rewardedUnitId: 'ca-app-pub-1589121187855891/7987723967',
+        rewardedUnitId: 'ca-app-pub-1589121187855891/7050046819',
       };
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
 
@@ -3286,7 +3286,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.28 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.29 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
