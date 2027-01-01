@@ -385,6 +385,58 @@
       color: #fde68a;
     }
 
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      color: #fde68a;
+      background: linear-gradient(180deg, rgba(245, 158, 11, 0.24), rgba(180, 83, 9, 0.28));
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .streak-pill.hot {
+      color: #fff7ed;
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.55), rgba(220, 38, 38, 0.48));
+      border-color: rgba(253, 186, 116, 0.8);
+      box-shadow: 0 0 10px rgba(249, 115, 22, 0.45);
+      animation: streakPulse 1.3s ease-in-out infinite;
+    }
+    @keyframes streakPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.07); }
+    }
+    .preview-share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      width: 100%;
+    }
+    .preview-mini-btn {
+      height: 36px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.34);
+      background: linear-gradient(180deg, rgba(30, 41, 59, 0.92), rgba(15, 23, 42, 0.95));
+      color: #e2e8f0;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: transform 0.1s ease, filter 0.12s ease;
+    }
+    .preview-mini-btn:active { transform: translateY(1px); }
+    .preview-mini-btn.share {
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
     .combo-pill {
       padding: 1px 6px;
       border-radius: 999px;
@@ -794,6 +846,7 @@
     .stat-v { font-size: 14.5px; color: #fef3c7; font-weight: 900; font-variant-numeric: tabular-nums; margin-top: 2px; }
 
     .cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .card-preview-modal .cta-row:has(.hidden) { grid-template-columns: 1fr; }
     .cta-btn {
       border: none;
       border-radius: 13px;
@@ -1269,7 +1322,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.21</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.22</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1317,10 +1370,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.21 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.22 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.21 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.22 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1341,6 +1394,7 @@
         <div class="hud-metrics">
           <span id="movesPillEl" class="moves-pill hidden">남은 24</span>
           <span id="picScoreEl" class="hud-score-num">0</span>
+          <span id="streakPillEl" class="streak-pill hidden" title="연속 클리어">🔥0</span>
           <span id="picComboEl" class="combo-pill">×0</span>
         </div>
       </div>
@@ -1454,6 +1508,10 @@
             <h3 id="cardPreviewTitle" class="card-preview-title"></h3>
             <p id="cardPreviewSub" class="card-preview-sub"></p>
           </div>
+          <div class="preview-share-row">
+            <button id="cardPreviewSaveBtn" class="preview-mini-btn" type="button">💾 저장</button>
+            <button id="cardPreviewShareBtn" class="preview-mini-btn share" type="button">📤 공유</button>
+          </div>
           <div class="cta-row">
             <button id="cardPreviewCloseBtn" class="cta-btn cta-secondary" type="button">닫기</button>
             <button id="cardPreviewPlayBtn" class="cta-btn cta-primary" type="button">다시 플레이</button>
@@ -1530,6 +1588,8 @@
       const KEY_BGM = 'block_pop_bgm_v1';
       const KEY_LANG = 'block_pop_lang_v1';
       const COLLECTION_TARGET = 50;
+      // 스토어 출시 후 Google Play 링크로 이 한 줄만 교체하면 공유 링크에 자동 반영됩니다.
+      const APP_DOWNLOAD_URL = 'https://qkrrhd3-blip.github.io/block-pop-200/';
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
 
       // 고퀄리티 AI 일러스트 50/50장 완성 (assets/card_01.webp ~ card_50.webp)
@@ -2368,6 +2428,25 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      // v3.22: 2회차+ 새 레벨 수집 규칙, 카드 저장/공유, 연승 불꽃 보상 (12개 언어)
+      const I18N_V322 = {
+        en: { colNewLevelRule: 'Round 2+: only newly cleared levels count', saveImg: '💾 Save', shareCard: '📤 Share', shareSaved: '✓ Saved!', shareCopied: '✓ Link copied!', shareMsg: "I collected #{num} '{title}' in {app}!", streakTip: 'Win streak · +1 booster every 10 new clears', streakReward: '🔥 {n} Streak! {label} +1', streakRestored: '🔥 {n} Streak Saved!' },
+        ko: { colNewLevelRule: '2회차+: 아직 안 깬 새 레벨 클리어 시 수집', saveImg: '💾 저장', shareCard: '📤 공유', shareSaved: '✓ 저장 완료!', shareCopied: '✓ 링크 복사됨!', shareMsg: "{app}에서 #{num} '{title}' 카드를 모았어요!", streakTip: '연승 불꽃 · 새 레벨 10연승마다 부스터 +1', streakReward: '🔥 {n}연승! {label} +1', streakRestored: '🔥 {n}연승 유지!' },
+        ja: { colNewLevelRule: '2周目以降：未クリアの新規ステージで収集', saveImg: '💾 保存', shareCard: '📤 共有', shareSaved: '✓ 保存完了!', shareCopied: '✓ コピー済!', shareMsg: "{app}で #{num} '{title}' を獲得しました！", streakTip: '連勝 · 新規10連勝ごとにアイテム +1', streakReward: '🔥 {n}連勝！{label} +1', streakRestored: '🔥 {n}連勝キープ！' },
+        zh: { colNewLevelRule: '第2轮起：仅通关未过新关卡计入收集', saveImg: '💾 保存', shareCard: '📤 分享', shareSaved: '✓ 已保存!', shareCopied: '✓ 链接已复制!', shareMsg: "我在{app}收集了 #{num}《{title}》！", streakTip: '连胜 · 新关每10连胜送道具 +1', streakReward: '🔥 {n}连胜！{label} +1', streakRestored: '🔥 {n}连胜保留！' },
+        'zh-TW': { colNewLevelRule: '第2輪起：僅通關未過新關卡計入收集', saveImg: '💾 儲存', shareCard: '📤 分享', shareSaved: '✓ 已儲存!', shareCopied: '✓ 連結已複製!', shareMsg: "我在{app}收集了 #{num}《{title}》！", streakTip: '連勝 · 新關每10連勝送道具 +1', streakReward: '🔥 {n}連勝！{label} +1', streakRestored: '🔥 {n}連勝保留！' },
+        es: { colNewLevelRule: 'Ronda 2+: solo cuentan niveles nuevos', saveImg: '💾 Guardar', shareCard: '📤 Compartir', shareSaved: '✓ ¡Guardado!', shareCopied: '✓ ¡Copiado!', shareMsg: "¡Conseguí #{num} '{title}' en {app}!", streakTip: 'Racha · +1 potenciador cada 10 nuevos', streakReward: '🔥 ¡Racha {n}! {label} +1', streakRestored: '🔥 ¡Racha {n} salvada!' },
+        pt: { colNewLevelRule: 'Rodada 2+: apenas fases inéditas contam', saveImg: '💾 Salvar', shareCard: '📤 Enviar', shareSaved: '✓ Salvo!', shareCopied: '✓ Copiado!', shareMsg: "Colecionei #{num} '{title}' em {app}!", streakTip: 'Sequência · +1 item a cada 10 inéditas', streakReward: '🔥 {n} seguidas! {label} +1', streakRestored: '🔥 {n} seguidas mantida!' },
+        fr: { colNewLevelRule: 'Tour 2+ : seuls les nouveaux niveaux comptent', saveImg: '💾 Enreg.', shareCard: '📤 Partager', shareSaved: '✓ Sauvé !', shareCopied: '✓ Copié !', shareMsg: "J'ai obtenu #{num} '{title}' sur {app} !", streakTip: 'Série · +1 bonus tous les 10 nouveaux', streakReward: '🔥 Série {n} ! {label} +1', streakRestored: '🔥 Série {n} sauvée !' },
+        de: { colNewLevelRule: 'Runde 2+: nur neue Level zählen', saveImg: '💾 Speichern', shareCard: '📤 Teilen', shareSaved: '✓ Gespeichert!', shareCopied: '✓ Kopiert!', shareMsg: "Ich habe #{num} '{title}' in {app} gesammelt!", streakTip: 'Serie · +1 Booster alle 10 neuen Level', streakReward: '🔥 {n}er Serie! {label} +1', streakRestored: '🔥 {n}er Serie gerettet!' },
+        vi: { colNewLevelRule: 'Vòng 2+: chỉ tính màn mới chưa qua', saveImg: '💾 Lưu', shareCard: '📤 Chia sẻ', shareSaved: '✓ Đã lưu!', shareCopied: '✓ Đã sao chép!', shareMsg: "Tôi đã sưu tầm #{num} '{title}' trong {app}!", streakTip: 'Chuỗi thắng · +1 vật phẩm mỗi 10 màn mới', streakReward: '🔥 Chuỗi {n}! {label} +1', streakRestored: '🔥 Giữ chuỗi {n}!' },
+        id: { colNewLevelRule: 'Putaran 2+: hanya level baru yang dihitung', saveImg: '💾 Simpan', shareCard: '📤 Bagikan', shareSaved: '✓ Tersimpan!', shareCopied: '✓ Disalin!', shareMsg: "Aku mengoleksi #{num} '{title}' di {app}!", streakTip: 'Beruntun · +1 item tiap 10 level baru', streakReward: '🔥 Beruntun {n}! {label} +1', streakRestored: '🔥 Beruntun {n} aman!' },
+        th: { colNewLevelRule: 'รอบ 2+: นับเฉพาะด่านใหม่ที่ยังไม่เคยผ่าน', saveImg: '💾 บันทึก', shareCard: '📤 แชร์', shareSaved: '✓ บันทึกแล้ว!', shareCopied: '✓ คัดลอกแล้ว!', shareMsg: "ฉันสะสมการ์ด #{num} '{title}' ใน {app} แล้ว!", streakTip: 'ชนะต่อเนื่อง · ทุก 10 ด่านใหม่รับไอเทม +1', streakReward: '🔥 ชนะติด {n}! {label} +1', streakRestored: '🔥 รักษาสถิติ {n}!' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_V322)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 50장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo', 'Panadería ardilla', 'Góndola Venecia', 'Avenida ginkgo', 'Carrusel estrellado'],
@@ -3142,7 +3221,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.21 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.22 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3256,8 +3335,13 @@
       const cardPreviewTitle = document.getElementById('cardPreviewTitle');
       const cardPreviewSub = document.getElementById('cardPreviewSub');
       const cardPreviewCloseBtn = document.getElementById('cardPreviewCloseBtn');
+      const cardPreviewSaveBtn = document.getElementById('cardPreviewSaveBtn');
+      const cardPreviewShareBtn = document.getElementById('cardPreviewShareBtn');
       const cardPreviewPlayBtn = document.getElementById('cardPreviewPlayBtn');
+      const streakPillEl = document.getElementById('streakPillEl');
       let previewTargetLv = null;
+      let previewArtMeta = null;
+      let streakBeforeFail = null;
 
       const BASE_BOOSTERS = { undo: 2, shuffle: 3, hammer: 3, hint: 3 };
       const AD_REWARD_AMOUNT = 2;
@@ -3317,6 +3401,8 @@
               collectionRounds: (Number.isFinite(parsed.collectionRounds) && parsed.collectionRounds >= 0)
                 ? Math.floor(parsed.collectionRounds)
                 : (parsed.collectionRewardClaimed ? 1 : 0),
+              winStreak: (Number.isFinite(parsed.winStreak) && parsed.winStreak >= 0) ? Math.floor(parsed.winStreak) : 0,
+              bestStreak: (Number.isFinite(parsed.bestStreak) && parsed.bestStreak >= 0) ? Math.floor(parsed.bestStreak) : 0,
             };
           }
         } catch {}
@@ -3332,6 +3418,8 @@
           lastCardId: '',
           seenTips: { doubleIce: false, stone: false },
           collectionRounds: 0,
+          winStreak: 0,
+          bestStreak: 0,
         };
       }
 
@@ -3869,6 +3957,13 @@
         subtitleEl.textContent = t('appSub', { tier: tierLabel, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
         updateCrownBadge();
+        if (streakPillEl) {
+          const st = saveData.winStreak || 0;
+          streakPillEl.classList.toggle('hidden', st <= 0);
+          streakPillEl.textContent = `🔥${st}`;
+          streakPillEl.classList.toggle('hot', st > 0 && (st % 10 === 8 || st % 10 === 9));
+          streakPillEl.title = t('streakTip');
+        }
         hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
 
         levelChipBtn.textContent = `LV ${currentLevel} ▾`;
@@ -4293,6 +4388,7 @@
         const sTarget = levelCfg.starScoreTarget || Math.max(400, levelCfg.totalSealLayers * 28);
         const scoreBonus = score >= sTarget * 1.6 ? 4 : (score >= sTarget * 1.15 ? 2 : 0);
         const effectivePieces = totalPieces - comboBonus - scoreBonus;
+        const isFreshLevel = !(saveData.stars[currentLevel] > 0);
         const starsEarned = effectivePieces <= levelCfg.star3 ? 3 : effectivePieces <= levelCfg.star2 ? 2 : 1;
         saveData.stars[currentLevel] = Math.max(saveData.stars[currentLevel] || 0, starsEarned);
         saveData.fails[currentLevel] = 0;
@@ -4300,8 +4396,9 @@
           saveData.maxUnlocked = currentLevel + 1;
         }
 
-        // 랜덤 카드 도감 수집 처리
-        const isNewCard = !!(levelCfg.art && !saveData.collectedCards.includes(levelCfg.art.id));
+        // 랜덤 카드 도감 수집 처리 (1회차: 자유 수집 / 2회차+: 새 레벨 클리어 기준)
+        const canCollectCard = (saveData.collectionRounds || 0) === 0 || isFreshLevel;
+        const isNewCard = !!(canCollectCard && levelCfg.art && !saveData.collectedCards.includes(levelCfg.art.id));
         if (isNewCard) {
           saveData.collectedCards.push(levelCfg.art.id);
         }
@@ -4320,6 +4417,21 @@
         } else if (levelCfg.reward === 'undo') {
           saveData.boosters.undo++;
           rewards.push(t('rewardLv57'));
+        }
+
+        // 연승 불꽃: 새 레벨 클리어 시에만 +1 (재도전은 연승 유지), 10연승마다 가장 적은 부스터 +1
+        if (isFreshLevel) {
+          saveData.winStreak = (saveData.winStreak || 0) + 1;
+          saveData.bestStreak = Math.max(saveData.bestStreak || 0, saveData.winStreak);
+          if (saveData.winStreak % 10 === 0) {
+            const order = ['hint', 'shuffle', 'hammer', 'undo'];
+            let lowestKey = order[0];
+            for (const k of order) {
+              if ((saveData.boosters[k] || 0) < (saveData.boosters[lowestKey] || 0)) lowestKey = k;
+            }
+            saveData.boosters[lowestKey] = (saveData.boosters[lowestKey] || 0) + 1;
+            rewards.push(t('streakReward', { n: saveData.winStreak, label: t(lowestKey) }));
+          }
         }
 
         // 50장 전체 수집 달성 시 남아있는 개수 포함 6/6/6/4 보충 & 왕관 누적 후 도감 초기화하여 반복 수집!
@@ -4411,6 +4523,8 @@
         // 게임 아웃 시 부스터는 초기화하지 않음! (광고 이어하기 / 0개 AD 충전 가치 유지)
         if (mode === 'level') {
           saveData.fails[currentLevel] = (saveData.fails[currentLevel] || 0) + 1;
+          streakBeforeFail = saveData.winStreak || 0;
+          if (streakBeforeFail > 0) saveData.winStreak = 0;
           persistSave();
         }
         updateUI(false);
@@ -4452,6 +4566,12 @@
         const sub = gameFailReason === 'moves' ? t('adContMovesSub') : t('adContBlkSub');
         showRewardedAd(title, sub, () => {
           gameOver = false;
+          if (streakBeforeFail && streakBeforeFail > 0) {
+            saveData.winStreak = streakBeforeFail;
+            persistSave();
+            spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.36, t('streakRestored', { n: saveData.winStreak }), '#FDBA74', 16);
+          }
+          streakBeforeFail = null;
           bgm.setLevelActive(true);
           if (gameFailReason === 'moves' && movesLeft !== null) {
             movesLeft += 5;
@@ -4761,6 +4881,7 @@
         brokeRecord = false;
         lastUndoSnap = null;
         watchedRewardAdThisLevel = false;
+        streakBeforeFail = null;
         hammerMode = false;
         activeHint = null;
         drag = null;
@@ -4900,6 +5021,7 @@
             <div class="collection-bar"><div class="collection-bar-fill" style="width:${pct}%"></div></div>
             <div class="collection-desc">${t('colReward', { target: COLLECTION_TARGET })}</div>
             ${doneRounds > 0 ? `<div class="collection-note" style="color:#6ee7b7;">${t('colRoundInfo', { round: curRound, done: doneRounds, target: COLLECTION_TARGET })}</div>` : ''}
+            ${doneRounds > 0 ? `<div class="collection-note" style="color:#fde68a;">${t('colNewLevelRule')}</div>` : ''}
             ${rem > 0 ? `<div class="collection-note">${t('colAvailNote', { avail, target: COLLECTION_TARGET, rem })}</div>` : ''}
           `;
           hubScroll.appendChild(banner);
@@ -4939,6 +5061,9 @@
               cardPreviewSub.textContent = curLang === 'ko' ? (art.subtitle || '') : '';
               const firstLv = findFirstLevelForCard(art.id);
               previewTargetLv = (firstLv && (saveData.unlockAll || firstLv <= saveData.maxUnlocked)) ? firstLv : null;
+              previewArtMeta = { art, idx, title };
+              cardPreviewSaveBtn.textContent = t('saveImg');
+              cardPreviewShareBtn.textContent = t('shareCard');
               cardPreviewCloseBtn.textContent = t('close');
               cardPreviewPlayBtn.textContent = t('replayCard');
               cardPreviewPlayBtn.classList.toggle('hidden', !previewTargetLv);
@@ -5827,6 +5952,94 @@
       closeHubBtn.addEventListener('click', () => { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); hubOverlay.classList.add('hidden'); });
       cardPreviewCloseBtn.addEventListener('click', () => { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); });
       cardPreviewOverlay.addEventListener('click', e => { if (e.target === cardPreviewOverlay) { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); } });
+      async function buildWatermarkedCardBlob(meta) {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.src = getArtUrl(meta.art.id);
+        await new Promise((resolve, reject) => {
+          img.onload = resolve;
+          img.onerror = reject;
+        });
+        const size = 480;
+        const cv = document.createElement('canvas');
+        cv.width = size;
+        cv.height = size;
+        const c = cv.getContext('2d');
+        c.drawImage(img, 0, 0, size, size);
+
+        // 우측 하단 은은한 워터마크 배지
+        const mark = `${t('appName')} · #${meta.idx + 1}`;
+        c.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const tw = c.measureText(mark).width;
+        const pw = tw + 20, ph = 28;
+        const px = size - pw - 12, py = size - ph - 12;
+        c.save();
+        c.fillStyle = 'rgba(15, 23, 42, 0.58)';
+        c.beginPath();
+        c.roundRect(px, py, pw, ph, 999);
+        c.fill();
+        c.strokeStyle = 'rgba(255, 255, 255, 0.28)';
+        c.lineWidth = 1;
+        c.stroke();
+        c.fillStyle = 'rgba(248, 250, 252, 0.92)';
+        c.textBaseline = 'middle';
+        c.fillText(mark, px + 10, py + ph / 2 + 0.5);
+        c.restore();
+
+        return new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
+      }
+
+      cardPreviewSaveBtn.addEventListener('click', async () => {
+        if (!previewArtMeta) return;
+        const meta = previewArtMeta;
+        try {
+          const blob = await buildWatermarkedCardBlob(meta);
+          if (!blob) throw new Error('blob null');
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `blockpop_card_${String(meta.idx + 1).padStart(2, '0')}.png`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1500);
+          sound.hint();
+          cardPreviewSaveBtn.textContent = t('shareSaved');
+          setTimeout(() => { if (previewArtMeta === meta) cardPreviewSaveBtn.textContent = t('saveImg'); }, 1800);
+        } catch (err) {
+          diagLog(`Save img err: ${err.message}`, true);
+        }
+      });
+
+      cardPreviewShareBtn.addEventListener('click', async () => {
+        if (!previewArtMeta) return;
+        const meta = previewArtMeta;
+        const shareText = t('shareMsg', { app: t('appName'), num: meta.idx + 1, title: meta.title }) + '\n' + APP_DOWNLOAD_URL;
+        try {
+          const blob = await buildWatermarkedCardBlob(meta);
+          if (blob && navigator.share) {
+            const file = new File([blob], `blockpop_card_${String(meta.idx + 1).padStart(2, '0')}.png`, { type: 'image/png' });
+            if (navigator.canShare && navigator.canShare({ files: [file] })) {
+              await navigator.share({ title: t('appName'), text: shareText, files: [file] });
+              return;
+            }
+          }
+          if (navigator.share) {
+            await navigator.share({ title: t('appName'), text: shareText, url: APP_DOWNLOAD_URL });
+            return;
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(shareText);
+            sound.hint();
+            cardPreviewShareBtn.textContent = t('shareCopied');
+            setTimeout(() => { if (previewArtMeta === meta) cardPreviewShareBtn.textContent = t('shareCard'); }, 1800);
+          }
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+          diagLog(`Share err: ${err.message}`, true);
+        }
+      });
+
       cardPreviewPlayBtn.addEventListener('click', () => {
         if (previewTargetLv) {
           cardPreviewOverlay.classList.add('hidden');
