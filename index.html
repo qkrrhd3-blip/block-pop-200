@@ -484,6 +484,67 @@
       justify-content: center;
     }
 
+    .gimmick-tip {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      width: max-content;
+      max-width: calc(100% - 16px);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      box-shadow: 0 10px 26px rgba(2, 6, 23, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+      color: #F8FAFC;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      animation: tipPopIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+    .gimmick-tip.stone {
+      border-color: rgba(251, 191, 36, 0.65);
+    }
+    .gimmick-tip.hiding {
+      opacity: 0;
+      transform: translateX(-50%) translateY(-6px);
+      pointer-events: none;
+    }
+    .gimmick-tip::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      background: rgba(15, 23, 42, 0.94);
+      border-right: 1.5px solid rgba(125, 211, 252, 0.55);
+      border-bottom: 1.5px solid rgba(125, 211, 252, 0.55);
+      transform: translateX(-50%) rotate(45deg);
+    }
+    .gimmick-tip.stone::after {
+      border-right-color: rgba(251, 191, 36, 0.65);
+      border-bottom-color: rgba(251, 191, 36, 0.65);
+    }
+    .gimmick-tip .tip-close {
+      opacity: 0.72;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+    @keyframes tipPopIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(-8px) scale(0.96); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
+
     canvas#gameCanvas {
       display: block;
       touch-action: none;
@@ -1202,7 +1263,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.18</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.19</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1237,10 +1298,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.18 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.19 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.18 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.19 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1276,6 +1337,12 @@
     <!-- 메인 캔버스 -->
     <div class="canvas-stage" id="canvasStage">
       <canvas id="gameCanvas" width="420" height="548"></canvas>
+
+      <!-- 기믹 첫 등장 1회 안내 말풍선 (2겹 얼음 / 검은 X 돌 블록) -->
+      <button id="gimmickTipPill" class="gimmick-tip hidden" type="button" aria-live="polite">
+        <span id="gimmickTipText"></span>
+        <span class="tip-close" aria-hidden="true">✕</span>
+      </button>
 
       <!-- 레벨 클리어 오버레이 -->
       <div id="stageClearOverlay" class="overlay-backdrop clear-view hidden">
@@ -2241,6 +2308,25 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      // 기믹 첫 등장 1회 안내 문구 (12개 언어)
+      const I18N_TIPS = {
+        en: { tipDoubleIce: '❄️ Double ice: clear twice or use Hammer', tipStone: '🪨 Dark X stone: fill its line or use Hammer' },
+        ko: { tipDoubleIce: '❄️ 2겹 얼음: 2번 지우거나 해머로 깰 수 있어요', tipStone: '🪨 검은 X 돌: 한 줄을 채워 없애거나 해머로 깰 수 있어요' },
+        ja: { tipDoubleIce: '❄️ 二重氷：2回消すかハンマーで割れます', tipStone: '🪨 黒いX石：列を揃えるかハンマーで壊せます' },
+        zh: { tipDoubleIce: '❄️ 双层冰：消除2次或用锤子敲碎', tipStone: '🪨 黑色X石：填满一行/列或用锤子敲碎' },
+        'zh-TW': { tipDoubleIce: '❄️ 雙層冰：消除2次或用鐵鎚敲碎', tipStone: '🪨 黑色X石：填滿一行/列或用鐵鎚敲碎' },
+        es: { tipDoubleIce: '❄️ Hielo doble: limpia 2 veces o usa Martillo', tipStone: '🪨 Piedra X: completa su línea o usa Martillo' },
+        pt: { tipDoubleIce: '❄️ Gelo duplo: limpe 2 vezes ou use Martelo', tipStone: '🪨 Pedra X: complete a linha ou use Martelo' },
+        fr: { tipDoubleIce: '❄️ Double glace : 2 lignes ou Marteau', tipStone: '🪨 Pierre X : complétez sa ligne ou Marteau' },
+        de: { tipDoubleIce: '❄️ Doppeleis: 2× räumen oder Hammer nutzen', tipStone: '🪨 X-Stein: Reihe füllen oder Hammer nutzen' },
+        vi: { tipDoubleIce: '❄️ Băng 2 lớp: xóa 2 lần hoặc dùng Búa', tipStone: '🪨 Đá X đen: xếp đầy hàng/cột hoặc dùng Búa' },
+        id: { tipDoubleIce: '❄️ Es ganda: hapus 2× atau pakai Palu', tipStone: '🪨 Batu X hitam: penuhi baris/kolom atau Palu' },
+        th: { tipDoubleIce: '❄️ น้ำแข็ง 2 ชั้น: เคลียร์ 2 ครั้งหรือใช้ค้อน', tipStone: '🪨 หิน X ดำ: เติมเต็มแถวหรือใช้ค้อนทุบ' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_TIPS)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 46장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo'],
@@ -2747,7 +2833,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.18 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.19 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2784,6 +2870,10 @@
       const revealCountEl = document.getElementById('revealCountEl');
       const chapterDotsEl = document.getElementById('chapterDotsEl');
       const footerTipBar = document.getElementById('footerTipBar');
+      const gimmickTipPill = document.getElementById('gimmickTipPill');
+      const gimmickTipText = document.getElementById('gimmickTipText');
+      let gimmickTipTimer = null;
+      let gimmickTipHideTimer = null;
       const footerHintEl = document.getElementById('footerHintEl');
       const undoBtn = document.getElementById('undoBtn');
       const undoLabelEl = document.getElementById('undoLabelEl');
@@ -2908,6 +2998,10 @@
               levelCards,                        // { [level]: artId }
               collectedCards,                    // string[] (unique artIds collected)
               lastCardId: typeof parsed.lastCardId === 'string' ? parsed.lastCardId : '',
+              seenTips: {
+                doubleIce: !!(parsed.seenTips && parsed.seenTips.doubleIce),
+                stone: !!(parsed.seenTips && parsed.seenTips.stone),
+              },
               collectionRounds: (Number.isFinite(parsed.collectionRounds) && parsed.collectionRounds >= 0)
                 ? Math.floor(parsed.collectionRounds)
                 : (parsed.collectionRewardClaimed ? 1 : 0),
@@ -2924,6 +3018,7 @@
           levelCards: {},
           collectedCards: [],
           lastCardId: '',
+          seenTips: { doubleIce: false, stone: false },
           collectionRounds: 0,
         };
       }
@@ -2993,6 +3088,10 @@
           const clearedLvls = Object.keys(saveData.stars).length;
           hubSubEl.textContent = t('hubSub', { cleared: clearedLvls, total: TOTAL_LEVELS, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
           renderHubContent();
+        }
+        if (gimmickTipPill && !gimmickTipPill.classList.contains('hidden')) {
+          const isStone = gimmickTipPill.classList.contains('stone');
+          gimmickTipText.textContent = t(isStone ? 'tipStone' : 'tipDoubleIce');
         }
         if (langMenu) langMenu.classList.add('hidden');
       }
@@ -4231,7 +4330,61 @@
         return true;
       }
 
+      function hideGimmickTip(immediate = false) {
+        if (gimmickTipTimer) { clearTimeout(gimmickTipTimer); gimmickTipTimer = null; }
+        if (gimmickTipHideTimer) { clearTimeout(gimmickTipHideTimer); gimmickTipHideTimer = null; }
+        if (!gimmickTipPill) return;
+        if (immediate) {
+          gimmickTipPill.classList.remove('hiding');
+          gimmickTipPill.classList.add('hidden');
+          return;
+        }
+        if (gimmickTipPill.classList.contains('hidden')) return;
+        gimmickTipPill.classList.add('hiding');
+        gimmickTipHideTimer = setTimeout(() => {
+          gimmickTipPill.classList.add('hidden');
+          gimmickTipPill.classList.remove('hiding');
+          gimmickTipHideTimer = null;
+        }, 230);
+      }
+
+      function showGimmickTip(kind) {
+        if (!gimmickTipPill || !gimmickTipText) return;
+        hideGimmickTip(true);
+        const key = kind === 'stone' ? 'tipStone' : 'tipDoubleIce';
+        gimmickTipText.textContent = t(key);
+        gimmickTipPill.classList.toggle('stone', kind === 'stone');
+        gimmickTipPill.classList.remove('hidden', 'hiding');
+        gimmickTipTimer = setTimeout(() => hideGimmickTip(false), 6200);
+      }
+
+      function maybeShowFirstGimmickTip() {
+        if (!saveData.seenTips) saveData.seenTips = { doubleIce: false, stone: false };
+        const hasStone = levelCfg && Array.isArray(levelCfg.obstacles) && levelCfg.obstacles.length > 0 && grid.some(row => row.includes(OBSTACLE_ID));
+        const hasDoubleIce = sealMap.some(row => row.some(v => v >= 2));
+        // 한 판에 한 줄만 표시 (처음 동시에 마주친 경우 헷갈리기 쉬운 검은 X 돌 우선 안내)
+        if (hasStone && !saveData.seenTips.stone) {
+          saveData.seenTips.stone = true;
+          persistSave();
+          showGimmickTip('stone');
+          diagLog('Tip shown: stone');
+        } else if (hasDoubleIce && !saveData.seenTips.doubleIce) {
+          saveData.seenTips.doubleIce = true;
+          persistSave();
+          showGimmickTip('doubleIce');
+          diagLog('Tip shown: doubleIce');
+        }
+      }
+
+      if (gimmickTipPill) {
+        gimmickTipPill.addEventListener('click', (e) => {
+          e.stopPropagation();
+          hideGimmickTip(false);
+        });
+      }
+
       function hideAllOverlays() {
+        hideGimmickTip(true);
         stageClearOverlay.classList.add('hidden');
         gameOverOverlay.classList.add('hidden');
         hubOverlay.classList.add('hidden');
@@ -4299,6 +4452,7 @@
         hideAllOverlays();
         tray = generateSmartTray(3);
         updateUI(false);
+        maybeShowFirstGimmickTip();
         sound.uiClick();
       }
 
@@ -4470,6 +4624,7 @@
       }
 
       function openHub(tab = 'map') {
+        hideGimmickTip(true);
         if (langMenu) langMenu.classList.add('hidden');
         sound.uiClick();
         hubTab = tab;
