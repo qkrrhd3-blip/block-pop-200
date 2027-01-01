@@ -170,10 +170,11 @@
 
     .brand-title {
       margin: 0;
-      font-size: 15.5px;
+      font-size: 21.5px;
       font-weight: 900;
-      letter-spacing: 0.01em;
-      line-height: 1.08;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      white-space: nowrap;
       background: linear-gradient(180deg, #fffdf4 0%, #fde68a 70%, #f59e0b 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -181,16 +182,6 @@
       filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.45));
     }
 
-    .brand-sub {
-      margin: 1px 0 0;
-      font-size: 10.5px;
-      font-weight: 600;
-      color: #93c5fd;
-      opacity: 0.9;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
 
     .top-actions {
       display: flex;
@@ -201,7 +192,7 @@
     @media (max-width: 390px) {
       .top-actions .jewel-btn { min-width: 30px; height: 32px; border-radius: 10px; }
       #hubBtn { padding: 0 6px !important; font-size: 11px; }
-      .brand-title { font-size: 15px !important; }
+      .brand-title { font-size: 19px !important; }
       .ver-pill { display: none; }
     }
 
@@ -1324,11 +1315,10 @@
     <div class="top-bar">
       <div class="brand-wrap">
         <img class="logo-badge" src="assets/icon_192.png" alt="블록팝" style="padding:0;object-fit:cover;border:1.5px solid rgba(254,240,138,0.55);" />
-        <div style="min-width: 0;">
-          <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
+        <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
+          <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.23</button>
-          <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.24</button>
         </div>
       </div>
 
@@ -1375,10 +1365,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.23) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.24) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.23 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.24 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1688,7 +1678,6 @@
       const I18N = {
         en: {
           appName: 'Block Pop',
-          appSub: '{tier} · Random Card · {collected}/{target}',
           hubTitle: 'Levels & Cards',
           hubSub: 'Cleared {cleared}/{total} · Collected {collected}/{target}',
           tabMap: 'Levels (1–{total})',
@@ -1786,7 +1775,6 @@
         },
         ko: {
           appName: '블록팝',
-          appSub: '{tier} · 랜덤 카드 · {collected}/{target}',
           hubTitle: '레벨 & 도감',
           hubSub: '클리어 {cleared}/{total} · 수집 {collected}/{target}',
           tabMap: '레벨 맵 (1–{total})',
@@ -1884,7 +1872,6 @@
         },
         ja: {
           appName: 'ブロックポップ',
-          appSub: '{tier} · ランダムカード · {collected}/{target}',
           hubTitle: 'レベル & 図鑑',
           hubSub: 'クリア {cleared}/{total} · 収集 {collected}/{target}',
           tabMap: 'レベル (1–{total})',
@@ -1958,7 +1945,6 @@
         },
         zh: {
           appName: '方块消消',
-          appSub: '{tier} · 随机卡片 · {collected}/{target}',
           hubTitle: '关卡与图鉴',
           hubSub: '已通关 {cleared}/{total} · 收集 {collected}/{target}',
           tabMap: '关卡 (1–{total})',
@@ -2004,7 +1990,6 @@
         },
         'zh-TW': {
           appName: '方塊消消',
-          appSub: '{tier} · 隨機卡片 · {collected}/{target}',
           hubTitle: '關卡與圖鑑',
           hubSub: '已通關 {cleared}/{total} · 收集 {collected}/{target}',
           tabMap: '關卡 (1–{total})',
@@ -2033,7 +2018,6 @@
         },
         es: {
           appName: 'Block Pop',
-          appSub: '{tier} · Carta al azar · {collected}/{target}',
           hubTitle: 'Niveles y Cartas', hubSub: 'Superados {cleared}/{total} · Cartas {collected}/{target}',
           tabMap: 'Niveles (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
           unlockAll: 'Abrir todo', unlockAllOn: 'Abierto ✓', close: 'Cerrar',
@@ -2048,7 +2032,6 @@
         },
         pt: {
           appName: 'Block Pop',
-          appSub: '{tier} · Carta aleatória · {collected}/{target}',
           hubTitle: 'Níveis e Cartas', hubSub: 'Vencidos {cleared}/{total} · Cartas {collected}/{target}',
           tabMap: 'Níveis (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
           unlockAll: 'Liberar tudo', unlockAllOn: 'Liberado ✓', close: 'Fechar',
@@ -2063,7 +2046,6 @@
         },
         fr: {
           appName: 'Block Pop',
-          appSub: '{tier} · Carte aléatoire · {collected}/{target}',
           hubTitle: 'Niveaux & Cartes', hubSub: 'Réussis {cleared}/{total} · Cartes {collected}/{target}',
           tabMap: 'Niveaux (1–{total})', tabGallery: 'Cartes ({collected}/{target})',
           unlockAll: 'Tout ouvrir', unlockAllOn: 'Ouvert ✓', close: 'Fermer',
@@ -2078,7 +2060,6 @@
         },
         de: {
           appName: 'Block Pop',
-          appSub: '{tier} · Zufallskarte · {collected}/{target}',
           hubTitle: 'Level & Karten', hubSub: 'Geschafft {cleared}/{total} · Karten {collected}/{target}',
           tabMap: 'Level (1–{total})', tabGallery: 'Karten ({collected}/{target})',
           unlockAll: 'Alle öffnen', unlockAllOn: 'Offen ✓', close: 'Schließen',
@@ -2093,7 +2074,6 @@
         },
         vi: {
           appName: 'Block Pop',
-          appSub: '{tier} · Thẻ ngẫu nhiên · {collected}/{target}',
           hubTitle: 'Cấp & Thẻ', hubSub: 'Đã qua {cleared}/{total} · Thẻ {collected}/{target}',
           tabMap: 'Cấp (1–{total})', tabGallery: 'Thẻ ({collected}/{target})',
           unlockAll: 'Mở hết', unlockAllOn: 'Đã mở ✓', close: 'Đóng',
@@ -2108,7 +2088,6 @@
         },
         id: {
           appName: 'Block Pop',
-          appSub: '{tier} · Kartu Acak · {collected}/{target}',
           hubTitle: 'Level & Kartu', hubSub: 'Selesai {cleared}/{total} · Kartu {collected}/{target}',
           tabMap: 'Level (1–{total})', tabGallery: 'Kartu ({collected}/{target})',
           unlockAll: 'Buka Semua', unlockAllOn: 'Terbuka ✓', close: 'Tutup',
@@ -2123,7 +2102,6 @@
         },
         th: {
           appName: 'Block Pop',
-          appSub: '{tier} · การ์ดสุ่ม · {collected}/{target}',
           hubTitle: 'ด่าน & การ์ด', hubSub: 'ผ่านแล้ว {cleared}/{total} · การ์ด {collected}/{target}',
           tabMap: 'ด่าน (1–{total})', tabGallery: 'การ์ด ({collected}/{target})',
           unlockAll: 'เปิดทั้งหมด', unlockAllOn: 'เปิดแล้ว ✓', close: 'ปิด',
@@ -3240,7 +3218,6 @@
 
       const bgm = new BgmEngine(sound);
 
-      const subtitleEl = document.getElementById('subtitleEl');
       const diagToggleBtn = document.getElementById('diagToggleBtn');
       const diagBar = document.getElementById('diagBar');
       const diagStatusEl = document.getElementById('diagStatusEl');
@@ -3258,7 +3235,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.23 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.24 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3993,7 +3970,6 @@
         levelHud.classList.remove('hidden');
         const tierLabel = t(`tier${levelCfg.tier}`);
         levelCfg.tierName = tierLabel;
-        subtitleEl.textContent = t('appSub', { tier: tierLabel, collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
         totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
         updateCrownBadge();
         if (streakPillEl) {
