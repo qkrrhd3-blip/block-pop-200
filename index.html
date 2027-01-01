@@ -190,8 +190,14 @@
     .top-actions {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
+    }
+    @media (max-width: 390px) {
+      .top-actions .jewel-btn { min-width: 30px; height: 32px; border-radius: 10px; }
+      #hubBtn { padding: 0 6px !important; font-size: 11px; }
+      .brand-title { font-size: 15px !important; }
+      .ver-pill { display: none; }
     }
 
     .jewel-btn {
@@ -1263,7 +1269,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.19</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.20</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1283,6 +1289,19 @@
           </button>
           <div id="langMenu" class="lang-menu hidden" role="menu"></div>
         </div>
+        <button id="bgmBtn" class="jewel-btn" type="button" title="배경음악 켜기/끄기" aria-label="배경음악 토글" style="padding:0;">
+          <svg id="bgmOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13"></path>
+            <circle cx="6" cy="18" r="3"></circle>
+            <circle cx="18" cy="16" r="3"></circle>
+          </svg>
+          <svg id="bgmOffIcon" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 18V5l12-2v13" opacity="0.45"></path>
+            <circle cx="6" cy="18" r="3" opacity="0.45"></circle>
+            <circle cx="18" cy="16" r="3" opacity="0.45"></circle>
+            <line x1="3" y1="3" x2="21" y2="21"></line>
+          </svg>
+        </button>
         <button id="soundBtn" class="jewel-btn" type="button" title="효과음 켜기/끄기" aria-label="효과음 토글" style="padding:0;">
           <svg id="soundOnIcon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
@@ -1298,10 +1317,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.19 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.20 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.19 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.20 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1508,6 +1527,7 @@
       const KEY_SAVE = 'block_pop_200_save_v1';
       const KEY_CLASSIC_BEST = 'block_pop_200_classic_v1';
       const KEY_SOUND = 'block_pop_sound_v1';
+      const KEY_BGM = 'block_pop_bgm_v1';
       const KEY_LANG = 'block_pop_lang_v1';
       const COLLECTION_TARGET = 50;
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
@@ -2327,6 +2347,24 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      const I18N_BGM = {
+        en: { bgmToggle: 'Music On/Off' },
+        ko: { bgmToggle: '배경음악 켜기/끄기' },
+        ja: { bgmToggle: 'BGM オン/オフ' },
+        zh: { bgmToggle: '背景音乐 开/关' },
+        'zh-TW': { bgmToggle: '背景音樂 開/關' },
+        es: { bgmToggle: 'Música Sí/No' },
+        pt: { bgmToggle: 'Música Lig/Desl' },
+        fr: { bgmToggle: 'Musique Oui/Non' },
+        de: { bgmToggle: 'Musik An/Aus' },
+        vi: { bgmToggle: 'Nhạc nền Bật/Tắt' },
+        id: { bgmToggle: 'Musik Nyala/Mati' },
+        th: { bgmToggle: 'เปิด/ปิดเพลงพื้นหลัง' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_BGM)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 46장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo'],
@@ -2724,8 +2762,7 @@
           this.enabled = true;
           try { if (localStorage.getItem(KEY_SOUND) === '0') this.enabled = false; } catch {}
         }
-        ensureCtx() {
-          if (!this.enabled) return null;
+        getRawCtx() {
           try {
             if (!this.ctx) {
               const AC = window.AudioContext || window.webkitAudioContext;
@@ -2735,6 +2772,10 @@
             if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
             return this.ctx;
           } catch { return null; }
+        }
+        ensureCtx() {
+          if (!this.enabled) return null;
+          return this.getRawCtx();
         }
         toggle() {
           this.enabled = !this.enabled;
@@ -2815,6 +2856,271 @@
       const canvasStage = document.getElementById('canvasStage');
       const sound = new SoundEngine();
 
+      // ============================================================
+      // 배경음악 엔진 (Web Audio 4종 테마 무한 루프 · 용량 0KB)
+      // - 일반 홀수: calm (오르골) / 일반 짝수: cozy (로파이 피아노)
+      // - HARD(5배수): hard (경쾌한 펄스) / BOSS(10배수): boss (집중 아르페지오)
+      // - 추후 실제 음원 파일(MP3/OGG) 교체 시 BGM_THEME_URLS만 채우면 확장 가능
+      // ============================================================
+      const BGM_THEMES = {
+        calm: {
+          bpm: 80,
+          filterHz: 2300,
+          vol: 0.14,
+          wave: 'triangle',
+          chords: [
+            [261.63, 329.63, 392.00, 493.88], // Cmaj7
+            [220.00, 261.63, 329.63, 392.00], // Am7
+            [174.61, 220.00, 261.63, 329.63], // Fmaj7
+            [196.00, 246.94, 293.66, 329.63], // G6
+          ],
+          bass: [130.81, 110.00, 87.31, 98.00],
+          melody: [
+            [523.25, 0, 659.25, 587.33, 493.88, 0, 392.00, 0],
+            [523.25, 0, 440.00, 523.25, 659.25, 0, 587.33, 0],
+            [440.00, 0, 523.25, 659.25, 587.33, 0, 523.25, 0],
+            [493.88, 0, 587.33, 0, 659.25, 587.33, 493.88, 0],
+          ],
+        },
+        cozy: {
+          bpm: 74,
+          filterHz: 1950,
+          vol: 0.14,
+          wave: 'sine',
+          chords: [
+            [293.66, 369.99, 440.00, 554.37], // Dmaj7
+            [246.94, 293.66, 369.99, 440.00], // Bm7
+            [196.00, 246.94, 293.66, 369.99], // Gmaj7
+            [220.00, 277.18, 329.63, 369.99], // A6
+          ],
+          bass: [146.83, 123.47, 98.00, 110.00],
+          melody: [
+            [587.33, 0, 739.99, 0, 659.25, 554.37, 440.00, 0],
+            [587.33, 659.25, 587.33, 0, 493.88, 0, 440.00, 0],
+            [587.33, 0, 493.88, 587.33, 739.99, 0, 659.25, 0],
+            [554.37, 0, 659.25, 554.37, 440.00, 0, 0, 0],
+          ],
+        },
+        hard: {
+          bpm: 98,
+          filterHz: 2600,
+          vol: 0.125,
+          wave: 'triangle',
+          chords: [
+            [185.00, 220.00, 277.18, 329.63], // F#m7
+            [146.83, 185.00, 220.00, 277.18], // Dmaj7
+            [164.81, 207.65, 246.94, 329.63], // E
+            [138.59, 164.81, 207.65, 246.94], // C#m7
+          ],
+          bass: [92.50, 73.42, 82.41, 69.30],
+          melody: [
+            [554.37, 0, 659.25, 554.37, 440.00, 554.37, 659.25, 0],
+            [587.33, 0, 554.37, 440.00, 369.99, 440.00, 554.37, 0],
+            [659.25, 0, 587.33, 493.88, 415.30, 493.88, 659.25, 0],
+            [554.37, 493.88, 440.00, 0, 493.88, 0, 554.37, 0],
+          ],
+        },
+        boss: {
+          bpm: 108,
+          filterHz: 2450,
+          vol: 0.125,
+          wave: 'triangle',
+          chords: [
+            [146.83, 174.61, 220.00, 261.63], // Dm7
+            [116.54, 146.83, 174.61, 220.00], // Bbmaj7
+            [196.00, 233.08, 293.66, 349.23], // Gm7
+            [164.81, 220.00, 277.18, 329.63], // A7
+          ],
+          bass: [73.42, 58.27, 98.00, 110.00],
+          melody: [
+            [587.33, 440.00, 523.25, 0, 587.33, 698.46, 659.25, 0],
+            [587.33, 466.16, 523.25, 0, 440.00, 523.25, 587.33, 0],
+            [587.33, 523.25, 466.16, 0, 392.00, 466.16, 587.33, 0],
+            [554.37, 0, 659.25, 554.37, 440.00, 392.00, 329.63, 0],
+          ],
+        },
+      };
+
+      class BgmEngine {
+        constructor(soundEngine) {
+          this.sound = soundEngine;
+          this.enabled = true;
+          this.unlocked = false;
+          this.themeName = 'calm';
+          this.paused = false;
+          this.levelActive = true;
+          this.stepIdx = 0;
+          this.timer = null;
+          this.master = null;
+          this.filter = null;
+          this.ctxBound = null;
+          try { if (localStorage.getItem(KEY_BGM) === '0') this.enabled = false; } catch {}
+        }
+        pickTheme(cfg) {
+          if (!cfg) return 'calm';
+          if (cfg.isSuper) return 'boss';
+          if (cfg.isHard) return 'hard';
+          return (cfg.level % 2 === 0) ? 'cozy' : 'calm';
+        }
+        ensureBus() {
+          const ctx = this.sound.getRawCtx();
+          if (!ctx) return null;
+          if (this.ctxBound !== ctx || !this.master) {
+            this.ctxBound = ctx;
+            this.filter = ctx.createBiquadFilter();
+            this.filter.type = 'lowpass';
+            this.filter.frequency.value = BGM_THEMES[this.themeName].filterHz;
+            this.filter.Q.value = 0.7;
+            this.master = ctx.createGain();
+            this.master.gain.value = 0.0001;
+            this.master.connect(this.filter);
+            this.filter.connect(ctx.destination);
+          }
+          return ctx;
+        }
+        shouldPlay() {
+          return this.enabled && this.unlocked && this.levelActive && !this.paused && !document.hidden;
+        }
+        syncPlayback() {
+          if (this.shouldPlay()) {
+            this.startLoop();
+          } else {
+            this.stopLoop(false);
+          }
+        }
+        unlock() {
+          if (this.unlocked) return;
+          this.unlocked = true;
+          if (this.enabled) this.ensureBus();
+          this.syncPlayback();
+        }
+        setThemeForLevel(cfg) {
+          const next = this.pickTheme(cfg);
+          const changed = next !== this.themeName;
+          this.themeName = next;
+          this.levelActive = true;
+          if (changed) {
+            this.stepIdx = 0;
+            if (this.timer) this.stopLoop(true);
+            if (this.filter && this.ctxBound) {
+              try {
+                this.filter.frequency.setTargetAtTime(BGM_THEMES[next].filterHz, this.ctxBound.currentTime, 0.15);
+              } catch {}
+            }
+          }
+          this.syncPlayback();
+        }
+        setLevelActive(active) {
+          this.levelActive = !!active;
+          this.syncPlayback();
+        }
+        setPaused(paused) {
+          this.paused = !!paused;
+          this.syncPlayback();
+        }
+        toggle() {
+          this.enabled = !this.enabled;
+          try { localStorage.setItem(KEY_BGM, this.enabled ? '1' : '0'); } catch {}
+          if (this.enabled) this.unlocked = true;
+          this.syncPlayback();
+          return this.enabled;
+        }
+        playStep() {
+          if (!this.shouldPlay()) { this.stopLoop(false); return; }
+          const ctx = this.ensureBus();
+          if (!ctx || ctx.state !== 'running') return;
+          const th = BGM_THEMES[this.themeName] || BGM_THEMES.calm;
+          const stepDur = 60 / th.bpm / 2; // 8th-note grid
+          const bar = Math.floor(this.stepIdx / 8) % th.chords.length;
+          const beat = this.stepIdx % 8;
+          const now = ctx.currentTime + 0.02;
+
+          try {
+            // 부드러운 코드 패드 (각 마디 시작)
+            if (beat === 0) {
+              const chord = th.chords[bar];
+              const padDur = stepDur * 8.2;
+              chord.forEach((freq) => {
+                const osc = ctx.createOscillator();
+                const g = ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now);
+                g.gain.setValueAtTime(0.0001, now);
+                g.gain.linearRampToValueAtTime(0.11, now + 0.25);
+                g.gain.exponentialRampToValueAtTime(0.0001, now + padDur);
+                osc.connect(g);
+                g.connect(this.master);
+                osc.start(now);
+                osc.stop(now + padDur + 0.05);
+              });
+            }
+
+            // 따뜻한 저음 베이스 (마디 0·4박)
+            if (beat === 0 || (beat === 4 && (this.themeName === 'hard' || this.themeName === 'boss'))) {
+              const bf = th.bass[bar];
+              const bDur = stepDur * (beat === 0 ? 3.8 : 3.4);
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = 'sine';
+              osc.frequency.setValueAtTime(bf, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.24, now + 0.05);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + bDur);
+              osc.connect(g);
+              g.connect(this.master);
+              osc.start(now);
+              osc.stop(now + bDur + 0.04);
+            }
+
+            // 멜로디 오르골 / 벨 노트
+            const mf = th.melody[bar][beat];
+            if (mf > 0) {
+              const mDur = stepDur * (this.themeName === 'boss' || this.themeName === 'hard' ? 1.55 : 2.3);
+              const osc = ctx.createOscillator();
+              const g = ctx.createGain();
+              osc.type = th.wave;
+              osc.frequency.setValueAtTime(mf, now);
+              g.gain.setValueAtTime(0.0001, now);
+              g.gain.linearRampToValueAtTime(0.28, now + 0.018);
+              g.gain.exponentialRampToValueAtTime(0.0001, now + mDur);
+              osc.connect(g);
+              g.connect(this.master);
+              osc.start(now);
+              osc.stop(now + mDur + 0.04);
+            }
+          } catch {}
+
+          this.stepIdx = (this.stepIdx + 1) % (th.chords.length * 8);
+        }
+        startLoop() {
+          const ctx = this.ensureBus();
+          if (!ctx) return;
+          const th = BGM_THEMES[this.themeName] || BGM_THEMES.calm;
+          try {
+            this.master.gain.cancelScheduledValues(ctx.currentTime);
+            this.master.gain.setTargetAtTime(th.vol, ctx.currentTime, 0.22);
+          } catch {}
+          if (this.timer) return;
+          const intervalMs = Math.max(180, Math.round((60 / th.bpm / 2) * 1000));
+          this.playStep();
+          this.timer = setInterval(() => this.playStep(), intervalMs);
+        }
+        stopLoop(fast = false) {
+          if (this.timer) {
+            clearInterval(this.timer);
+            this.timer = null;
+          }
+          if (this.master && this.ctxBound) {
+            try {
+              this.master.gain.cancelScheduledValues(this.ctxBound.currentTime);
+              this.master.gain.setTargetAtTime(0.0001, this.ctxBound.currentTime, fast ? 0.04 : 0.16);
+            } catch {}
+          }
+        }
+      }
+
+      const bgm = new BgmEngine(sound);
+
       const subtitleEl = document.getElementById('subtitleEl');
       const diagToggleBtn = document.getElementById('diagToggleBtn');
       const diagBar = document.getElementById('diagBar');
@@ -2833,7 +3139,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.19 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.20 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2855,6 +3161,9 @@
       });
       const hubBtn = document.getElementById('hubBtn');
       const totalStarsBadge = document.getElementById('totalStarsBadge');
+      const bgmBtn = document.getElementById('bgmBtn');
+      const bgmOnIcon = document.getElementById('bgmOnIcon');
+      const bgmOffIcon = document.getElementById('bgmOffIcon');
       const soundBtn = document.getElementById('soundBtn');
       const soundOnIcon = document.getElementById('soundOnIcon');
       const soundOffIcon = document.getElementById('soundOffIcon');
@@ -3123,6 +3432,8 @@
         diagRefillBtn.textContent = t('diagRefill');
         diagCloseBtn.textContent = t('diagClose');
         hubBtn.title = t('hubBtnTip');
+        bgmBtn.title = t('bgmToggle');
+        bgmBtn.setAttribute('aria-label', t('bgmToggle'));
         soundBtn.title = t('soundToggle');
         soundBtn.setAttribute('aria-label', t('soundToggle'));
         levelChipBtn.title = t('levelMapTip');
@@ -3624,6 +3935,7 @@
       function showRewardedAd(title, sub, onReward, onCancel) {
         if (adActive) return;
         adActive = true;
+        bgm.setPaused(true);
         adTitleEl.textContent = title;
         adSubEl.textContent = sub;
         const totalMs = 3000;
@@ -3639,6 +3951,7 @@
           if (adTimerHandle) { clearInterval(adTimerHandle); adTimerHandle = null; }
           adActive = false;
           adOverlay.classList.add('hidden');
+          bgm.setPaused(false);
           updateUI(false);
         };
 
@@ -3668,6 +3981,7 @@
       function showInterstitialAd(lvCleared, onDone) {
         if (adActive) { onDone(); return; }
         adActive = true;
+        bgm.setPaused(true);
         adBadgePill.textContent = t('interstitialBadge');
         adTitleEl.textContent = t('interstitialTitle');
         adSubEl.textContent = t('interstitialSub', { lv: lvCleared });
@@ -3689,6 +4003,7 @@
           adBadgePill.textContent = t('adBadge');
           adCancelBtn.textContent = t('adCancel');
           adOverlay.classList.add('hidden');
+          bgm.setPaused(false);
           try { onDone(); } catch (err) { diagLog(`Interstitial err: ${err.message}`, true); }
         };
 
@@ -3721,6 +4036,11 @@
       function updateSoundButton() {
         soundOnIcon.classList.toggle('hidden', !sound.enabled);
         soundOffIcon.classList.toggle('hidden', sound.enabled);
+      }
+      function updateBgmButton() {
+        if (!bgmBtn) return;
+        bgmOnIcon.classList.toggle('hidden', !bgm.enabled);
+        bgmOffIcon.classList.toggle('hidden', bgm.enabled);
       }
 
       function useUndo() {
@@ -3964,6 +4284,7 @@
       // ============================================================
       function handleLevelComplete() {
         stageCompleted = true;
+        bgm.setLevelActive(false);
         // 배치 횟수 완화 기준 + 콤보·점수 보너스 반영 (최대 10개 차감)
         const comboBonus = Math.min(6, Math.max(0, maxCombo - 1) * 2);
         const sTarget = levelCfg.starScoreTarget || Math.max(400, levelCfg.totalSealLayers * 28);
@@ -4080,6 +4401,7 @@
       }
 
       function triggerGameFail(reason = 'blocks') {
+        bgm.setLevelActive(false);
         if (gameOver || stageCompleted) return;
         gameOver = true;
         gameFailReason = reason;
@@ -4127,6 +4449,7 @@
         const sub = gameFailReason === 'moves' ? t('adContMovesSub') : t('adContBlkSub');
         showRewardedAd(title, sub, () => {
           gameOver = false;
+          bgm.setLevelActive(true);
           if (gameFailReason === 'moves' && movesLeft !== null) {
             movesLeft += 5;
             spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.45, t('adContMovesDone'), '#FDE047', 18);
@@ -4453,6 +4776,7 @@
         tray = generateSmartTray(3);
         updateUI(false);
         maybeShowFirstGimmickTip();
+        bgm.setThemeForLevel(levelCfg);
         sound.uiClick();
       }
 
@@ -5441,7 +5765,17 @@
       }
 
       // UI 이벤트
+      bgmBtn.addEventListener('click', () => {
+        bgm.toggle();
+        updateBgmButton();
+        if (bgm.enabled) sound.uiClick();
+      });
       soundBtn.addEventListener('click', () => { sound.toggle(); updateSoundButton(); });
+      document.addEventListener('visibilitychange', () => bgm.syncPlayback());
+      const unlockBgmOnce = () => { bgm.unlock(); };
+      window.addEventListener('pointerdown', unlockBgmOnce, { once: true, passive: true });
+      window.addEventListener('touchstart', unlockBgmOnce, { once: true, passive: true });
+      window.addEventListener('keydown', unlockBgmOnce, { once: true, passive: true });
       playAgainBtn.addEventListener('click', () => loadLevel(currentLevel));
       hubBtn.addEventListener('click', () => openHub('map'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
@@ -5555,6 +5889,7 @@
       applyStaticTranslations();
       computeLayout();
       updateSoundButton();
+      updateBgmButton();
       loadLevel(currentLevel);
       requestAnimationFrame(render);
     })();
