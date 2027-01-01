@@ -4,6 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>블록팝</title>
+  <meta name="theme-color" content="#122138" />
+  <meta name="description" content="1,000레벨 8x8 블록 퍼즐 & 50장 수채화 엽서 카드 수집 게임" />
+  <link rel="icon" type="image/png" href="assets/icon_192.png" />
+  <link rel="apple-touch-icon" href="assets/icon_192.png" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg-top: #1f375a;
@@ -1318,11 +1323,11 @@
     <!-- 상단 바 -->
     <div class="top-bar">
       <div class="brand-wrap">
-        <div class="logo-badge">B</div>
+        <img class="logo-badge" src="assets/icon_192.png" alt="블록팝" style="padding:0;object-fit:cover;border:1.5px solid rgba(254,240,138,0.55);" />
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.22</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.23</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1370,10 +1375,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.22 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.23) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.22 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.23 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1486,7 +1491,7 @@
               <p id="hubSubEl" class="modal-sub" style="text-align:left;">총 1,000레벨 · 랜덤 카드</p>
             </div>
             <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-              <button id="unlockAllBtn" class="mini-toggle" type="button" title="개발/QA용 전체 레벨 열기">전체 열기</button>
+              <button id="unlockAllBtn" class="mini-toggle hidden" type="button" title="개발/QA용 전체 레벨 열기">전체 열기</button>
               <button id="closeHubBtn" class="jewel-btn" type="button" aria-label="닫기" style="height:30px;min-width:30px;padding:0;">✕</button>
             </div>
           </div>
@@ -1495,6 +1500,9 @@
             <button id="hubTabGallery" class="hub-tab" type="button">엽서 도감 (0/50)</button>
           </div>
           <div id="hubScroll" class="hub-scroll"></div>
+          <div style="display:flex;justify-content:center;padding-top:6px;border-top:1px solid rgba(148,163,184,0.14);flex-shrink:0;">
+            <a id="privacyLinkEl" href="privacy.html" target="_blank" rel="noopener noreferrer" style="font-size:10.5px;color:#93c5fd;text-decoration:none;font-weight:700;padding:2px 8px;">개인정보 처리방침</a>
+          </div>
         </div>
       </div>
 
@@ -1590,6 +1598,17 @@
       const COLLECTION_TARGET = 50;
       // 스토어 출시 후 Google Play 링크로 이 한 줄만 교체하면 공유 링크에 자동 반영됩니다.
       const APP_DOWNLOAD_URL = 'https://qkrrhd3-blip.github.io/block-pop-200/';
+      // ?debug=1 쿼리로 접속했을 때만 개발/QA 도구(진단 로그, 전체 열기) 표시
+      const DEBUG_MODE = (() => {
+        try { return new URLSearchParams(window.location.search).get('debug') === '1'; } catch { return false; }
+      })();
+      // 실제 AdMob 연동 시 useTestMode를 false로 바꾸고 발급받은 ID를 입력하세요.
+      const ADS_CONFIG = {
+        useTestMode: true,
+        androidAppId: 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY',
+        rewardedUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/RRRRRRRRRR',
+        interstitialUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+      };
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
 
       // 고퀄리티 AI 일러스트 50/50장 완성 (assets/card_01.webp ~ card_50.webp)
@@ -2447,6 +2466,24 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      const I18N_PRIVACY = {
+        en: { privacyLink: 'Privacy Policy' },
+        ko: { privacyLink: '개인정보 처리방침' },
+        ja: { privacyLink: 'プライバシーポリシー' },
+        zh: { privacyLink: '隐私政策' },
+        'zh-TW': { privacyLink: '隱私權政策' },
+        es: { privacyLink: 'Política de privacidad' },
+        pt: { privacyLink: 'Política de Privacidade' },
+        fr: { privacyLink: 'Confidentialité' },
+        de: { privacyLink: 'Datenschutz' },
+        vi: { privacyLink: 'Chính sách bảo mật' },
+        id: { privacyLink: 'Kebijakan Privasi' },
+        th: { privacyLink: 'นโยบายความเป็นส่วนตัว' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_PRIVACY)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 50장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo', 'Panadería ardilla', 'Góndola Venecia', 'Avenida ginkgo', 'Carrusel estrellado'],
@@ -3221,7 +3258,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.22 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.23 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3230,7 +3267,7 @@
           diagErrCount++;
           diagToggleBtn.classList.add('err');
           diagBar.classList.add('err');
-          diagBar.classList.remove('hidden');
+          if (DEBUG_MODE) diagBar.classList.remove('hidden');
         }
         diagEventEl.textContent = (isErr ? 'ERR: ' : 'EV: ') + diagLastEv;
         diagRefreshStatus();
@@ -3326,6 +3363,7 @@
       const failLinesLabel = document.getElementById('failLinesLabel');
       const failPiecesLabel = document.getElementById('failPiecesLabel');
       const unlockAllBtn = document.getElementById('unlockAllBtn');
+      const privacyLinkEl = document.getElementById('privacyLinkEl');
       const closeHubBtn = document.getElementById('closeHubBtn');
       const hubTabMap = document.getElementById('hubTabMap');
       const hubTabGallery = document.getElementById('hubTabGallery');
@@ -3550,6 +3588,7 @@
         adBadgePill.textContent = t('adBadge');
         adCancelBtn.textContent = t('adCancel');
         hubTitleEl.textContent = t('hubTitle');
+        if (privacyLinkEl) privacyLinkEl.textContent = t('privacyLink');
         closeHubBtn.setAttribute('aria-label', t('close'));
         hubTabMap.textContent = t('tabMap', { total: TOTAL_LEVELS });
         hubTabGallery.textContent = t('tabGallery', { collected: saveData.collectedCards.length, target: COLLECTION_TARGET });
@@ -4908,7 +4947,7 @@
       // 11. 레벨 맵 & 엽서 도감 허브 모달
       // ============================================================
       function isArtCardUnlocked(artIdx) {
-        if (saveData.unlockAll) return true;
+        if (DEBUG_MODE && saveData.unlockAll) return true;
         const art = CHAPTER_ART[artIdx];
         if (!art) return false;
         return saveData.collectedCards.includes(art.id);
@@ -4965,7 +5004,7 @@
           for (let l = startLvl; l <= endLvl; l++) {
             const btn = document.createElement('button');
             btn.type = 'button';
-            const unlocked = saveData.unlockAll || l <= saveData.maxUnlocked;
+            const unlocked = (DEBUG_MODE && saveData.unlockAll) || l <= saveData.maxUnlocked;
             const isSuper = l % 10 === 0;
             const isBoss = l % 5 === 0 && !isSuper;
             const isHint = l % 10 === 3;
@@ -5060,7 +5099,7 @@
               cardPreviewTitle.textContent = `#${idx + 1} ${title}`;
               cardPreviewSub.textContent = curLang === 'ko' ? (art.subtitle || '') : '';
               const firstLv = findFirstLevelForCard(art.id);
-              previewTargetLv = (firstLv && (saveData.unlockAll || firstLv <= saveData.maxUnlocked)) ? firstLv : null;
+              previewTargetLv = (firstLv && ((DEBUG_MODE && saveData.unlockAll) || firstLv <= saveData.maxUnlocked)) ? firstLv : null;
               previewArtMeta = { art, idx, title };
               cardPreviewSaveBtn.textContent = t('saveImg');
               cardPreviewShareBtn.textContent = t('shareCard');
@@ -5904,6 +5943,16 @@
       window.addEventListener('pointerdown', unlockBgmOnce, { once: true, passive: true });
       window.addEventListener('touchstart', unlockBgmOnce, { once: true, passive: true });
       window.addEventListener('keydown', unlockBgmOnce, { once: true, passive: true });
+      window.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        if (!cardPreviewOverlay.classList.contains('hidden')) {
+          cardPreviewOverlay.classList.add('hidden');
+        } else if (!hubOverlay.classList.contains('hidden')) {
+          hubOverlay.classList.add('hidden');
+        } else if (langMenu && !langMenu.classList.contains('hidden')) {
+          langMenu.classList.add('hidden');
+        }
+      });
       playAgainBtn.addEventListener('click', () => loadLevel(currentLevel));
       hubBtn.addEventListener('click', () => openHub('map'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
@@ -6059,6 +6108,10 @@
         const nextLvl = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
         leaveStageClearWithAd(() => loadLevel(nextLvl));
       });
+      if (DEBUG_MODE) {
+        diagToggleBtn.classList.remove('hidden');
+        unlockAllBtn.classList.remove('hidden');
+      }
       diagToggleBtn.addEventListener('click', () => {
         diagBar.classList.toggle('hidden');
         diagRefreshStatus();

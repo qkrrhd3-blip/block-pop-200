@@ -1,0 +1,4 @@
+# Google AdMob app-ads.txt (출시 전 아래 pub-ID를 실제 본인 AdMob 게시자 ID로 교체하세요)
+# 중요: Google 크롤러는 도메인 루트(https://qkrrhd3-blip.github.io/app-ads.txt)를 확인합니다!
+# 별도 저장소 `qkrrhd3-blip.github.io`를 만들어 루트에 같은 내용을 올려 두시면 인증됩니다.
+google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
