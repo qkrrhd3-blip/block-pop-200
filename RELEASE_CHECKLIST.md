@@ -30,10 +30,13 @@
 
 1. **문의 이메일**
    - `privacy.html` 안의 `your-email@example.com` (한/영 2곳)을 실제 운영 이메일로 교체하세요.
-2. **AdMob 게시자 ID / 앱 ID / 광고 단위 ID** *(기존 AdSense와 동일한 계정 사용!)*
-   - `app-ads.txt`: `pub-0000000000000000` → 실제 게시자 ID로 교체.
-   - `index.html`의 `ADS_CONFIG`: 실제 Android App ID, Rewarded ID, Interstitial ID로 교체 후 `useTestMode: false`.
-   - **중요 (`app-ads.txt` 위치):** Google 크롤러는 서브폴더가 아닌 **도메인 루트**(`https://qkrrhd3-blip.github.io/app-ads.txt`)를 확인합니다. 별도 `qkrrhd3-blip.github.io` 저장소를 만들어 루트에 `app-ads.txt`를 올려 두세요.
+2. **✅ AdMob 게시자 ID / 앱 ID / 광고 단위 ID (`v3.28` 코드 반영 완료!)**
+   - 게시자 ID (`app-ads.txt`): `pub-1589121187855891`
+   - Android 앱 ID: `ca-app-pub-1589121187855891~3118394872`
+   - 전면 광고 단위 ID (`blockpop_interstitial`): `ca-app-pub-1589121187855891/5393350219`
+   - 보상형 광고 단위 ID (`blockpop_rewarded`): `ca-app-pub-1589121187855891/7987723967`
+   - **남은 작업:** 별도 저장소 `qkrrhd3-blip.github.io` 루트에 `app-ads.txt`를 올려 `https://qkrrhd3-blip.github.io/app-ads.txt`가 열리게 하세요.
+   - **주의 (정책 준수):** 테스트 중에는 본인 폰에서 **실제 광고를 직접 클릭하지 마세요** (AdMob 콘솔 `설정 → 테스트 기기`에 등록 권장).
 3. **최종 패키지명 (`appId`)**
    - `capacitor.config.json`의 `com.qkrrhd3.blockpop` 확인 *(첫 Play Console 업로드 후 영구 변경 불가)*.
 4. **공유 링크 (`APP_DOWNLOAD_URL`)**
@@ -108,16 +111,25 @@
 
 ```bash
 # 로컬 PC (Node.js 20+, Android Studio 설치 환경)
-npm init -y
-npm install @capacitor/core @capacitor/cli @capacitor/android @capacitor-community/admob
+npm install
+npm run prepare:www
 npx cap add android
-# www 폴더에 배포 파일만 복사(index.html, manifest.json, privacy.html, assets/card_01~50.webp, assets/icon_192.png)
-# capacitor.config.json 의 webDir 을 "www" 로 맞춰 동기화
 npx cap sync android
 npx cap open android
 ```
 
+- `android/app/src/main/AndroidManifest.xml`의 `<application>` 안에 아래 메타태그 추가:
+```xml
+<meta-data
+  android:name="com.google.android.gms.ads.APPLICATION_ID"
+  android:value="ca-app-pub-1589121187855891~3118394872" />
+```
 - Android Studio에서 **Release Keystore 생성(분실 절대 금지!) → Signed App Bundle (`.aab`)** 빌드
-- `AndroidManifest.xml`에 **AdMob App ID** 메타태그 추가 및 **UMP(유럽 광고 동의)** 호출 연결
+- **AdMob 정책 준수 확인 (`v3.28` `AdMobBridge` 내장):**
+  - 보상형 광고는 `onRewardedVideoAdReward` 이벤트 수신 시에만 보상 지급 (조기 닫기/오류 시 미지급)
+  - 전면 광고는 `LV 5`의 배수 클리어 후 전환 시에만 노출 (직전 판 보상형 시청 시 생략)
+  - 유럽/영국(EEA/UK) UMP 동의 팝업(`requestConsentInfo` / `showConsentForm`) 자동 호출
+  - 광고 로드 실패 시 게임 정지 없이 안내 메시지 후 복구 (게임 오버 창 자동 복구)
+  - 광고 재생 중 배경음악 자동 일시정지
 - Play Console **비공개 테스트**(신규 개인 계정은 **12명 이상 · 14일 연속**) 완료 후 **프로덕션 출시**!
 - *(선택)* 출시 후 **Google Play Games Services Saved Games** 및 **전면 광고 제거 1회 인앱결제** 확장 가능

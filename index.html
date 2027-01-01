@@ -1333,7 +1333,7 @@
         <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
           <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.27</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.28</button>
         </div>
       </div>
 
@@ -1380,10 +1380,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.27) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.28) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.27 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.28 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1607,12 +1607,12 @@
       const DEBUG_MODE = (() => {
         try { return new URLSearchParams(window.location.search).get('debug') === '1'; } catch { return false; }
       })();
-      // 실제 AdMob 연동 시 useTestMode를 false로 바꾸고 발급받은 ID를 입력하세요.
+      // Google AdMob 실제 ID (개발/테스트 중엔 AdMob 콘솔에서 본인 폰을 '테스트 기기'로 등록하세요!)
       const ADS_CONFIG = {
-        useTestMode: true,
-        androidAppId: 'ca-app-pub-XXXXXXXXXXXXXXXX~YYYYYYYYYY',
-        rewardedUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/RRRRRRRRRR',
-        interstitialUnitId: 'ca-app-pub-XXXXXXXXXXXXXXXX/IIIIIIIIII',
+        useTestMode: false, // true로 바꾸면 SDK 내부 테스트 모드 강제 (개발 확인용)
+        androidAppId: 'ca-app-pub-1589121187855891~3118394872',
+        interstitialUnitId: 'ca-app-pub-1589121187855891/5393350219',
+        rewardedUnitId: 'ca-app-pub-1589121187855891/7987723967',
       };
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
 
@@ -2495,6 +2495,24 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      const I18N_AD_FAIL = {
+        en: { adLoadFail: 'Ad unavailable. Please try again shortly.' },
+        ko: { adLoadFail: '광고를 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.' },
+        ja: { adLoadFail: '広告を読み込めません。少し待ってお試しください。' },
+        zh: { adLoadFail: '暂时无法加载广告，请稍后再试。' },
+        'zh-TW': { adLoadFail: '暫時無法載入廣告，請稍後再試。' },
+        es: { adLoadFail: 'Anuncio no disponible. Inténtalo más tarde.' },
+        pt: { adLoadFail: 'Anúncio indisponível. Tente em instantes.' },
+        fr: { adLoadFail: 'Pub indisponible. Réessayez plus tard.' },
+        de: { adLoadFail: 'Werbung nicht verfügbar. Bitte später erneut.' },
+        vi: { adLoadFail: 'Không tải được quảng cáo. Vui lòng thử lại.' },
+        id: { adLoadFail: 'Iklan belum tersedia. Coba lagi sebentar.' },
+        th: { adLoadFail: 'โหลดโฆษณาไม่ได้ กรุณาลองใหม่ภายหลัง' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_AD_FAIL)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 50장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo', 'Panadería ardilla', 'Góndola Venecia', 'Avenida ginkgo', 'Carrusel estrellado'],
@@ -3268,7 +3286,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.27 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.28 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -4082,10 +4100,220 @@
       }
 
       // 추후 AdMob 보상형 광고 SDK 연동 시 이 함수 내부만 교체하면 됩니다.
+      // ============================================================
+      // Google Mobile Ads SDK 브리지 (@capacitor-community/admob)
+      // - 네이티브 Android 앱(Capacitor): 실제 AdMob SDK + UMP(유럽 동의) + 사전 로드
+      // - 웹 브라우저(GitHub Pages): 테스트용 시뮬레이션 모달 자동 폴백
+      // - 정책 준수:
+      //   * 보상형 광고는 Rewarded 이벤트 수신 시에만 보상 지급 (취소/실패 시 미지급)
+      //   * 전면 광고는 LV 5배수 클리어 직후 전환 시에만 노출 (직전 판 보상형 시청 시 생략)
+      //   * 광고 실패 시 게임이 멈추지 않고 안전하게 복구
+      // ============================================================
+      const AdMobBridge = {
+        plugin: null,
+        initialized: false,
+        interstitialReady: false,
+        rewardedReady: false,
+        interstitialLoading: false,
+        rewardedLoading: false,
+
+        getPlugin() {
+          if (this.plugin) return this.plugin;
+          try {
+            const cap = window.Capacitor;
+            if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) {
+              const p = (cap.Plugins && cap.Plugins.AdMob) || null;
+              if (p) { this.plugin = p; return p; }
+            }
+          } catch {}
+          return null;
+        },
+
+        isAvailable() { return !!this.getPlugin(); },
+
+        async init() {
+          const p = this.getPlugin();
+          if (!p || this.initialized) return false;
+          try {
+            await p.initialize({
+              requestTrackingAuthorization: false,
+              initializeForTesting: !!ADS_CONFIG.useTestMode,
+            });
+            // 유럽/영국(EEA/UK) GDPR UMP 동의 절차
+            if (typeof p.requestConsentInfo === 'function') {
+              try {
+                const info = await p.requestConsentInfo();
+                if (info && info.isConsentFormAvailable && info.status === 'REQUIRED' && typeof p.showConsentForm === 'function') {
+                  await p.showConsentForm();
+                }
+              } catch (ce) {
+                diagLog(`UMP skip: ${ce && ce.message ? ce.message : ce}`);
+              }
+            }
+            this.initialized = true;
+            diagLog('AdMob native initialized');
+            this.preloadInterstitial();
+            this.preloadRewarded();
+            return true;
+          } catch (err) {
+            diagLog(`AdMob init err: ${err && err.message ? err.message : err}`, true);
+            return false;
+          }
+        },
+
+        async preloadInterstitial() {
+          const p = this.getPlugin();
+          if (!p || !this.initialized || this.interstitialReady || this.interstitialLoading) return;
+          this.interstitialLoading = true;
+          try {
+            await p.prepareInterstitial({
+              adId: ADS_CONFIG.interstitialUnitId,
+              isTesting: !!ADS_CONFIG.useTestMode,
+            });
+            this.interstitialReady = true;
+          } catch (err) {
+            this.interstitialReady = false;
+            diagLog(`Interstitial preload fail: ${err && err.message ? err.message : err}`);
+          } finally {
+            this.interstitialLoading = false;
+          }
+        },
+
+        async preloadRewarded() {
+          const p = this.getPlugin();
+          if (!p || !this.initialized || this.rewardedReady || this.rewardedLoading) return;
+          this.rewardedLoading = true;
+          try {
+            await p.prepareRewardVideoAd({
+              adId: ADS_CONFIG.rewardedUnitId,
+              isTesting: !!ADS_CONFIG.useTestMode,
+            });
+            this.rewardedReady = true;
+          } catch (err) {
+            this.rewardedReady = false;
+            diagLog(`Rewarded preload fail: ${err && err.message ? err.message : err}`);
+          } finally {
+            this.rewardedLoading = false;
+          }
+        },
+
+        async showRewarded(onReward, onCancel, onFail) {
+          const p = this.getPlugin();
+          if (!p) { onFail(); return; }
+          if (!this.initialized) { await this.init(); }
+          if (!this.rewardedReady) { await this.preloadRewarded(); }
+          if (!this.rewardedReady) { onFail(); return; }
+
+          let earned = false;
+          let settled = false;
+          const handles = [];
+          const cleanupListeners = () => {
+            for (const h of handles) {
+              try { if (h && typeof h.remove === 'function') h.remove(); } catch {}
+            }
+            handles.length = 0;
+          };
+          const done = (result) => {
+            if (settled) return;
+            settled = true;
+            this.rewardedReady = false;
+            cleanupListeners();
+            setTimeout(() => this.preloadRewarded(), 600);
+            if (result === 'reward') onReward();
+            else if (result === 'fail') onFail();
+            else onCancel();
+          };
+          try {
+            if (typeof p.addListener === 'function') {
+              handles.push(await p.addListener('onRewardedVideoAdReward', () => { earned = true; }));
+              handles.push(await p.addListener('onRewardedVideoAdDismissed', () => done(earned ? 'reward' : 'cancel')));
+              handles.push(await p.addListener('onRewardedVideoAdFailedToShow', () => done('fail')));
+            }
+            if (handles.length === 0) { done('fail'); return; }
+            await p.showRewardVideoAd();
+          } catch (err) {
+            diagLog(`Rewarded show err: ${err && err.message ? err.message : err}`, true);
+            done('fail');
+          }
+        },
+
+        async showInterstitial(onDone) {
+          const p = this.getPlugin();
+          if (!p || !this.initialized) { onDone(); return; }
+          if (!this.interstitialReady) {
+            this.preloadInterstitial();
+            onDone();
+            return;
+          }
+          let settled = false;
+          const handles = [];
+          const cleanupListeners = () => {
+            for (const h of handles) {
+              try { if (h && typeof h.remove === 'function') h.remove(); } catch {}
+            }
+            handles.length = 0;
+          };
+          const done = () => {
+            if (settled) return;
+            settled = true;
+            this.interstitialReady = false;
+            cleanupListeners();
+            setTimeout(() => this.preloadInterstitial(), 800);
+            onDone();
+          };
+          try {
+            if (typeof p.addListener === 'function') {
+              handles.push(await p.addListener('interstitialAdDismissed', done));
+              handles.push(await p.addListener('interstitialAdFailedToShow', done));
+            }
+            await p.showInterstitial();
+            if (handles.length === 0) done();
+          } catch (err) {
+            diagLog(`Interstitial show err: ${err && err.message ? err.message : err}`);
+            done();
+          }
+        },
+      };
+
+      function showAdUnavailableNotice() {
+        sound.invalid();
+        spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.44, t('adLoadFail'), '#FCA5A5', 14);
+      }
+
       function showRewardedAd(title, sub, onReward, onCancel) {
         if (adActive) return;
         adActive = true;
         bgm.setPaused(true);
+        if (AdMobBridge.isAvailable()) {
+          updateUI(false);
+          AdMobBridge.showRewarded(
+            () => {
+              adActive = false;
+              bgm.setPaused(false);
+              watchedRewardAdThisLevel = true;
+              updateUI(false);
+              try { onReward(); } catch (err) { diagLog(`AD reward err: ${err.message}`, true); }
+            },
+            () => {
+              adActive = false;
+              bgm.setPaused(false);
+              updateUI(false);
+              if (typeof onCancel === 'function') {
+                try { onCancel(); } catch (err) { diagLog(`AD cancel err: ${err.message}`, true); }
+              }
+            },
+            () => {
+              adActive = false;
+              bgm.setPaused(false);
+              updateUI(false);
+              showAdUnavailableNotice();
+              if (typeof onCancel === 'function') {
+                try { onCancel(); } catch (err) { diagLog(`AD fail err: ${err.message}`, true); }
+              }
+            }
+          );
+          return;
+        }
         adTitleEl.textContent = title;
         adSubEl.textContent = sub;
         const totalMs = 3000;
@@ -4132,6 +4360,17 @@
         if (adActive) { onDone(); return; }
         adActive = true;
         bgm.setPaused(true);
+        if (AdMobBridge.isAvailable()) {
+          stageClearOverlay.classList.add('hidden');
+          updateUI(false);
+          AdMobBridge.showInterstitial(() => {
+            adActive = false;
+            bgm.setPaused(false);
+            updateUI(false);
+            try { onDone(); } catch (err) { diagLog(`Interstitial err: ${err.message}`, true); }
+          });
+          return;
+        }
         adBadgePill.textContent = t('interstitialBadge');
         adTitleEl.textContent = t('interstitialTitle');
         adSubEl.textContent = t('interstitialSub', { lv: lvCleared });
@@ -6173,6 +6412,7 @@
       updateSoundButton();
       updateBgmButton();
       loadLevel(currentLevel);
+      if (AdMobBridge.isAvailable()) AdMobBridge.init();
       requestAnimationFrame(render);
     })();
   </script>

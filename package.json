@@ -1,0 +1,19 @@
+{
+  "name": "block-pop",
+  "version": "3.28.0",
+  "private": true,
+  "description": "블록팝 (Block Pop) — 1,000레벨 8x8 블록 퍼즐 & 50장 수채화 엽서 수집 게임",
+  "scripts": {
+    "prepare:www": "bash scripts/prepare-www.sh",
+    "sync:android": "npm run prepare:www && npx cap sync android",
+    "open:android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor-community/admob": "^6.2.0",
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}
