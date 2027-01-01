@@ -1202,7 +1202,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.17</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.18</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1237,10 +1237,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.17 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.18 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.17 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.18 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1352,7 +1352,7 @@
           </div>
           <div class="hub-tabs">
             <button id="hubTabMap" class="hub-tab active" type="button">레벨 맵 (1–1000)</button>
-            <button id="hubTabGallery" class="hub-tab" type="button">엽서 도감 (19)</button>
+            <button id="hubTabGallery" class="hub-tab" type="button">엽서 도감 (0/50)</button>
           </div>
           <div id="hubScroll" class="hub-scroll"></div>
         </div>
@@ -1445,8 +1445,8 @@
       const COLLECTION_TARGET = 50;
       const COLLECTION_REWARD_FILL_TO = { undo: 4, shuffle: 6, hammer: 6, hint: 6 };
 
-      // 고퀄리티 AI 일러스트 19장 (assets/card_01.webp ~ card_19.webp)
-      // 추후 card_20 ~ card_50 추가 시 랜덤 카드 풀 및 50장 완성 보상 목표가 자동 연동됩니다.
+      // 고퀄리티 AI 일러스트 46/50장 적용 (assets/card_01.webp ~ card_46.webp)
+      // 추후 card_47 ~ card_50 추가 시 랜덤 카드 풀에 자동 연동됩니다.
       const CHAPTER_ART = [
         { id: 'card_01', title: '밤하늘의 고양이',    subtitle: '초승달 아래 지붕 위', en: 'Moonlit Rooftop Cat', ja: '夜空のネコ', zh: '夜空猫咪', 'zh-TW': '夜空貓咪' },
         { id: 'card_02', title: '오로라 바다의 고래',  subtitle: '밤바다를 가르는 도약', en: 'Aurora Sea Whale', ja: 'オーロラのクジラ', zh: '极光鲸鱼', 'zh-TW': '極光鯨魚' },
@@ -1537,7 +1537,6 @@
           ddaTip: 'Helpful blocks after retries',
           movesLeft: 'Left {n}',
           sealsLeft: 'Left {n}',
-          linesCount: 'Lines {n}',
           undo: 'Undo', undoTip: 'Undo last move (1 step)', undoDone: 'Undone!', undoBlocked: 'Cannot undo right now', badgeUndo: 'UN', rewardLv57: 'Hard Milestone: Undo +1', interstitialBadge: '▶ Ad Break (Test Mode)', interstitialTitle: 'Loading Next Level...', interstitialSub: 'Short break after clearing LV {lv}', interstitialClose: 'Skip / Continue',
           shuffle: 'Shuffle',
           hammer: 'Hammer',
@@ -1550,7 +1549,6 @@
           footerHint: 'Hint ON: place or tap the glowing spot',
           footerSelected: 'Selected! Tap where to place on the board',
           footerIceTip: 'Light-blue ice tiles take 2 clears to open!',
-          footerDefault: 'Drag or tap blocks to open all seals',
           score: 'Score',
           pieces: 'Blocks',
           maxCombo: 'Best Combo',
@@ -1590,7 +1588,6 @@
           adContBlkTitle: 'Continue Bonus',
           adContBlkSub: 'Clear blocking tiles & get small pieces!',
           adContBlkDone: 'Continue!',
-          dailyRefill: 'Daily Login Refill! 3/3/3/2',
           hammerTap: 'Tap a glowing cell!',
           hammerTrayTitle: 'Tap a glowing cell on the board!',
           hammerTraySub: 'Tap the Hammer button again to cancel',
@@ -1638,7 +1635,6 @@
           ddaTip: '연속 실패 시 유리한 블록 보정',
           movesLeft: '남은 {n}',
           sealsLeft: '남은 {n}',
-          linesCount: '지운 줄 {n}',
           undo: '취소', undoTip: '직전 1수 되돌리기 (리필 직후 제외)', undoDone: '되돌리기!', undoBlocked: '지금은 되돌릴 수 없어요', badgeUndo: '취소', rewardLv57: '어려운 구간 보상: 되돌리기 +1', interstitialBadge: '▶ 전면 광고 (테스트 모드)', interstitialTitle: '다음 레벨 준비 중...', interstitialSub: 'LV {lv} 클리어 후 짧은 광고가 표시됩니다', interstitialClose: '닫고 다음 레벨 →',
           shuffle: '셔플',
           hammer: '해머',
@@ -1651,7 +1647,6 @@
           footerHint: '힌트 ON! 반짝이는 자리에 놓거나 탭하세요',
           footerSelected: '선택됨! 보드의 놓을 칸을 탭하세요',
           footerIceTip: '하늘색 얼음 칸은 줄을 2번 지워야 열립니다!',
-          footerDefault: '드래그하거나 탭해서 봉인을 모두 여세요',
           score: '점수',
           pieces: '배치 블록',
           maxCombo: '최고 콤보',
@@ -1691,7 +1686,6 @@
           adContBlkTitle: '이어하기 보상',
           adContBlkSub: '광고 시청 후 방해 블록 정리 + 새 블록 제공!',
           adContBlkDone: '이어하기!',
-          dailyRefill: '일일 충전! 부스터 3/3/3 · 취소 2',
           hammerTap: '반짝이는 칸을 탭!',
           hammerTrayTitle: '보드의 반짝이는 칸을 탭해서 깨세요!',
           hammerTraySub: '해머 버튼을 다시 누르면 취소됩니다',
@@ -1732,7 +1726,6 @@
           ddaBadge: 'アシスト',
           movesLeft: '残り {n}',
           sealsLeft: '残り {n}',
-          linesCount: '消去 {n}',
           undo: '戻す', undoTip: '直前の1手を戻す', undoDone: '戻しました!', undoBlocked: '今は戻せません', badgeUndo: '戻', rewardLv57: '難関報酬: 戻す +1', interstitialBadge: '▶ 広告 (テスト)', interstitialTitle: '次のレベルへ...', interstitialSub: 'LV {lv} クリア後の短い広告です', interstitialClose: '閉じて次へ →',
           shuffle: '入替',
           hammer: 'ハンマー',
@@ -1742,7 +1735,6 @@
           footerHint: 'ヒントON! 光る場所に置くかタップ',
           footerSelected: '選択中! ボードの置く場所をタップ',
           footerIceTip: '水色の氷マスは2回消すと開きます!',
-          footerDefault: 'ドラッグまたはタップで封印を開けよう',
           score: 'スコア',
           pieces: '配置',
           maxCombo: '最大コンボ',
@@ -1776,7 +1768,6 @@
           adBoosterTitle: '{label} +{n}',
           adBoosterSub: '短い広告視聴後にすぐ回復します',
           adBoosterDone: '{label} +{n}!',
-          dailyRefill: 'ログイン補充! 3/3/3/2',
           hammerTap: '光るマスをタップ!',
           hammerTrayTitle: 'ボードの光るマスをタップ!',
           hammerTraySub: 'ハンマー再タップでキャンセル',
@@ -1809,7 +1800,6 @@
           ddaBadge: '辅助',
           movesLeft: '剩余 {n}',
           sealsLeft: '剩余 {n}',
-          linesCount: '消除 {n}',
           undo: '撤销', undoDone: '已撤销!', undoBlocked: '当前无法撤销', badgeUndo: '撤', rewardLv57: '进阶奖励：撤销 +1',
           shuffle: '刷新',
           hammer: '锤子',
@@ -1819,7 +1809,6 @@
           footerHint: '提示中：放置或点击发光位置',
           footerSelected: '已选中！点击棋盘位置放置',
           footerIceTip: '浅蓝冰块需要消除2次才能打开！',
-          footerDefault: '拖动或点击方块打开全部封印',
           score: '分数', pieces: '方块', maxCombo: '最高连击', lines: '消除行数',
           levelMapBtn: '关卡地图', nextLevel: '下一关 →', replayLv1: '重玩 LV 1', retry: '重试',
           clearTitle: 'LV {n} 通关', clearSub: '{card} · {collected}/{target}',
@@ -1835,11 +1824,10 @@
           failAdMoves: '▶ 看广告 +5 步继续', failAdBlocks: '▶ 看广告清理并继续',
           adBadge: '▶ 激励广告 (测试模式)', adCancel: '关闭 (无奖励)',
           adBoosterTitle: '{label} +{n}', adBoosterSub: '观看短广告即可立即获得', adBoosterDone: '{label} +{n}!',
-          dailyRefill: '每日登录补满! 3/3/3/2',
           hammerTap: '点击发光格子!', hammerTrayTitle: '点击棋盘上发光的格子!', hammerTraySub: '再次点击锤子取消',
           hintTap: '点这里!', hintRec: '推荐位置!', hintNone: '无处可放!',
           tier1: '入门', tier2: '基础', tier3: '进阶', tier4: '熟练', tier5: '大师', tier6: '宗师',
-          colTitle: '50张集齐奖励', colRoundInfo: '第{round}轮 · 已完成 {done} 轮 (重置后循环)',
+          colTitle: '50张集齐奖励', colRoundInfo: '第{round}轮 · 已完成 {done} 轮 (重置为0/{target})',
           colReward: '每集齐{target}张：含剩余补至 6/6/6 (撤销4) & 👑，重置继续收集!',
           colAvailNote: '当前开放 {avail}/{target} 张 · 其余 {rem} 张陆续更新',
           cardDone: '已收集', cardLocked: '未收集',
@@ -1853,13 +1841,12 @@
           tabMap: '關卡 (1–{total})',
           tabGallery: '圖鑑 ({collected}/{target})',
           unlockAll: '全部解鎖', unlockAllOn: '已解鎖 ✓', close: '關閉',
-          ddaBadge: '輔助', movesLeft: '剩餘 {n}', sealsLeft: '剩餘 {n}', linesCount: '消除 {n}',
+          ddaBadge: '輔助', movesLeft: '剩餘 {n}', sealsLeft: '剩餘 {n}',
           undo: '撤銷', undoDone: '已撤銷!', undoBlocked: '目前無法撤銷', badgeUndo: '撤', rewardLv57: '進階獎勵：撤銷 +1',
           shuffle: '重排', hammer: '鐵鎚', hint: '提示', recTag: '推薦',
           footerHammer: '鐵鎚模式：點擊發光格（再點取消）',
           footerHint: '提示中：放置或點擊發光位置',
           footerSelected: '已選中！點擊棋盤放置',
-          footerDefault: '拖曳或點擊方塊打開所有封印',
           score: '分數', pieces: '方塊', maxCombo: '最高連擊', lines: '消除行數',
           levelMapBtn: '關卡地圖', nextLevel: '下一關 →', retry: '重試',
           clearTitle: 'LV {n} 通關', clearRibbonNew: '🖼 獲得新卡!', clearRibbonDone: '✨ 過關!',
@@ -1870,9 +1857,8 @@
           failMoves: '步數已用完！', failBlocks: '沒有可放置的位置',
           failAdMoves: '▶ 看廣告 +5 步繼續', failAdBlocks: '▶ 看廣告清理並繼續',
           adBadge: '▶ 獎勵廣告 (測試模式)', adCancel: '關閉 (無獎勵)',
-          dailyRefill: '每日登入補滿! 3/3/3/2',
           cardDone: '已收集', cardLocked: '未收集',
-          colTitle: '50張集滿獎勵', colRoundInfo: '第{round}輪 · 已完成 {done} 輪', colReward: '每集滿{target}張：含剩餘補至 6/6/6 (撤銷4) & 👑，重置循環收集!',
+          colTitle: '50張集滿獎勵', colRoundInfo: '第{round}輪 · 已完成 {done} 輪 (重置為0/{target})', colReward: '每集滿{target}張：含剩餘補至 6/6/6 (撤銷4) & 👑，重置循環收集!',
           colAvailNote: '目前開放 {avail}/{target} 張 · 其餘 {rem} 張陸續更新',
           randomNote: '每關隨機出現卡片（優先未收集）',
         },
@@ -1882,9 +1868,8 @@
           hubTitle: 'Niveles y Cartas', hubSub: 'Superados {cleared}/{total} · Cartas {collected}/{target}',
           tabMap: 'Niveles (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
           unlockAll: 'Abrir todo', unlockAllOn: 'Abierto ✓', close: 'Cerrar',
-          movesLeft: 'Quedan {n}', sealsLeft: 'Quedan {n}', linesCount: 'Líneas {n}',
+          movesLeft: 'Quedan {n}', sealsLeft: 'Quedan {n}',
           undo: 'Desh.', shuffle: 'Mezclar', hammer: 'Martillo', hint: 'Pista', recTag: 'TIP',
-          footerDefault: 'Arrastra o toca bloques para abrir los sellos',
           score: 'Puntos', pieces: 'Bloques', maxCombo: 'Mejor combo', lines: 'Líneas',
           levelMapBtn: 'Mapa', nextLevel: 'Siguiente →', retry: 'Reintentar',
           clearTitle: 'LV {n} Superado', failMoves: '¡Sin movimientos!', failBlocks: 'Sin espacio',
@@ -1898,9 +1883,8 @@
           hubTitle: 'Níveis e Cartas', hubSub: 'Vencidos {cleared}/{total} · Cartas {collected}/{target}',
           tabMap: 'Níveis (1–{total})', tabGallery: 'Cartas ({collected}/{target})',
           unlockAll: 'Liberar tudo', unlockAllOn: 'Liberado ✓', close: 'Fechar',
-          movesLeft: 'Restam {n}', sealsLeft: 'Restam {n}', linesCount: 'Linhas {n}',
+          movesLeft: 'Restam {n}', sealsLeft: 'Restam {n}',
           undo: 'Desf.', shuffle: 'Misturar', hammer: 'Martelo', hint: 'Dica', recTag: 'DICA',
-          footerDefault: 'Arraste ou toque para abrir todos os selos',
           score: 'Pontos', pieces: 'Blocos', maxCombo: 'Melhor combo', lines: 'Linhas',
           levelMapBtn: 'Mapa', nextLevel: 'Próximo →', retry: 'Tentar novamente',
           clearTitle: 'LV {n} Concluído', failMoves: 'Sem movimentos!', failBlocks: 'Sem espaço',
@@ -1914,9 +1898,8 @@
           hubTitle: 'Niveaux & Cartes', hubSub: 'Réussis {cleared}/{total} · Cartes {collected}/{target}',
           tabMap: 'Niveaux (1–{total})', tabGallery: 'Cartes ({collected}/{target})',
           unlockAll: 'Tout ouvrir', unlockAllOn: 'Ouvert ✓', close: 'Fermer',
-          movesLeft: 'Reste {n}', sealsLeft: 'Reste {n}', linesCount: 'Lignes {n}',
+          movesLeft: 'Reste {n}', sealsLeft: 'Reste {n}',
           undo: 'Annul.', shuffle: 'Mélanger', hammer: 'Marteau', hint: 'Indice', recTag: 'TIP',
-          footerDefault: 'Glissez ou touchez pour ouvrir tous les sceaux',
           score: 'Score', pieces: 'Blocs', maxCombo: 'Meilleur combo', lines: 'Lignes',
           levelMapBtn: 'Carte', nextLevel: 'Suivant →', retry: 'Réessayer',
           clearTitle: 'LV {n} Réussi', failMoves: 'Plus de coups !', failBlocks: 'Plus de place',
@@ -1930,9 +1913,8 @@
           hubTitle: 'Level & Karten', hubSub: 'Geschafft {cleared}/{total} · Karten {collected}/{target}',
           tabMap: 'Level (1–{total})', tabGallery: 'Karten ({collected}/{target})',
           unlockAll: 'Alle öffnen', unlockAllOn: 'Offen ✓', close: 'Schließen',
-          movesLeft: 'Noch {n}', sealsLeft: 'Noch {n}', linesCount: 'Reihen {n}',
+          movesLeft: 'Noch {n}', sealsLeft: 'Noch {n}',
           undo: 'Zurück', shuffle: 'Mischen', hammer: 'Hammer', hint: 'Tipp', recTag: 'TIPP',
-          footerDefault: 'Ziehen oder tippen, um alle Siegel zu öffnen',
           score: 'Punkte', pieces: 'Blöcke', maxCombo: 'Beste Kombo', lines: 'Reihen',
           levelMapBtn: 'Karte', nextLevel: 'Weiter →', retry: 'Nochmal',
           clearTitle: 'LV {n} Geschafft', failMoves: 'Keine Züge mehr!', failBlocks: 'Kein Platz mehr',
@@ -1946,9 +1928,8 @@
           hubTitle: 'Cấp & Thẻ', hubSub: 'Đã qua {cleared}/{total} · Thẻ {collected}/{target}',
           tabMap: 'Cấp (1–{total})', tabGallery: 'Thẻ ({collected}/{target})',
           unlockAll: 'Mở hết', unlockAllOn: 'Đã mở ✓', close: 'Đóng',
-          movesLeft: 'Còn {n}', sealsLeft: 'Còn {n}', linesCount: 'Hàng {n}',
+          movesLeft: 'Còn {n}', sealsLeft: 'Còn {n}',
           undo: 'Hoàn', shuffle: 'Xáo trộn', hammer: 'Búa', hint: 'Gợi ý', recTag: 'GỢI Ý',
-          footerDefault: 'Kéo hoặc chạm để mở hết phong ấn',
           score: 'Điểm', pieces: 'Khối', maxCombo: 'Combo cao nhất', lines: 'Hàng',
           levelMapBtn: 'Bản đồ', nextLevel: 'Tiếp →', retry: 'Chơi lại',
           clearTitle: 'Qua LV {n}', failMoves: 'Hết lượt!', failBlocks: 'Không còn chỗ',
@@ -1962,9 +1943,8 @@
           hubTitle: 'Level & Kartu', hubSub: 'Selesai {cleared}/{total} · Kartu {collected}/{target}',
           tabMap: 'Level (1–{total})', tabGallery: 'Kartu ({collected}/{target})',
           unlockAll: 'Buka Semua', unlockAllOn: 'Terbuka ✓', close: 'Tutup',
-          movesLeft: 'Sisa {n}', sealsLeft: 'Sisa {n}', linesCount: 'Baris {n}',
+          movesLeft: 'Sisa {n}', sealsLeft: 'Sisa {n}',
           undo: 'Batal', shuffle: 'Acak', hammer: 'Palu', hint: 'Petunjuk', recTag: 'SARAN',
-          footerDefault: 'Geser atau ketuk untuk membuka semua segel',
           score: 'Skor', pieces: 'Blok', maxCombo: 'Kombo Terbaik', lines: 'Baris',
           levelMapBtn: 'Peta', nextLevel: 'Lanjut →', retry: 'Coba Lagi',
           clearTitle: 'LV {n} Selesai', failMoves: 'Langkah Habis!', failBlocks: 'Tidak Ada Ruang',
@@ -1978,9 +1958,8 @@
           hubTitle: 'ด่าน & การ์ด', hubSub: 'ผ่านแล้ว {cleared}/{total} · การ์ด {collected}/{target}',
           tabMap: 'ด่าน (1–{total})', tabGallery: 'การ์ด ({collected}/{target})',
           unlockAll: 'เปิดทั้งหมด', unlockAllOn: 'เปิดแล้ว ✓', close: 'ปิด',
-          movesLeft: 'เหลือ {n}', sealsLeft: 'เหลือ {n}', linesCount: 'แถว {n}',
+          movesLeft: 'เหลือ {n}', sealsLeft: 'เหลือ {n}',
           undo: 'ย้อน', shuffle: 'สลับ', hammer: 'ค้อน', hint: 'คำใบ้', recTag: 'แนะนำ',
-          footerDefault: 'ลากหรือแตะบล็อกเพื่อเปิดผนึกทั้งหมด',
           score: 'คะแนน', pieces: 'บล็อก', maxCombo: 'คอมโบสูงสุด', lines: 'แถว',
           levelMapBtn: 'แผนที่', nextLevel: 'ถัดไป →', retry: 'ลองใหม่',
           clearTitle: 'ผ่าน LV {n}', failMoves: 'ตาหมดแล้ว!', failBlocks: 'ไม่มีที่วาง',
@@ -1989,7 +1968,6 @@
           cardDone: 'เก็บแล้ว', cardLocked: 'ยังไม่เปิด', randomNote: 'การ์ดสุ่มจะปรากฏในแต่ละด่าน',
         },
       };
-
 
       // 누락 키 완역 보충 (12개 언어 전체 109/109 UI 키 100% 완성)
       const I18N_FILL = {
@@ -2100,7 +2078,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'MT', badgeHint: 'PI', badgeShuffle: 'MZ', badgeUndo: 'DH',
           clearRibbonBoss: '👑 ¡BOSS Superado!', clearRibbonCrown: '👑 ¡50 cartas! (Ronda {round})', clearRibbonDone: '✨ ¡Nivel superado!', clearRibbonNew: '🖼 ¡Carta nueva!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: 'Ahora {avail}/{target} cartas disponibles · +{rem} próximamente', colRoundInfo: 'Ronda {round} · Completado ×{done} (reinicio 0/{target})',
-          crownTip: 'Maestro 50 cartas', dailyRefill: '¡Recarga diaria! 3/3/3/2', ddaBadge: 'AYUDA', ddaTip: 'Bloques útiles tras reintentos',
+          crownTip: 'Maestro 50 cartas', ddaBadge: 'AYUDA', ddaTip: 'Bloques útiles tras reintentos',
           diagClose: 'Cerrar', diagRefill: '+3 Boost', diagTip: 'Registro depuración',
           failMetric: 'Progreso', failSubDda: '¡La ayuda de suerte se activará la próxima vez!', failSubLeft: 'Quedan {n} sellos · ¡Inténtalo de nuevo!',
           footerHammer: 'Martillo ON: toca una celda brillante', footerHint: 'Pista ON: coloca o toca la zona brillante', footerIceTip: '¡El hielo azul requiere 2 líneas!', footerSelected: '¡Elegido! Toca donde colocarlo',
@@ -2121,7 +2099,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'MT', badgeHint: 'DC', badgeShuffle: 'EM', badgeUndo: 'DF',
           clearRibbonBoss: '👑 BOSS Vencido!', clearRibbonCrown: '👑 50 cartas! (Rodada {round})', clearRibbonDone: '✨ Nível concluído!', clearRibbonNew: '🖼 Nova carta!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: 'Agora {avail}/{target} cartas · +{rem} em breve', colRoundInfo: 'Rodada {round} · Concluído ×{done} (reinicia 0/{target})',
-          crownTip: 'Mestre 50 cartas', dailyRefill: 'Recarga diária! 3/3/3/2', ddaBadge: 'AJUDA', ddaTip: 'Blocos úteis após falhas',
+          crownTip: 'Mestre 50 cartas', ddaBadge: 'AJUDA', ddaTip: 'Blocos úteis após falhas',
           diagClose: 'Fechar', diagRefill: '+3 Boost', diagTip: 'Log de depuração',
           failMetric: 'Progresso', failSubDda: 'Ajuda da sorte ativada na próxima!', failSubLeft: 'Restam {n} selos · Tente novamente!',
           footerHammer: 'Martelo ON: toque numa célula brilhante', footerHint: 'Dica ON: coloque ou toque no local', footerIceTip: 'Gelo azul precisa de 2 limpezas!', footerSelected: 'Selecionado! Toque onde colocar',
@@ -2142,7 +2120,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'MR', badgeHint: 'IN', badgeShuffle: 'ML', badgeUndo: 'AN',
           clearRibbonBoss: '👑 BOSS Réussi !', clearRibbonCrown: '👑 50 cartes ! (Tour {round})', clearRibbonDone: '✨ Niveau réussi !', clearRibbonNew: '🖼 Nouvelle carte !', clearSub: '{card} · {collected}/{target}',
           colAvailNote: '{avail}/{target} cartes dispo · +{rem} à venir', colRoundInfo: 'Tour {round} · Réussi ×{done} (reset 0/{target})',
-          crownTip: 'Maître 50 cartes', dailyRefill: 'Recharge jour ! 3/3/3/2', ddaBadge: 'AIDE', ddaTip: 'Blocs utiles après échecs',
+          crownTip: 'Maître 50 cartes', ddaBadge: 'AIDE', ddaTip: 'Blocs utiles après échecs',
           diagClose: 'Fermer', diagRefill: '+3 Boost', diagTip: 'Journal debug',
           failMetric: 'Progrès', failSubDda: 'Aide chance active au prochain essai !', failSubLeft: '{n} sceaux restants · Réessayez !',
           footerHammer: 'Marteau ON : touchez une case brillante', footerHint: 'Indice ON : placez ou touchez la zone', footerIceTip: 'La glace bleue demande 2 lignes !', footerSelected: 'Choisi ! Touchez où placer',
@@ -2163,7 +2141,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'HM', badgeHint: 'TP', badgeShuffle: 'MS', badgeUndo: 'ZK',
           clearRibbonBoss: '👑 BOSS Geschafft!', clearRibbonCrown: '👑 50 Karten! (Runde {round})', clearRibbonDone: '✨ Geschafft!', clearRibbonNew: '🖼 Neue Karte!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: '{avail}/{target} Karten verfügbar · +{rem} bald', colRoundInfo: 'Runde {round} · Fertig ×{done} (Reset 0/{target})',
-          crownTip: '50-Karten-Meister', dailyRefill: 'Tagesbonus! 3/3/3/2', ddaBadge: 'HILFE', ddaTip: 'Hilfreiche Blöcke nach Versuchen',
+          crownTip: '50-Karten-Meister', ddaBadge: 'HILFE', ddaTip: 'Hilfreiche Blöcke nach Versuchen',
           diagClose: 'Schließen', diagRefill: '+3 Boost', diagTip: 'Debug-Log',
           failMetric: 'Fortschritt', failSubDda: 'Glückshilfe beim nächsten Versuch!', failSubLeft: '{n} Siegel übrig · Nochmal!',
           footerHammer: 'Hammer AN: leuchtendes Feld tippen', footerHint: 'Tipp AN: auf leuchtende Stelle legen', footerIceTip: 'Blaues Eis braucht 2 Reihen!', footerSelected: 'Gewählt! Zielfeld tippen',
@@ -2184,7 +2162,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'BÚ', badgeHint: 'GÝ', badgeShuffle: 'XT', badgeUndo: 'HN',
           clearRibbonBoss: '👑 Qua BOSS!', clearRibbonCrown: '👑 Đủ 50 thẻ! (Vòng {round})', clearRibbonDone: '✨ Qua màn!', clearRibbonNew: '🖼 Thẻ mới!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: 'Hiện có {avail}/{target} thẻ · +{rem} sắp ra mắt', colRoundInfo: 'Vòng {round} · Hoàn tất ×{done} (về 0/{target})',
-          crownTip: 'Bậc thầy 50 thẻ', dailyRefill: 'Nạp ngày! 3/3/3/2', ddaBadge: 'HỖ TRỢ', ddaTip: 'Khối dễ hơn sau vài lần thua',
+          crownTip: 'Bậc thầy 50 thẻ', ddaBadge: 'HỖ TRỢ', ddaTip: 'Khối dễ hơn sau vài lần thua',
           diagClose: 'Đóng', diagRefill: '+3 Vật', diagTip: 'Nhật ký lỗi',
           failMetric: 'Tiến độ', failSubDda: 'Lần sau sẽ có hỗ trợ may mắn!', failSubLeft: 'Còn {n} lớp ấn · Thử lại nhé!',
           footerHammer: 'Búa BẬT: chạm ô phát sáng', footerHint: 'Gợi ý BẬT: đặt hoặc chạm ô sáng', footerIceTip: 'Băng xanh cần xóa 2 lần!', footerSelected: 'Đã chọn! Chạm nơi muốn đặt',
@@ -2205,7 +2183,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'PL', badgeHint: 'PT', badgeShuffle: 'AC', badgeUndo: 'BT',
           clearRibbonBoss: '👑 BOSS Selesai!', clearRibbonCrown: '👑 50 kartu! (Putaran {round})', clearRibbonDone: '✨ Level selesai!', clearRibbonNew: '🖼 Kartu baru!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: '{avail}/{target} kartu tersedia · +{rem} segera', colRoundInfo: 'Putaran {round} · Selesai ×{done} (reset 0/{target})',
-          crownTip: 'Master 50 kartu', dailyRefill: 'Bonus harian! 3/3/3/2', ddaBadge: 'BANTU', ddaTip: 'Blok mudah setelah gagal',
+          crownTip: 'Master 50 kartu', ddaBadge: 'BANTU', ddaTip: 'Blok mudah setelah gagal',
           diagClose: 'Tutup', diagRefill: '+3 Item', diagTip: 'Log debug',
           failMetric: 'Progres', failSubDda: 'Bantuan hoki aktif percobaan berikut!', failSubLeft: 'Sisa {n} segel · Coba lagi!',
           footerHammer: 'Palu ON: ketuk kotak bercahaya', footerHint: 'Petunjuk ON: taruh atau ketuk spot', footerIceTip: 'Es biru butuh 2 kali hapus!', footerSelected: 'Dipilih! Ketuk lokasi papan',
@@ -2226,7 +2204,7 @@
           allClear: 'ALL CLEAR!', badgeHammer: 'ค้อน', badgeHint: 'ใบ้', badgeShuffle: 'สลับ', badgeUndo: 'ย้อน',
           clearRibbonBoss: '👑 ผ่าน BOSS!', clearRibbonCrown: '👑 ครบ 50 ใบ! (รอบ {round})', clearRibbonDone: '✨ ผ่านด่าน!', clearRibbonNew: '🖼 การ์ดใหม่!', clearSub: '{card} · {collected}/{target}',
           colAvailNote: 'มี {avail}/{target} การ์ด · +{rem} เร็ว ๆ นี้', colRoundInfo: 'รอบ {round} · สำเร็จ ×{done} (รีเซ็ต 0/{target})',
-          crownTip: 'มาสเตอร์ 50 การ์ด', dailyRefill: 'เติมรายวัน! 3/3/3/2', ddaBadge: 'ช่วย', ddaTip: 'บล็อกง่ายขึ้นหลังแพ้ติดกัน',
+          crownTip: 'มาสเตอร์ 50 การ์ด', ddaBadge: 'ช่วย', ddaTip: 'บล็อกง่ายขึ้นหลังแพ้ติดกัน',
           diagClose: 'ปิด', diagRefill: '+3 ไอเทม', diagTip: 'เปิด/ปิดล็อก',
           failMetric: 'ความคืบหน้า', failSubDda: 'ตาหน้าจะมีตัวช่วยโชคดีให้!', failSubLeft: 'เหลือผนึก {n} ชั้น · ลองอีกครั้ง!',
           footerHammer: 'ค้อนเปิด: แตะช่องที่เรืองแสง', footerHint: 'คำใบ้เปิด: วางหรือแตะช่องสว่าง', footerIceTip: 'น้ำแข็งฟ้าต้องลบ 2 ครั้ง!', footerSelected: 'เลือกแล้ว! แตะตำแหน่งวาง',
@@ -2244,7 +2222,6 @@
       for (const [lc, extra] of Object.entries(I18N_FILL)) {
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
-
 
       const I18N_BONUS = {
         en: { clearBonusAd: '▶ Watch Ad: {label} +1 Extra', clearBonusAdTitle: 'Bonus {label} +1', clearBonusAdSub: 'Watch a short ad to double your milestone reward!', clearBonusDone: '🎁 Bonus {label} +1 Claimed!' },
@@ -2264,7 +2241,7 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
-      // 33장 카드 제목 나머지 7개 언어 완역
+      // 46장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo'],
         pt: ['Gato no telhado', 'Baleia aurora', 'Colina de cerejeiras', 'Ilha do farol', 'Cabana nevada', 'Foguete galáctico', 'Raposa na ponte', 'Tartaruga coral', 'Vale de balões', 'Beco do lámen', 'Moinho lavanda', 'Panda de bambu', 'Padaria corgi', 'Oásis lunar', 'Shiba e girassóis', 'Lontra do rio', 'Pinguim cachecol', 'Café na árvore', 'Castelo nas nuvens', 'Chá de coelhos', 'Trem de outono', 'Cervo vagalume', 'Bike costeira', 'Gato na estufa', 'Onsen nevado', 'Canal tulipas', 'Coruja livraria', 'Coala eucalipto', 'Lago de carpas', 'Cais estrelado', 'Panda vermelho', 'Terraço limão', 'Capivara yuzu', 'Bonde hortênsias', 'Gato cúpula azul', 'Ouriço camping', 'Cachoeira arco-íris', 'Confeitaria esquina', 'Raposa ártica', 'Lago lanternas', 'Patinhos na chuva', 'Prado alpino', 'Caverna cristal', 'Gatinho na janela', 'Túnel glicínias', 'Baleia nas nuvens'],
@@ -2770,7 +2747,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.17 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.18 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3545,7 +3522,7 @@
       }
 
       // 추후 AdMob 보상형 광고 SDK 연동 시 이 함수 내부만 교체하면 됩니다.
-      function showRewardedAd(title, sub, onReward) {
+      function showRewardedAd(title, sub, onReward, onCancel) {
         if (adActive) return;
         adActive = true;
         adTitleEl.textContent = title;
@@ -3570,6 +3547,9 @@
           sound.invalid();
           diagLog('AD 취소 (보상 미지급)');
           cleanup();
+          if (typeof onCancel === 'function') {
+            try { onCancel(); } catch (err) { diagLog(`AD cancel err: ${err.message}`, true); }
+          }
         };
 
         adTimerHandle = setInterval(() => {
@@ -3903,8 +3883,7 @@
           saveData.collectedCards.push(levelCfg.art.id);
         }
 
-        // 부스터 3/3/3 복구는 하루 첫 접속 시에만 적용!
-        // 클리어 시에는 끝자리 3/5/10 레벨에서만 +1 보상 지급 (일반 레벨은 보상 없음)
+        // 클리어 시에는 끝자리 3/5/10 및 LV 51+ 끝자리 7 레벨에서만 무료 +1 보상 지급 (선택형 광고 +1 별도)
         const rewards = [];
         if (levelCfg.reward === 'hammer') {
           saveData.boosters.hammer++;
@@ -3920,7 +3899,7 @@
           rewards.push(t('rewardLv57'));
         }
 
-        // 50장 전체 수집 달성 시 보상(+10씩 & 왕관 누적) 지급 후 도감 초기화하여 반복 수집!
+        // 50장 전체 수집 달성 시 남아있는 개수 포함 6/6/6/4 보충 & 왕관 누적 후 도감 초기화하여 반복 수집!
         let justCompletedCollection = false;
         let completedRoundNum = 0;
         if (saveData.collectedCards.length >= COLLECTION_TARGET) {
@@ -4028,9 +4007,9 @@
             finalScoreEl.textContent = `${pct}%`;
           } else {
             newBestBadge.classList.toggle('hidden', !brokeRecord);
-            gameOverTitleEl.textContent = '놓을 자리가 없어요';
-            gameOverSubEl.textContent = '남은 블록을 더 이상 배치할 수 없습니다';
-            finalMetricLabel.textContent = '최종 점수';
+            gameOverTitleEl.textContent = t('failBlocks');
+            gameOverSubEl.textContent = t('failSubLeft', { n: remainingSealLayers });
+            finalMetricLabel.textContent = t('score');
             finalScoreEl.textContent = score.toLocaleString();
           }
           failContinueAdBtn.textContent = reason === 'moves'
@@ -4080,6 +4059,10 @@
           }
           sound.hint();
           updateUI(false);
+        }, () => {
+          if (gameOver && !stageCompleted) {
+            gameOverOverlay.classList.remove('hidden');
+          }
         });
       }
 
