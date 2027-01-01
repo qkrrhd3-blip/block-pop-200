@@ -1333,7 +1333,7 @@
         <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
           <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.26</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.27</button>
         </div>
       </div>
 
@@ -1380,10 +1380,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.26) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.27) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.26 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.27 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1785,7 +1785,7 @@
           colAvailNote: 'Currently {avail}/{target} art cards available · +{rem} coming soon',
           cardDone: 'Collected', replayCard: 'Play Level',
           cardLocked: 'Locked',
-          randomNote: 'Random cards appear each level (uncollected cards prioritized)',
+          randomNote: 'Random cards each level (80% new · 20% owned)',
           crownTip: '50-Card Master',
         },
         ko: {
@@ -1882,7 +1882,7 @@
           colAvailNote: '현재 일러스트 {avail}/{target}장 적용 · 나머지 {rem}장 순차 추가 예정',
           cardDone: '수집', replayCard: '다시 플레이',
           cardLocked: '미수집',
-          randomNote: '매 레벨 랜덤 카드가 등장합니다 (미수집 카드 우선 등장)',
+          randomNote: '매 레벨 랜덤 등장 (미수집 80% · 기수집 20%)',
           crownTip: '50장 완성 마스터',
         },
         ja: {
@@ -1956,7 +1956,7 @@
           colAvailNote: '現在 {avail}/{target}枚実装済 · 残り{rem}枚順次追加',
           cardDone: '収集済', replayCard: 'プレイ',
           cardLocked: '未収集',
-          randomNote: '毎レベルランダム登場 (未収集を優先)',
+          randomNote: '毎レベルランダム登場 (未収集80% · 収集済20%)',
         },
         zh: {
           appName: '方块消消',
@@ -2001,7 +2001,7 @@
           colReward: '每集齐{target}张：含剩余补至 6/6/6 (撤销4) & 👑，重置继续收集!',
           colAvailNote: '当前开放 {avail}/{target} 张 · 其余 {rem} 张陆续更新',
           cardDone: '已收集', cardLocked: '未收集',
-          randomNote: '每关随机出现卡片（优先未收集）',
+          randomNote: '每关随机出现卡片（未收集80% · 已收集20%）',
         },
         'zh-TW': {
           appName: '方塊消消',
@@ -2029,7 +2029,7 @@
           cardDone: '已收集', cardLocked: '未收集',
           colTitle: '50張集滿獎勵', colRoundInfo: '第{round}輪 · 已完成 {done} 輪 (重置為0/{target})', colReward: '每集滿{target}張：含剩餘補至 6/6/6 (撤銷4) & 👑，重置循環收集!',
           colAvailNote: '目前開放 {avail}/{target} 張 · 其餘 {rem} 張陸續更新',
-          randomNote: '每關隨機出現卡片（優先未收集）',
+          randomNote: '每關隨機出現卡片（未收集80% · 已收集20%）',
         },
         es: {
           appName: 'Block Pop',
@@ -3268,7 +3268,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.26 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.27 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3491,7 +3491,8 @@
         return CHAPTER_ART.find(a => a.id === id) || null;
       }
 
-      // 레벨별 랜덤 카드 배정 (미수집 카드 우선 + 직전 카드 연속 중복 방지)
+      // 레벨별 랜덤 카드 배정 (1회차부터 미수집 80% · 기수집 20% + 직전 카드 연속 중복 방지)
+      const NEW_CARD_PROBABILITY = 0.8;
       function getOrAssignCardForLevel(lvl) {
         const existingId = saveData && saveData.levelCards ? saveData.levelCards[lvl] : null;
         if (existingId) {
@@ -3500,11 +3501,19 @@
         }
         const collected = new Set(saveData && Array.isArray(saveData.collectedCards) ? saveData.collectedCards : []);
         const prevId = saveData ? (saveData.levelCards[lvl - 1] || saveData.lastCardId || '') : '';
-        let pool = CHAPTER_ART.filter(a => !collected.has(a.id));
-        if (pool.length === 0) pool = CHAPTER_ART.slice();
-        if (pool.length > 1 && prevId) {
-          const noRepeat = pool.filter(a => a.id !== prevId);
-          if (noRepeat.length > 0) pool = noRepeat;
+        const filterPrev = (arr) => (prevId ? arr.filter(a => a.id !== prevId) : arr);
+        const uncollected = filterPrev(CHAPTER_ART.filter(a => !collected.has(a.id)));
+        const owned = filterPrev(CHAPTER_ART.filter(a => collected.has(a.id)));
+
+        let pool;
+        if (uncollected.length > 0 && owned.length > 0) {
+          pool = Math.random() < NEW_CARD_PROBABILITY ? uncollected : owned;
+        } else if (uncollected.length > 0) {
+          pool = uncollected;
+        } else if (owned.length > 0) {
+          pool = owned;
+        } else {
+          pool = CHAPTER_ART.slice();
         }
         const chosen = pool[Math.floor(Math.random() * pool.length)] || CHAPTER_ART[0];
         if (saveData) {
