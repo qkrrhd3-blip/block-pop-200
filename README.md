@@ -1,6 +1,6 @@
 # 블록팝 (Block Pop)
 
-HTML5 8x8 블록 퍼즐 & 랜덤 엽서 카드 수집 게임 (v3.25)
+HTML5 8x8 블록 퍼즐 & 랜덤 엽서 카드 수집 게임 (v3.26)
 
 - Live: https://qkrrhd3-blip.github.io/block-pop-200/
 - 1,000레벨 물결형 난이도 · 레벨별 랜덤 카드 등장 (미수집 카드 우선 · 연속 중복 방지)

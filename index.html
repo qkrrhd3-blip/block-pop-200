@@ -1333,14 +1333,14 @@
         <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
           <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.25</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.26</button>
         </div>
       </div>
 
       <div class="top-actions">
-        <button id="hubBtn" class="jewel-btn gold" type="button" title="레벨 맵 & 엽서 도감" style="padding:0 8px;">
-          <span>★</span>
-          <span id="totalStarsBadge" style="font-variant-numeric: tabular-nums;">0/3000</span>
+        <button id="hubBtn" class="jewel-btn gold" type="button" title="엽서 도감 & 레벨 맵" style="padding:0 9px;gap:4px;">
+          <span aria-hidden="true">📖</span>
+          <span id="hubBtnLabel" style="font-weight:900;letter-spacing:-0.01em;">도감</span>
         </button>
         <div id="langWrap" class="lang-wrap">
           <button id="langBtn" class="jewel-btn" type="button" title="Language" aria-label="Language" style="padding:0;">
@@ -1380,10 +1380,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.25) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.26) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.25 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.26 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -2477,6 +2477,24 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+      const I18N_HUB_BTN = {
+        en: { hubBtnText: 'Album' },
+        ko: { hubBtnText: '도감' },
+        ja: { hubBtnText: '図鑑' },
+        zh: { hubBtnText: '图鉴' },
+        'zh-TW': { hubBtnText: '圖鑑' },
+        es: { hubBtnText: 'Álbum' },
+        pt: { hubBtnText: 'Álbum' },
+        fr: { hubBtnText: 'Album' },
+        de: { hubBtnText: 'Album' },
+        vi: { hubBtnText: 'Album' },
+        id: { hubBtnText: 'Album' },
+        th: { hubBtnText: 'อัลบั้ม' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_HUB_BTN)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 50장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo', 'Panadería ardilla', 'Góndola Venecia', 'Avenida ginkgo', 'Carrusel estrellado'],
@@ -3250,7 +3268,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.25 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.26 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -3271,7 +3289,7 @@
         diagLog(`PROMISE: ${e.reason?.message || e.reason || 'rejected'}`, true);
       });
       const hubBtn = document.getElementById('hubBtn');
-      const totalStarsBadge = document.getElementById('totalStarsBadge');
+      const hubBtnLabel = document.getElementById('hubBtnLabel');
       const bgmBtn = document.getElementById('bgmBtn');
       const bgmOnIcon = document.getElementById('bgmOnIcon');
       const bgmOffIcon = document.getElementById('bgmOffIcon');
@@ -3553,6 +3571,7 @@
         diagRefillBtn.textContent = t('diagRefill');
         diagCloseBtn.textContent = t('diagClose');
         hubBtn.title = t('hubBtnTip');
+        if (hubBtnLabel) hubBtnLabel.textContent = t('hubBtnText');
         bgmBtn.title = t('bgmToggle');
         bgmBtn.setAttribute('aria-label', t('bgmToggle'));
         soundBtn.title = t('soundToggle');
@@ -3642,11 +3661,6 @@
       function createZeroGrid() { return Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(0)); }
       function cloneGrid(src) { return src.map(r => r.slice()); }
 
-      function getTotalStars() {
-        let sum = 0;
-        for (let i = 1; i <= TOTAL_LEVELS; i++) sum += saveData.stars[i] || 0;
-        return sum;
-      }
 
       function getFailStreak(lvl = currentLevel) {
         return saveData.fails[lvl] || 0;
@@ -3985,7 +3999,6 @@
         levelHud.classList.remove('hidden');
         const tierLabel = t(`tier${levelCfg.tier}`);
         levelCfg.tierName = tierLabel;
-        totalStarsBadge.textContent = `${getTotalStars()}/${TOTAL_LEVELS * 3}`;
         updateCrownBadge();
         if (streakPillEl) {
           const st = saveData.winStreak || 0;
@@ -5945,7 +5958,7 @@
         }
       });
       playAgainBtn.addEventListener('click', () => loadLevel(currentLevel));
-      hubBtn.addEventListener('click', () => openHub('map'));
+      hubBtn.addEventListener('click', () => openHub('gallery'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
       function leaveStageClearWithAd(onDone) {
         if (currentLevel % 5 === 0 && !watchedRewardAdThisLevel) {
