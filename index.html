@@ -1202,7 +1202,7 @@
         <div style="min-width: 0;">
           <h1 id="brandTitleEl" class="brand-title" style="display:inline-block;">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.16</button>
+          <button id="diagToggleBtn" class="ver-pill" type="button" title="진단 로그 열기/닫기">v3.17</button>
           <p id="subtitleEl" class="brand-sub">1,000레벨 · 랜덤 카드</p>
         </div>
       </div>
@@ -1237,10 +1237,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (v3.16 버튼 탭 또는 오류 발생 시 표시) -->
+    <!-- 진단 로그 바 (v3.17 버튼 탭 또는 오류 발생 시 표시) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.16 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.17 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -1289,6 +1289,7 @@
           <h2 id="clearTitleEl" class="modal-title">LV 1 완료</h2>
           <p id="clearSubEl" class="modal-sub">밤하늘의 고양이 · 1/5</p>
           <div id="clearRewardChip" class="reward-chip hidden">🎁 클리어 보상 +1</div>
+          <button id="clearBonusAdBtn" class="cta-btn cta-ad hidden" type="button" style="width:100%;margin-top:7px;">▶ 광고 보고 +1 더 받기</button>
           <div class="stats-grid">
             <div class="stat-tile"><div id="clearScoreLabel" class="stat-k">점수</div><div id="clearScoreEl" class="stat-v">0</div></div>
             <div class="stat-tile"><div id="clearPiecesLabel" class="stat-k">배치 블록</div><div id="clearPiecesEl" class="stat-v">0</div></div>
@@ -2244,6 +2245,25 @@
         if (I18N[lc]) Object.assign(I18N[lc], extra);
       }
 
+
+      const I18N_BONUS = {
+        en: { clearBonusAd: '▶ Watch Ad: {label} +1 Extra', clearBonusAdTitle: 'Bonus {label} +1', clearBonusAdSub: 'Watch a short ad to double your milestone reward!', clearBonusDone: '🎁 Bonus {label} +1 Claimed!' },
+        ko: { clearBonusAd: '▶ 광고 보고 {label} +1 더 받기', clearBonusAdTitle: '추가 보상: {label} +1', clearBonusAdSub: '짧은 광고 시청 후 +1개를 추가로 받습니다', clearBonusDone: '🎁 {label} +1 추가 수령 완료!' },
+        ja: { clearBonusAd: '▶ 広告で {label} +1 追加', clearBonusAdTitle: '追加報酬: {label} +1', clearBonusAdSub: '短い広告でもう1個ゲット!', clearBonusDone: '🎁 {label} +1 追加獲得!' },
+        zh: { clearBonusAd: '▶ 看广告再领 {label} +1', clearBonusAdTitle: '额外奖励：{label} +1', clearBonusAdSub: '观看短广告即可再获1个！', clearBonusDone: '🎁 已额外领取 {label} +1！' },
+        'zh-TW': { clearBonusAd: '▶ 看廣告再領 {label} +1', clearBonusAdTitle: '額外獎勵：{label} +1', clearBonusAdSub: '觀看短廣告即可再獲1個！', clearBonusDone: '🎁 已額外領取 {label} +1！' },
+        es: { clearBonusAd: '▶ Ver anuncio: {label} +1 extra', clearBonusAdTitle: 'Bono {label} +1', clearBonusAdSub: '¡Mira un anuncio breve para duplicar!', clearBonusDone: '🎁 ¡Bono {label} +1 recibido!' },
+        pt: { clearBonusAd: '▶ Ver anúncio: {label} +1 extra', clearBonusAdTitle: 'Bônus {label} +1', clearBonusAdSub: 'Veja um anúncio rápido para dobrar!', clearBonusDone: '🎁 Bônus {label} +1 recebido!' },
+        fr: { clearBonusAd: '▶ Pub : {label} +1 bonus', clearBonusAdTitle: 'Bonus {label} +1', clearBonusAdSub: 'Regardez une courte pub pour doubler !', clearBonusDone: '🎁 Bonus {label} +1 reçu !' },
+        de: { clearBonusAd: '▶ Werbung: {label} +1 extra', clearBonusAdTitle: 'Bonus {label} +1', clearBonusAdSub: 'Kurze Werbung zum Verdoppeln!', clearBonusDone: '🎁 Bonus {label} +1 erhalten!' },
+        vi: { clearBonusAd: '▶ Quảng cáo: {label} +1 thêm', clearBonusAdTitle: 'Thưởng {label} +1', clearBonusAdSub: 'Xem quảng cáo ngắn để nhận thêm!', clearBonusDone: '🎁 Đã nhận thêm {label} +1!' },
+        id: { clearBonusAd: '▶ Iklan: {label} +1 ekstra', clearBonusAdTitle: 'Bonus {label} +1', clearBonusAdSub: 'Tonton iklan singkat untuk dapat +1!', clearBonusDone: '🎁 Bonus {label} +1 diterima!' },
+        th: { clearBonusAd: '▶ ดูโฆษณา: รับ {label} +1 เพิ่ม', clearBonusAdTitle: 'โบนัส {label} +1', clearBonusAdSub: 'ดูโฆษณาสั้น ๆ เพื่อรับเพิ่มอีก 1!', clearBonusDone: '🎁 รับโบนัส {label} +1 แล้ว!' },
+      };
+      for (const [lc, extra] of Object.entries(I18N_BONUS)) {
+        if (I18N[lc]) Object.assign(I18N[lc], extra);
+      }
+
       // 33장 카드 제목 나머지 7개 언어 완역
       const CARD_TITLES_EXTRA = {
         es: ['Gato en la azotea', 'Ballena aurora', 'Colina de cerezos', 'Isla del faro', 'Cabaña nevada', 'Cohete galáctico', 'Zorro en puente', 'Tortuga coral', 'Cañón de globos', 'Callejón ramen', 'Molino lavanda', 'Panda de bambú', 'Panadería corgi', 'Oasis lunar', 'Shiba y girasoles', 'Nutria del río', 'Pingüino bufanda', 'Café del árbol', 'Castillo nuboso', 'Té de conejos', 'Tren de otoño', 'Ciervo luciérnaga', 'Bici costera', 'Gato invernadero', 'Onsen nevado', 'Canal de tulipanes', 'Búho librería', 'Koala eucalipto', 'Estanque koi', 'Muelle estrellado', 'Panda rojo', 'Terraza de limón', 'Capibara yuzu', 'Tranvía hortensias', 'Gato cúpula azul', 'Erizo camping', 'Cascada arcoíris', 'Pastelería esquina', 'Zorro ártico', 'Lago de linternas', 'Patitos bajo lluvia', 'Prado alpino', 'Cueva de cristal', 'Gatito en ventana', 'Túnel glicinia', 'Ballena cielo'],
@@ -2750,7 +2770,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.16 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.17 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -2803,6 +2823,9 @@
       const clearTitleEl = document.getElementById('clearTitleEl');
       const clearSubEl = document.getElementById('clearSubEl');
       const clearRewardChip = document.getElementById('clearRewardChip');
+      const clearBonusAdBtn = document.getElementById('clearBonusAdBtn');
+      let clearBonusRewardKey = null;
+      let clearBonusClaimed = false;
       const clearScoreEl = document.getElementById('clearScoreEl');
       const clearPiecesEl = document.getElementById('clearPiecesEl');
       const clearComboEl = document.getElementById('clearComboEl');
@@ -2932,21 +2955,7 @@
         try { localStorage.setItem(KEY_SAVE, JSON.stringify(saveData)); } catch {}
       }
 
-      // 하루 첫 접속 시 부족한 부스터만 3/3/3 최소 충전 (보상으로 더 모아둔 개수는 유지)
-      function applyDailyBoosterRefill() {
-        const today = getTodayKey();
-        if (saveData.lastDailyRefillDate === today) return false;
-        let filled = false;
-        for (const k of ['undo', 'shuffle', 'hammer', 'hint']) {
-          if (saveData.boosters[k] < BASE_BOOSTERS[k]) {
-            saveData.boosters[k] = BASE_BOOSTERS[k];
-            filled = true;
-          }
-        }
-        saveData.lastDailyRefillDate = today;
-        persistSave();
-        return filled;
-      }
+      // 일일 첫 접속 자동 보충 제거됨 (최초 시작 기본값만 BASE_BOOSTERS 적용)
 
       function loadClassicBest() {
         try {
@@ -2956,7 +2965,7 @@
       }
 
       let saveData = loadSave();
-      let dailyRefilledOnBoot = applyDailyBoosterRefill();
+      // 매일 첫 접속 보상 제거됨
 
       function findArtById(id) {
         return CHAPTER_ART.find(a => a.id === id) || null;
@@ -3962,6 +3971,16 @@
             clearRewardChip.classList.remove('hidden');
           } else {
             clearRewardChip.classList.add('hidden');
+          }
+          // 마일스톤(3·5·10·LV51+7) 클리어 시 무료 +1 외에 선택형 광고 +1 버튼 표시
+          clearBonusRewardKey = levelCfg.reward || null;
+          clearBonusClaimed = false;
+          if (clearBonusRewardKey) {
+            clearBonusAdBtn.textContent = t('clearBonusAd', { label: t(clearBonusRewardKey) });
+            clearBonusAdBtn.classList.remove('hidden');
+            clearBonusAdBtn.disabled = false;
+          } else {
+            clearBonusAdBtn.classList.add('hidden');
           }
           clearScoreEl.textContent = score.toLocaleString();
           clearPiecesEl.textContent = totalPieces.toLocaleString();
@@ -5288,7 +5307,46 @@
       playAgainBtn.addEventListener('click', () => loadLevel(currentLevel));
       hubBtn.addEventListener('click', () => openHub('map'));
       levelChipBtn.addEventListener('click', () => openHub('map'));
-      clearMapBtn.addEventListener('click', () => { stageClearOverlay.classList.add('hidden'); openHub('map'); });
+      function leaveStageClearWithAd(onDone) {
+        if (currentLevel % 5 === 0 && !watchedRewardAdThisLevel) {
+          diagLog(`Interstitial after LV${currentLevel}`);
+          showInterstitialAd(currentLevel, onDone);
+        } else {
+          if (currentLevel % 5 === 0 && watchedRewardAdThisLevel) {
+            diagLog(`Interstitial SKIPPED (rewarded AD watched) LV${currentLevel}`);
+          }
+          onDone();
+        }
+      }
+
+      clearBonusAdBtn.addEventListener('click', () => {
+        if (!clearBonusRewardKey || clearBonusClaimed || adActive) return;
+        const rk = clearBonusRewardKey;
+        const label = t(rk);
+        showRewardedAd(
+          t('clearBonusAdTitle', { label }),
+          t('clearBonusAdSub'),
+          () => {
+            clearBonusClaimed = true;
+            saveData.boosters[rk] = (saveData.boosters[rk] || 0) + 1;
+            persistSave();
+            sound.hint();
+            vibrate([12, 18]);
+            clearBonusAdBtn.classList.add('hidden');
+            clearRewardChip.textContent = t('clearBonusDone', { label });
+            clearRewardChip.classList.remove('hidden');
+            diagLog(`Clear bonus AD ok ${rk}+1 -> ${saveData.boosters[rk]}`);
+            updateUI(false);
+          }
+        );
+      });
+
+      clearMapBtn.addEventListener('click', () => {
+        leaveStageClearWithAd(() => {
+          stageClearOverlay.classList.add('hidden');
+          openHub('map');
+        });
+      });
       failContinueAdBtn.addEventListener('click', continueAfterRewardedAd);
       failMapBtn.addEventListener('click', () => { gameOverOverlay.classList.add('hidden'); openHub('map'); });
       closeHubBtn.addEventListener('click', () => { sound.uiClick(); cardPreviewOverlay.classList.add('hidden'); hubOverlay.classList.add('hidden'); });
@@ -5311,15 +5369,7 @@
       });
       nextStageBtn.addEventListener('click', () => {
         const nextLvl = currentLevel < TOTAL_LEVELS ? currentLevel + 1 : 1;
-        if (currentLevel % 5 === 0 && !watchedRewardAdThisLevel) {
-          diagLog(`Interstitial after LV${currentLevel}`);
-          showInterstitialAd(currentLevel, () => loadLevel(nextLvl));
-        } else {
-          if (currentLevel % 5 === 0 && watchedRewardAdThisLevel) {
-            diagLog(`Interstitial SKIPPED (rewarded AD watched) LV${currentLevel}`);
-          }
-          loadLevel(nextLvl);
-        }
+        leaveStageClearWithAd(() => loadLevel(nextLvl));
       });
       diagToggleBtn.addEventListener('click', () => {
         diagBar.classList.toggle('hidden');
@@ -5368,10 +5418,6 @@
       computeLayout();
       updateSoundButton();
       loadLevel(currentLevel);
-      if (dailyRefilledOnBoot) {
-        spawnFloatText(layout.boardX + layout.boardSize / 2, layout.boardY + layout.boardSize * 0.44, t('dailyRefill'), '#FDE047', 16);
-        diagLog('daily refill 3/3/3');
-      }
       requestAnimationFrame(render);
     })();
   </script>
