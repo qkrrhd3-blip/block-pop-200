@@ -1333,7 +1333,7 @@
         <div style="min-width: 0; display: flex; align-items: center; gap: 5px;">
           <h1 id="brandTitleEl" class="brand-title">블록팝</h1>
           <span id="crownBadge" class="crown-badge hidden" title="50장 완성 마스터">👑</span>
-          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.29</button>
+          <button id="diagToggleBtn" class="ver-pill hidden" type="button" title="진단 로그 열기/닫기">v3.30</button>
         </div>
       </div>
 
@@ -1380,10 +1380,10 @@
       </div>
     </div>
 
-    <!-- 진단 로그 바 (?debug=1 전용 · v3.29) -->
+    <!-- 진단 로그 바 (?debug=1 전용 · v3.30) -->
     <div id="diagBar" class="diag-bar hidden">
       <div class="diag-row">
-        <span id="diagStatusEl">v3.29 | ERR:0 | init</span>
+        <span id="diagStatusEl">v3.30 | ERR:0 | init</span>
         <div style="display:flex;gap:4px;">
           <button id="diagRefillBtn" class="diag-mini-btn" type="button">부스터+3</button>
           <button id="diagCloseBtn" class="diag-mini-btn" type="button">닫기</button>
@@ -3286,7 +3286,7 @@
           const lv = typeof currentLevel !== 'undefined' ? currentLevel : '?';
           const go = typeof gameOver !== 'undefined' && gameOver ? 'GO' : 'OK';
           const sc = typeof stageCompleted !== 'undefined' && stageCompleted ? 'CLR' : '';
-          diagStatusEl.textContent = `v3.29 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
+          diagStatusEl.textContent = `v3.30 ${curLang} LV${lv} ${go}${sc} | ERR:${diagErrCount} | UN:${b.undo} SH:${b.shuffle} HM:${hmOn}(${b.hammer}) HT:${htOn}(${b.hint})`;
         } catch {}
       }
       function diagLog(msg, isErr = false) {
@@ -6268,23 +6268,31 @@
         const c = cv.getContext('2d');
         c.drawImage(img, 0, 0, size, size);
 
-        // 우측 하단 은은한 워터마크 배지
+        // 우측 하단 은은한 워터마크 배지 (앱 이름/번호 + Google Play 표기)
         const mark = `${t('appName')} · #${meta.idx + 1}`;
-        c.font = '700 15px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
-        const tw = c.measureText(mark).width;
-        const pw = tw + 20, ph = 28;
+        const subMark = t('appName') === 'Block Pop' ? 'Available on Google Play' : 'Google Play · Block Pop';
+        c.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const tw1 = c.measureText(mark).width;
+        c.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        const tw2 = c.measureText(subMark).width;
+        const pw = Math.max(tw1, tw2) + 22, ph = 42;
         const px = size - pw - 12, py = size - ph - 12;
         c.save();
-        c.fillStyle = 'rgba(15, 23, 42, 0.58)';
+        c.fillStyle = 'rgba(15, 23, 42, 0.62)';
         c.beginPath();
-        c.roundRect(px, py, pw, ph, 999);
+        c.roundRect(px, py, pw, ph, 11);
         c.fill();
         c.strokeStyle = 'rgba(255, 255, 255, 0.28)';
         c.lineWidth = 1;
         c.stroke();
-        c.fillStyle = 'rgba(248, 250, 252, 0.92)';
+        c.textAlign = 'right';
         c.textBaseline = 'middle';
-        c.fillText(mark, px + 10, py + ph / 2 + 0.5);
+        c.font = '700 14px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        c.fillStyle = 'rgba(248, 250, 252, 0.95)';
+        c.fillText(mark, px + pw - 11, py + 14.5);
+        c.font = '600 10.5px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        c.fillStyle = 'rgba(203, 213, 225, 0.92)';
+        c.fillText(subMark, px + pw - 11, py + 30);
         c.restore();
 
         return new Promise((resolve) => cv.toBlob(resolve, 'image/png'));
@@ -6316,12 +6324,18 @@
         if (!previewArtMeta) return;
         const meta = previewArtMeta;
         const shareText = t('shareMsg', { app: t('appName'), num: meta.idx + 1, title: meta.title }) + '\n' + APP_DOWNLOAD_URL;
+        // 카톡/SNS 등 일부 앱이 이미지+텍스트 동시 공유 시 text를 생략하므로 클립보드에도 함께 복사
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(shareText).catch(() => {});
+          }
+        } catch {}
         try {
           const blob = await buildWatermarkedCardBlob(meta);
           if (blob && navigator.share) {
             const file = new File([blob], `blockpop_card_${String(meta.idx + 1).padStart(2, '0')}.png`, { type: 'image/png' });
             if (navigator.canShare && navigator.canShare({ files: [file] })) {
-              await navigator.share({ title: t('appName'), text: shareText, files: [file] });
+              await navigator.share({ title: t('appName'), text: shareText, url: APP_DOWNLOAD_URL, files: [file] });
               return;
             }
           }
