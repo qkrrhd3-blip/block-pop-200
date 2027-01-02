@@ -35,7 +35,7 @@
    - Android 앱 ID: `ca-app-pub-1589121187855891~3118394872`
    - 전면 광고 단위 ID (`blockpop_interstitial`): `ca-app-pub-1589121187855891/5393350219`
    - 보상형 광고 단위 ID (`blockpop_rewarded`): `ca-app-pub-1589121187855891/7050046819`
-   - **남은 작업:** 별도 저장소 `qkrrhd3-blip.github.io` 루트에 `app-ads.txt`를 올려 `https://qkrrhd3-blip.github.io/app-ads.txt`가 열리게 하세요.
+   - **✅ 루트 `app-ads.txt` 배포 완료:** `https://qkrrhd3-blip.github.io/app-ads.txt` (`HTTP 200` 확인)
    - **주의 (정책 준수):** 테스트 중에는 본인 폰에서 **실제 광고를 직접 클릭하지 마세요** (AdMob 콘솔 `설정 → 테스트 기기`에 등록 권장).
 3. **최종 패키지명 (`appId`)**
    - `capacitor.config.json`의 `com.qkrrhd3.blockpop` 확인 *(첫 Play Console 업로드 후 영구 변경 불가)*.
